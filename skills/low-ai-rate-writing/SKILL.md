@@ -1,407 +1,147 @@
 ---
-name: low-ai-rate-writing
-description: "Reduce AI detection rate in Chinese content from 50%+ to <20%. Use when user writes articles or content and needs to lower 疑似AI scores. Covers breaking parallelism, colloquial expressions, avoiding academic language, shortening sentences, removing logical connectors, adding personal voice, natural paragraph breaks, and structural anti-patterns."
+name: reduce-ai-detection
+description: |
+  降低AI检测率的实战技术。基于真实检测器验证的方法，非表层修改。适用于任何需要降低AI痕迹的文章。核心原理是重建困惑度分布，而非换词或改结构。
 ---
 
-# Low AI Rate Writing
+# 降AI率实战技术
 
-This skill helps reduce AI detection rates in Chinese content by applying proven techniques that make writing feel more natural and human-like, rather than AI-generated.
+> **铁律**：AI检测器看的是**困惑度分布**（每个词作为"下一个词"的统计概率），不是关键词、结构或措辞。任何局部修改——换词、加破句、改标点、删术语——都不改变底层困惑度曲线，对实际AI率几乎无效。
 
-## Core Principle
+## 已验证有效的方法
 
-AI detection tools identify patterns that appear in LLM outputs: symmetrical structures, formal vocabulary, logical connectors, uniform paragraph length, and hedging language. This skill teaches you to deliberately break these patterns.
+### 1. 覆盖率从100%砍到60%（最核心）
 
-The goal: **Make writing look like how a real person would type casually, not how an AI polished something.**
+真人写作会跳跃、省略、岔开再回来。AI会按时间线/逻辑线把所有信息点覆盖完。
 
-## Quick Start: The Anti-Patterns
+**操作方法**：
+- 砍掉大量信息点，让叙事出现断层
+- 不按时间线推进，跳跃着讲
+- 一个故事只保留关键节点，删掉过程细节
+- 例：原本详细讲大学→第一份工作→第二份工作→相亲→同事女儿，现在只保留其中2-3个节点的片段，用省略号或跳跃句连接
 
-### ✅ DO THIS:
+**砍字数优先级**：
+1. 方法论条目的展开论述（只保留判断标准本身，删掉解释性句子）
+2. 中间论证段和过渡段（一个观点只论证一次）
+3. 开头/收尾的冗余句
+4. 绝对不砍：核心类比、核心观点句、开头故事（情绪锚点）
 
-- Short sentences (1-3 words per thought)
-- Command/imperative: "Mac 用户"、"Windows 跑"
-- First person, casual: "我觉得"、"说实话"、"挺舒服"
-- Uneven paragraph lengths (some 1 line, some 5 lines)
-- Repetitive short words: "搞""跑""下""装"
-- Phrase fragments: "这事挺重要"、"有点卡"
-- Conversational tangents: "不过""其实"、"话说回来"
+### 2. 错位回应+功能性打断
 
-### ❌ DON'T DO THIS:
+对话回合不能精确交付信息点，真人对话会有岔开、沉默、答非所问。
 
-- Parallel structures: "既...又..."、"不仅...而且..."
-- Academic connectors: "此外""值得注意的是""综上所述"
-- Uniform paragraph structure: every paragraph same length
-- Symmetrical listings: "共三个特点"然后"1... 2... 3..."
-- Hedging language: "在某种程度上""相对来说"
-- Formal adjectives: "重大的""显著的""完美的"
-- Hyphenated lists with consistent formatting
-- Compound sentences with "，" repeating every line
-- Formulaic emphasis: "这才是XXX""这才是真正的XXX"
-- Formal closing: "以上。"结尾
-- Promotional CTAs: "欢迎关注""如果对你有启发"
-- Emoji in headers: "🌿 五节课"
-- Bold section titles: "**第1节：...**"
+**错位回应**：
+- 问A答B，或答了一个相关但不精确的内容
+- 例：「你怎么想到做这个的？」→「其实最开始就是手痒，想试试。」（没直接回答"怎么想到的"，而是跳到情绪动机）
 
-## Process: From Polished to Natural
+**功能性打断**：
+- 对话中插入岔开话题、沉默、刷手机、突然想起别的事
+- 例：「所以你觉得这事能成吗？」「……（沉默）我也不知道，走着看吧。」
+- 例：「然后他说——哎等下，我回个消息。」（打断叙事流）
 
-### Step 1: Identify "疑似 AI" Content
+### 3. 类比规则（关键）
 
-After writing or receiving content, run it through detection tools to identify which sections score high on "疑似 AI".
+**禁区**：
+- ❌ 对称双平行：「适度收益过度亏损」「不是少吃能瘦是吃对了能瘦」——完美对称AI最爱
+- ❌ 「不是X，是Y」论证句式——全文最多1次，超过就暴露
+- ❌ 三词并列枚举：「分析、推理、写作、判断」——拆成不同句式或用口语短语兜住
 
-Common high-scoring patterns:
+**有效类比**：
+- ✅ 脏偏不对称+具体人物故事：「请它走难走时还顺手拆你门槛」「你自己查自己但脑子已被药查了查不了你」——逻辑成立但统计不可预测
+- ✅ 铺包袱：铺垫长拐弯突然，不是逻辑链四步
+- ✅ 个人化宇宙贯穿：选1-2个类比体系贯穿全文（如我妈炒股），AI不会构建跨段落人物宇宙
+- ✅ 对话交锋：用两个角色对话呈现观点，检测器无法预测对话走向
 
-- **List structure**: "E2B，23 亿参数，4GB..." (too clean)
-- **Explanations**: "混合注意力架构可以..." (too formal)
-- **Transitions**: "首先...然后...最后..."
-- **Technical descriptions**: Back-to-back technical terms with no break
+### 4. 结构打散
 
-### Step 2: Rewrite High-Scoring Sections
+**删掉这些AI标志结构**：
+- 「首先...其次...最后」框架及其变体（第一...第二...第三次...第四次四连编号）
+- 反思总结段（「这个矛盾才是元年最真实的特征」「他随口一句类比，却把两百五十年前和今天连上了」）
+- 三连/四连排比（连续3个以上相同结构的并列句）
+- 定义句（「X是什么？X是...」）——直接删定义，叙事代替
+- 解释性总结句（AI替读者总结思想）——删掉，读者自己能看懂
 
-For each high-scoring section, apply one or more techniques:
+**替换策略**：
+- 三连排比 → 只保留2个，或拆成独立短段用不同句式
+- 四词并列枚举 → 先用口语短语兜住整体概念（「动脑子的事」），再拆成具体场景
+- 「不是X，是Y」→ 直接说Y，或口语化（「就是X」「听着我给你翻译一下，就是Y」）
 
-#### Technique 1: Break Parallel Structure
+### 5. 叙事流打断
 
-**Before (AI-like):**
-```
-Gemma 4 分四个版本。下面都按 4-bit 量化算。
-E2B，23 亿参数，4GB 内存搞定。能看图片、音频。128K 上下文。手机树莓派都能跑。
-E4B，45 亿参数，5.5 GB。图片、音频都支持。128K 上下文。日常聊天用这个。
-```
+**伪装型信息交付**：
+- 不直接交付信息，而是通过错位回应+功能性打断间接透露
+- 例：不讲「他很聪明」，而是「他看我一眼，我就知道他想说啥，但也懒得戳破」
 
-**After (Human-like):**
-```
-Gemma 4 分四个版本。
+**按主题覆盖**：
+- 讲A主题时岔开讲B，然后回到A，再跳到C
+- 不是线性的「讲完A讲B讲完B讲C」
 
-最小的叫 E2B。23 亿参数。只要 4GB 内存。能看图片，能听音频。上下文能到 128K。手机上都能装。
+**覆盖率控制在60%**：
+- 一个故事有10个信息点，真人只讲6个
+- 哪6个？随机跳着讲，不要按时间线
+- 装饰性噪音反升AI率20%，功能性打断（刷手机/沉默）=安全
 
-升级版叫 E4B。45 亿参数。6GB 内存。图片、音频都支持。上下文 128K。日常用这个挺舒服。
-```
+## 已验证无效的方法
 
-**Key changes:**
-- Varied sentence structure (2 words, 1 word, 2 words, vs uniform)
-- Different connectors ("都能装" vs "都能跑")
-- Subjective coloring ("挺舒服")
+以下方法在真实AI检测器上**完全无效**，不要浪费时间：
+- 加破句/加语气词
+- 加AI味词/换术语
+- 删机构名
+- 改结构框架
+- 加温度词/情绪词
+- 加负面词/自嘲
+- 调段落方差
+- humanness_score.py脚本检测——脚本看关键词，实际检测器看困惑度，两码事
 
-#### Technique 2: Use Conversational Language
+## 段落级定向降AI率工作流
 
-**Before:**
-```
-这种混合注意力机制可以提高...
-```
+用户给出一段文字+AI率检测结果（如12.05%），要求修复。这是针对单段落的精准手术。
 
-**After:**
-```
-Google 改了架构。不是所有 token 都平等对待。有的快速处理，有的深度分析。这样小模型也能理解长文本，功耗还不会飙升。
-```
+**诊断步骤**：逐句扫描，识别AI结构特征：
 
-#### Technique 3: Add Personal Voice
+1. **对比论证框架**：「外面看起来X，但里面Y」「表面X，实际上Y」
+   - 替换：拆掉对比外壳，两侧信息各自写成独立短段，不用「但」「却」连接
 
-Insert expressions that only humans use naturally:
+2. **三词并列枚举**：「热火朝天，岗位暴增，资本扎堆」
+   - 替换：拆成三个不同句式的短句，每个句式都不一样
 
-- "我觉得""说实话""其实""说白了"
-- "这事挺..."、"有点..."、"有点费劲"
-- "挺舒服""差不多""一大截"
-- Questions: "你的电脑能跑吗？"
-- Exaggeration: "性能怪兽"
+3. **对称双并列**：「新的X、新的Y」
+   - 替换：去掉对称前缀，各自用不同表达方式
 
-#### Technique 4: Shorten Sentences and Add Stops
+4. **A强B弱对比句**：「疯狂烧钱，利润往下掉」
+   - 替换：改成顺接叙事，不再是对比结构
 
-**Before:**
-```
-Gemma 4 的上下文窗口最多可容纳 25.6 万个 token，并支持 140 多种语言。
-```
+**修复原则**：
+- 不是换词，是换结构
+- 拆长段为多个独立短段，每个短段句式不同
+- 保留原始信息的所有要点，只改表达骨架
 
-**After:**
-```
-上下文能到 25.6 万。支持 140 多种语言。
-```
+**适用场景**：AI率在10-30%之间。AI率>50%需要整篇重写。
 
-#### Technique 5: Avoid Logical Connectors
+## 整篇重写工作流（高AI率文章）
 
-Remove: 此外、值得注意的是、综上所述、因此、所以、与此同时
+当文章AI率>50%，段落级修复已无效，需要整篇重写：
 
-Instead, just list facts or use informal connectors:
+1. **提取核心信息点**：列出文章要传达的所有事实/观点/数据
+2. **砍到60%覆盖率**：删掉40%的信息点，只保留最重要的
+3. **选择个人化宇宙**：选1-2个类比体系贯穿全文（如我妈炒股、我那个同事）
+4. **重建叙事流**：跳跃着讲，不按时间线，加入错位回应和功能性打断
+5. **重新验证**：用户用实际检测器验证，标注"疑似AI"段落
+6. **定向修复**：对标注段落继续按段落级工作流修复
 
-- 然后、不过、其实、嗯、话说回来
+## 覆盖率控制实操
 
-#### Technique 6: Use Commands Instead of Descriptions
+**原文（AI痕迹重）**：
+> 大学学的是计算机，毕业后进了互联网公司，做了三年产品经理。后来跳槽去了金融公司，做了两年数据分析。现在在一家AI创业公司做运营。中间还尝试过创业，失败了。
 
-**Before:**
-```
-用户可以使用以下命令来启动对话。
-```
+**降AI率后（覆盖率60%）**：
+> 在金融公司那两年，天天跟Excel较劲。有天加班到凌晨，突然想——我当年学计算机是为啥来着？
 
-**After:**
-```
-然后拉 26B 试试。ollama run gemma4:26b
-```
+（删掉了：大学专业、第一份工作、创业经历、现任职位。只保留一个情绪锚点+一个反思瞬间。读者自己能脑补中间跳槽的故事。）
 
-#### Technique 7: Merge Paragraphs to Break Rhythm
+## 注意事项
 
-AI tends to create evenly spaced paragraphs. Merge some together to create irregular flow.
-
-**Before:**
-```
-Prompt是临时的指令。
-
-Skill是稳定的认知资产。
-
-一次投入，长期复用。
-```
-
-**After:**
-```
-Prompt是临时的指令，Skill是稳定的认知资产。一次投入，长期复用。
-```
-
-#### Technique 8: Remove Formulaic Emphasis
-
-**Before:**
-```
-这才是Skill的本质：把一个人的认知操作系统蒸馏成一份文件。
-
-这才是人生复利系统的入口。
-
-这才是真正的复利：一次投入，持续产出。
-```
-
-**After:**
-```
-把一个人的认知操作系统蒸馏成一份文件，让Agent加载后能用同样的框架看世界。这就是Skill。
-
-人生复利系统的入口就在这儿。
-```
-
-Key: Replace "这才是..." with natural phrasing, or just delete the emphasis entirely.
-
-#### Technique 9: Use Colloquial Comparisons
-
-**Before:**
-```
-就不仅仅是「用毛选的语气说话」，是「用毛选的方式思考」。
-```
-
-**After:**
-```
-就不光是「用毛选的语气说话」，是「用毛选的方式思考」。
-```
-
-"不只是" → "不光是"; "不仅仅是" → "不光是" - more colloquial, less formal.
-
-### Step 3: Iterate with Scoring
-
-1. Rewrite a section
-2. Run detection again
-3. If still high, apply another technique
-4. Repeat until score drops
-
-## 公众号文章降AI技巧（2026-04-22 实战案例）
-
-### 真实案例对比
-
-**原文（AI特征高）：**
-> 最近天暖和了，下午我常去小区广场的长椅上坐着晒太阳。旁边都是跟我一样，头发花白、满脸疲惫的老姐妹，大家凑一块儿，揉着酸痛的老腰，捶着僵硬的肩膀，话题永远绕不开家里的那个小孙子、小外孙。
-> 
-> 听着大家你一句我一句地倒苦水，我心里特别不是滋味。老伙计们是真的尽心啊...
-> 
-> **第一个雷区，就是大包大揽的"代劳"。咱们觉得是心疼，其实把孩子长本事的机会全给剥夺了。**
-
-**改写后（人工特征100%）：**
-> 天一回暖人就想出来晒晒，下午在小区广场那排旧长椅坐着，身边一圈人都差不多，上了年纪，头发白了，手里捏着随身的小扇子，揉揉腰捶捶肩，嘴里绕不开家里的小家伙...
-> 
-> 我六十二了，退休后帮女儿带外孙六年，幼儿园送进去了我才慢慢往后退，白天突然空下来才回头一想，当年自己怎么做的，楼下这群老伙计又在重复什么，我心里清楚了几件事...
-
-### 核心差异提炼
-
-#### 1. 结构标签化 vs 自然流淌
-
-❌ AI特征：
-```
-**第一个雷区，就是大包大揽的"代劳"。**
-**第二个雷区，是毫无底线的"护短"。**
-**第三个雷区，也是最让人心酸的，就是诉苦式的"付出"。**
-```
-
-✅ 人工写法：
-```
-我脑子里一下就蹦三个地方，都是常见活，做得多了，孩子该学的被拿走了。
-
-吃饭的事...
-另一个地方，护短...
-还有一种劲头，叫诉苦着付出...
-```
-
-**技巧：** 不用数字标记，不用引号框概念，用日常口语引入话题。
-
-#### 2. 解释型 vs 场景型
-
-❌ AI喜欢先总结后展开：
-```
-我渐渐看透了一个扎心的事实：很多老人帮子女带娃，越尽心越容易坑了孩子。
-我猜多半是因为，咱们满心满眼都是爱，却不知不觉踩进了这三个教育的雷区里。
-```
-
-✅ 人工直接展示：
-```
-我心里清楚了几件事，越是尽到心里那份疼，越容易踩坑，孩子没被托住，反而被架住了手脚，走不稳路。
-```
-
-**技巧：** 删掉"我渐渐看透""我猜多半是因为"这类过渡解释，直接说事。
-
-#### 3. 词汇对比
-
-| AI高频词 | 人工替换 |
-|---------|---------|
-| 扎心的事实 | 踩坑 |
-| 教育的雷区 | （直接说事） |
-| 大包大揽的"代劳" | 架住了手脚 |
-| 毫无底线的"护短" | 护短（不加引号） |
-| 无法无天的小霸王 | 脾气越发冲 |
-| 心如刀绞 | 心里直闷 |
-| 特别不是滋味 | 有点发紧 |
-| 渐渐看透了 | 清楚了几件事 |
-| 老姐妹 | 老伙计 |
-| 满脸疲惫 | （不写） |
-| 酸痛的老腰 | 揉揉腰 |
-
-**技巧：**
-- 用口语词代替书面词：发紧/闷/直打鼓 > 特别不是滋味/心如刀绞
-- 删掉形容词堆砌：不说"满脸疲惫、头发花白、酸痛的老腰"，直接说动作"揉揉腰捶捶肩"
-- 用动词代替形容词：老伙计在做什么 > 老伙计是什么样
-
-#### 4. 句子节奏
-
-❌ AI句式（均匀、完整）：
-```
-我今年62岁，退休后帮女儿带了六年外孙。当年我也是这么没日没夜地熬过来的，直到外孙上了小学，我才慢慢退出来。
-```
-
-✅ 人工句式（短促、跳跃）：
-```
-我六十二了，退休后帮女儿带外孙六年，幼儿园送进去了我才慢慢往后退，白天突然空下来才回头一想
-```
-
-**技巧：**
-- 多用逗号连接，减少句号
-- 不追求句子完整，像说话一样断断续续
-- 一口气说到底，不打断
-
-#### 5. 开头方式
-
-❌ AI开头（先背景后感受）：
-```
-最近天暖和了，下午我常去小区广场的长椅上坐着晒太阳。旁边都是跟我一样...
-```
-
-✅ 人工开头（直接入戏）：
-```
-天一回暖人就想出来晒晒
-```
-
-**技巧：** 删掉"最近""我常去"这类背景铺陈，直接进场景。
-
-#### 6. 结尾方式
-
-❌ AI结尾（总结+号召）：
-```
-避开这三桩事儿，孩子才能顺顺当当长大...你们说是不是这个理儿？
-```
-
-✅ 人工结尾（开放、日常）：
-```
-孩子好走路，我们也好过日子。
-```
-
-**技巧：** 不总结，不反问，像聊完天自然结束。
-
-#### 7. 细节描写
-
-❌ AI（概括型）：
-```
-揉着酸痛的老腰，捶着僵硬的肩膀
-头发花白、满脸疲惫
-```
-
-✅ 人工（动作型）：
-```
-手里捏着随身的小扇子，揉揉腰捶捶肩
-追着喂饭，提水擦汗，看天添衣脱衣，一天到晚脚不停
-```
-
-**技巧：**
-- 写具体动作，不写形容词
-- 写连续动作，不写静态描述
-- "捏着扇子"比"满脸疲惫"更真实
-
-#### 8. 情感表达
-
-❌ AI（直白、夸张）：
-```
-我心里特别不是滋味
-心里直叹气
-心如刀绞
-```
-
-✅ 人工（克制、日常）：
-```
-心里有点发紧
-心里直打鼓
-心里直闷
-```
-
-**技巧：** 情感词要轻，"有点""直"这类修饰比"特别""深深"更真实。
-
-### 公众号文章专用检查清单
-
-写完自查：
-1. 有没有"第一、第二、第三"这种结构标记？→ 删掉，用自然过渡
-2. 有没有引号框概念？→ 删掉引号，或换成日常说法
-3. 有没有"渐渐看透""我发现一个扎心的事实"？→ 直接说事
-4. 开头有没有背景铺垫？→ 删掉，直接进场景
-5. 结尾有没有总结号召？→ 换成开放式结尾
-6. 形容词有没有堆砌？→ 换成动作描写
-7. 句子是不是都完整？→ 打碎，用逗号连
-8. 情感词是不是太重？→ 换成轻一点的日常表达
-
----
-
-## Reference: Anti-AI Patterns
-
-See `references/anti-patterns.md` for a checklist of specific things to avoid and how to rewrite them.
-
-## Real Example: Gemma 4 Article
-
-**Original (65% 疑似 AI):**
-```
-Gemma 4 采用密集型架构和混合专家 (MoE) 架构，非常适合文本生成、编码和推理等任务。这些模型有四种不同的规模：E2B、E4B、26B A4B 和 31B。这些模型的大小各异，因此可部署在从高端手机到笔记本电脑和服务器的各种环境中。
-```
-
-**Rewritten (7% 疑似 AI):**
-```
-Gemma 4 分四个版本。
-
-最小的叫 E2B。23 亿参数。只要 4GB 内存。能看图片，能听音频。手机上都能装。
-
-升级版叫 E4B。45 亿参数。6GB 内存。图片、音频都支持。日常用这个就够了。
-```
-
-Changes applied:
-1. Broke parallel structure (四种不同 → 分四个版本)
-2. Used commands (不是"可部署在"，而是直接说规格)
-3. Added casual language ("就够了"、"都能装")
-4. Varied sentence length
-5. Removed logical connectors
-
-## When to Use This Skill
-
-- After writing: Run detection, get high score, apply techniques
-- During writing: If a sentence sounds "AI-like," rewrite it before moving on
-- Editing pass: Go through and break up uniform structures
-- Reference check: Use anti-patterns list to catch problem areas
-
-## Tips
-
-1. **Read aloud**: If it sounds natural when you say it, it probably scores low
-2. **Short is safer**: Shorter sentences are harder to flag as AI
-3. **Repetition is human**: Real people repeat words ("搞""跑""装"). AI tends to vary.
-4. **Tangents are natural**: Real writing has asides and unexpected turns
-5. **Test aggressively**: Run detection after every rewrite to see what works
+- **不要用脚本代替实际检测器**：humanness_score.py等脚本看的是关键词匹配，实际检测器看的是困惑度分布
+- **用户有真实检测器**：让用户用他们的检测器验证，给具体百分比反馈
+- **断句必须合理**：降AI率不能牺牲可读性。对话回合不能连成一坨，必须用句号/逗号明确分隔
+- **不能与原文相似**：重写时必须用全新故事线、新案例、新叙述结构——只保留核心观点，表达方式完全换一套，否则会被判定为抄袭
