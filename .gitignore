@@ -162,3 +162,4 @@ comic/
 *.pyc
 package.json
 package-lock.json
+prompts
