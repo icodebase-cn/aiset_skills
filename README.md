@@ -63,7 +63,7 @@ Type "/" in the chat interface to invoke skills directly.
 | **ai-generation-skills** | AI-powered generation backends | [image-gen](#aiset-image-gen), [danger-gemini-web](#aiset-danger-gemini-web), [seedance-video](#aiset-seedance-video) |
 | **utility-skills** | Utility tools for content processing | [url-to-markdown](#aiset-url-to-markdown), [danger-x-to-markdown](#aiset-danger-x-to-markdown), [compress-image](#aiset-compress-image), [format-markdown](#aiset-format-markdown), [wechat-article-extractor](#aiset-wechat-article-extractor), [markdown-to-html](#aiset-markdown-to-html), [find-skills](#find-skills), [obsidian-skills](#obsidian-skills), [obsidian-bases](#obsidian-bases), [obsidian-markdown](#obsidian-markdown), [remotion-best-practices](#remotion-best-practices), [skill-creator](#skill-creator), [volcengine-video-understanding](#aiset-volcengine-video-understanding) |
 | **marketing-skills** | Marketing growth and conversion optimization | [product-marketing-context](#product-marketing-context), [seo-audit](#seo-audit), [copywriting](#copywriting), [page-cro](#page-cro), [signup-flow-cro](#signup-flow-cro), [onboarding-cro](#onboarding-cro), [analytics-tracking](#analytics-tracking), [content-strategy](#content-strategy), [customer-research](#customer-research), [pricing-strategy](#pricing-strategy) |
-| **writing-skills** | Creative writing and storytelling | [salt-story](#salt-story) |
+| **writing-skills** | Creative writing and storytelling | [salt-story](#salt-story), [fiction-writer](#fiction-writer) |
 
 ## Update Skills
 
@@ -897,6 +897,54 @@ Salt Selection Story Writing - Generate plot-twisting, engaging, non-AI-tasting 
 - Three-dimensional characters with flaws
 - Natural plot twists with proper foreshadowing
 - Authentic, non-AI writing style
+
+#### fiction-writer
+
+Chinese creative writing skill combining story generation and human-touch polishing in one. Two modes: **Generation Mode** (turn a theme/idea into a complete, gripping Chinese short story with hooks, escalation, and anti-AI-language) and **Polish Mode** (polish your own writing by only removing AI-scent, preserving your voice and presence).
+
+**Generation Mode** — write a new story:
+
+```
+Help me write a wuxia short story about a scholar who can't fight, trapped in a deadly jianghu scheme
+```
+
+**Generation Mode** — get options first:
+
+```
+Generate a story for me, give me some directions to choose from first
+```
+
+**Generation Mode** — reference a classic structure without copying:
+
+```
+Use the "fall from grace and comeback" structure from God of Cookery, but set it in a cultivation world
+```
+
+**Polish Mode** — refine your own writing:
+
+```
+I wrote this, help me polish it but don't change too much:
+[paste your text]
+```
+
+**Polish Mode** — remove AI taste:
+
+```
+This text has too much AI flavor, make it sound like a real person wrote it:
+[paste text]
+```
+
+**Supported Genres**: Wuxia, Cultivation/Xianxia, Suspense/Mystery, Modern Workplace/Urban, Sci-Fi, Romance/Emotional, Short-drama style, Web novel samples
+
+**Key Features**:
+- Option-based prewrite flow before drafting (emotion, pressure relationship, conflict arena)
+- 9 classic beat cards (R/S/E/P categories) for remix without copying protected works
+- Genre-aware quality rubrics (7 genres with reader promise + specific checkpoints)
+- Anti-AI-language gate (8 high-risk signal types + replacement reference)
+- Post-edit checklist with per-change documentation
+- 2 complete case studies (original vs AI-polish-fail vs correct-polish, three versions side by side)
+
+**License**: MIT
 
 ### Utility Skills
 

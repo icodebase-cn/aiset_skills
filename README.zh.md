@@ -63,7 +63,7 @@ npx skills add icodebase-cn/aiset_skills
 | **ai-generation-skills** | AI 生成后端 | [image-gen](#aiset-image-gen), [danger-gemini-web](#aiset-danger-gemini-web), [seedance-video](#aiset-seedance-video) |
 | **utility-skills** | 内容处理工具 | [url-to-markdown](#aiset-url-to-markdown), [danger-x-to-markdown](#aiset-danger-x-to-markdown), [compress-image](#aiset-compress-image), [format-markdown](#aiset-format-markdown), [wechat-article-extractor](#aiset-wechat-article-extractor), [markdown-to-html](#aiset-markdown-to-html), [find-skills](#find-skills), [obsidian-skills](#obsidian-skills), [obsidian-bases](#obsidian-bases), [obsidian-markdown](#obsidian-markdown), [remotion-best-practices](#remotion-best-practices), [skill-creator](#skill-creator), [volcengine-video-understanding](#aiset-volcengine-video-understanding) |
 | **marketing-skills** | 营销增长技能 | [product-marketing-context](#product-marketing-context), [seo-audit](#seo-audit), [copywriting](#copywriting), [page-cro](#page-cro), [signup-flow-cro](#signup-flow-cro), [onboarding-cro](#onboarding-cro), [analytics-tracking](#analytics-tracking), [content-strategy](#content-strategy), [customer-research](#customer-research), [pricing-strategy](#pricing-strategy) |
-| **writing-skills** | 创意写作与故事创作 | [salt-story](#salt-story) |
+| **writing-skills** | 创意写作与故事创作 | [salt-story](#salt-story), [fiction-writer](#fiction-writer) |
 
 ## 更新技能
 
@@ -872,6 +872,54 @@ SEO审计与优化 - 审计、诊断和优化网站的SEO问题，提升搜索�
 - 人物立体，有缺陷更真实
 - 反转自然，伏笔提前埋设
 - 去AI味，口语化表达
+
+#### fiction-writer
+
+中文创意写作 skill，整合短篇小说生成与文字人味儿保留两大能力。双模式设计：**生成模式**（从主题/想法到完整的、有钩子的中文短篇，含冲突升级和去AI味）和 **打磨模式**（只做减法，帮你去掉AI味、不抹掉你的存在感）。
+
+**生成模式** — 写一个新故事：
+
+```
+帮我写一个武侠短篇，不会武功的书生误入江湖死局
+```
+
+**生成模式** — 先给选项再写：
+
+```
+帮我生成一个小说，先给几个方向让我选
+```
+
+**生成模式** — 参考经典结构（不照搬）：
+
+```
+用《食神》那种跌落再翻身的结构，换成修仙故事
+```
+
+**打磨模式** — 润色自己写的文字：
+
+```
+这段我写的，帮我润色一下，别改太狠：
+[粘贴你的文字]
+```
+
+**打磨模式** — 去 AI 味：
+
+```
+这段 AI 味太重了，帮我改得像人写的：
+[粘贴文字]
+```
+
+**支持题材**：武侠、修仙/仙侠、悬疑推理、现代职场/都市、科幻、情感/爱情、短剧风、网文样章
+
+**核心特性**：
+- 选项式前期访谈流程（主情绪/高压关系/冲突场）
+- 9 张经典桥段卡牌（R/S/E/P 四类），重构而非照搬
+- 7 种题材质量评分标准（每种含读者承诺 + 专项检查 + 常见失败模式）
+- 去 AI 味语言门控（8 类高危信号 + 替换词参考）
+- 改稿事后检查清单（A–F 六组，含交稿格式模板）
+- 2 个完整改稿案例解剖（原文/AI润色失败版/正确打磨版三版并排）
+
+**许可证**：MIT
 
 ### 工具技能 (Utility Skills)
 

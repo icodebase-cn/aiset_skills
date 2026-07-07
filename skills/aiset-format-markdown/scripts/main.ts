@@ -113,6 +113,9 @@ export function formatMarkdown(
 
     result.success = true;
     console.log(`✓ Formatted: ${filePath}`);
+    console.log(`---FORMATTED_CONTENT_START---`);
+    console.log(formattedContent);
+    console.log(`---FORMATTED_CONTENT_END---`);
   } catch (error) {
     result.error = error instanceof Error ? error.message : String(error);
     console.error(`✗ Format failed: ${result.error}`);

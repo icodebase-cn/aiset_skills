@@ -260,16 +260,29 @@ npx -y bun ${SKILL_DIR}/scripts/main.ts article.md --no-spacing --no-emphasis
 
 ### Step 8: Display Results
 
+脚本执行后，stdout 中会包含 `---FORMATTED_CONTENT_START---` 和 `---FORMATTED_CONTENT_END---` 标记，标记之间是格式化后的完整 Markdown 内容。
+
+**必须将格式化后的完整内容展示给用户**，不要只显示摘要。格式如下：
+
+1. 先显示格式化摘要（变更项）
+2. 然后输出完整的格式化后 Markdown 内容（从脚本输出中 `---FORMATTED_CONTENT_START---` 和 `---FORMATTED_CONTENT_END---` 之间提取）
+
 ```
-**Formatting complete**
+**格式化完成**
 
-File: posts/2026/01/09/example/final-formatted.md
+文件: posts/2026/01/09/example/final-formatted.md
 
-Changes:
-- Added title: [title content]
-- Added X bold markers
-- Added X lists
-- Added X code blocks
+变更内容:
+- 添加标题: [title content]
+- 添加 X 个粗体标记
+- 添加 X 个列表
+- 添加 X 个代码块
+
+---
+
+以下是格式化后的完整内容：
+
+[在此输出完整的格式化后 Markdown 内容]
 ```
 
 ## Formatting Example
