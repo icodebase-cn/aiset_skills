@@ -1,49 +1,45 @@
 ---
 name: aiwriter
 description: |
-  一键扩写公众号长文 + 作者方法论分析 + 微信公众号文章归档。三种触发模式：
-  1. 写文章：当用户输入 "aiwriter"、"一键写文"、"快速写文章"、"用AI写" + 素材内容时触发写作流程
-  2. 方法论分析：当用户输入 "方法论分析"、"分析作者"、"拆解博主"、"博主分析"、"作者分析" + 作者名/文章目录时触发方法论分析流程
-  3. 公众号归档：当用户输入 "归档公众号"、"采集公众号"、"公众号文章归档"、"归档微信文章" + 公众号名或文章链接时触发归档流程
-  写文章使用 aiset-writer skill 扩写为公众号长文；方法论分析对多篇正文进行数据驱动的可解释分析；公众号归档采集公开微信文章正文与图片，按公众号隔离保存为本地 Markdown 归档，并可自动衔接方法论分析。
+  一键扩写公众号长文。当用户输入 "aiwriter"、"一键写文"、"快速写文章"、"用AI写" + 素材内容时触发写作流程，使用 aiset-writer skill 的风格内核扩写为公众号长文。
   注意：Hermes skill靠关键词匹配触发，不是靠斜杠命令。不要用 /aiwriter 开头。
 ---
 
 # 公众号长文升级版(aiwriter)
 
 ## 描述
-一键扩写公众号长文 + 作者方法论分析 + 微信公众号文章归档。
+一键扩写公众号长文。
+
+## 可用工具映射
+
+本 skill 已被注册为 Agent 类 skill，执行时可以使用以下工具。文档中若出现旧 Hermes 工具名，请按以下映射使用：
+
+- `web_fetch`：HTTP 抓取网页内容（替代旧 `web_extract`）
+- `web_playwright`：Playwright 无头浏览器访问（替代旧 `browser_navigate` / `browser_snapshot` / `browser_console`）
+- `skill_execute`：执行带有入口脚本的 skill，参数为 `skill_name` 和 `args`
+- `exec`：执行 shell 命令或 Python 脚本（替代旧 `terminal` / `execute_code`）
+- `client_file_operations`：文件读写，通过 `operation` 参数指定 `read` / `write` / `patch` / `list`（替代旧 `write_file` / `read_file` / `patch`）
 
 ## 触发条件
 
-**写文章模式**：用户在消息中提到"aiwriter"、"一键写文"、"快速写文章"等关键词时触发。后面的内容就是写作素材。
-
-**方法论分析模式**：用户在消息中提到"方法论分析"、"分析作者"、"拆解博主"、"博主分析"、"作者分析"等关键词时触发。后面跟的是作者名或文章目录路径。
-
-**公众号归档模式**：用户在消息中提到"归档公众号"、"采集公众号"、"公众号文章归档"、"归档微信文章"等关键词时触发。后面跟的是公众号名称或微信文章链接。
+**触发条件**：用户在消息中提到"aiwriter"、"一键写文"、"快速写文章"等关键词时触发。后面的内容就是写作素材。
 
 **重要：Hermes skill靠关键词匹配触发，不是靠斜杠命令。** `/aiwriter` 开头会被Hermes当成系统命令报错"Unknown command"。直接打 `aiwriter xxx` 或 `一键写文 xxx` 即可触发本skill。
 
 示例：
 - `aiwriter Ring-2.6-1T开源并上线OpenRouter` — 写公众号文章
-- `方法论分析 半佛仙人` — 分析指定作者的内容方法论
-- `分析作者 /path/to/articles/` — 分析指定目录下的文章
-- `拆解博主xxx 他的文章在/home/user/docs/` — 拆解指定博主的方法论
-- `归档公众号 半佛仙人` — 采集公众号最近50篇文章归档
-- `采集公众号 卢泓言 最近10篇` — 采集指定篇数的公众号文章
-- `公众号文章归档 https://mp.weixin.qq.com/s/xxx` — 从微信文章链接开始归档
 - `aiwriter antirez/ds4 DeepSeek 4 Flash` — 用这个GitHub趋势仓库写公众号文章
 - `aiwriter OpenAI大规模重组` — 用这条行业动态写公众号文章
 - `一键写文 fiction_writer人味儿写作心法` — 用这个开源项目写头条号文章
 - `更新文章5413` 或 `修改articleId=5413` — 更新已提交到千集网站的文章（用edit接口）
-- `跑humanizer` / `用服务降AI率` / `帮我降AI率` — 对已写好的文章执行humanizer服务降AI率处理（步骤7）
+- `降AI率` / `优化AI率` / `减少AI味` — 通过写作风格内嵌或 reduce-ai-detection skill 手动优化文章AI率（步骤7，当前环境未部署 humanizer 服务）
 
 当用户提到"更新文章"、"修改文章"并带有articleId数字时，跳过写作流程（步骤1-6），直接读取已有文章文件。edit接口用 X-Internal-Key header（与create相同），title和content必填。
 
 ## 执行流程
 
 1. **提取素材关键词**：从用户消息中提取关键词后面的内容（标题、话题、产品名等）
-   - **如果用户提供的是GitHub URL**（如 `aiwriter https://github.com/aaron-he-zhu/seo-geo-claude-skills.git`），跳过步骤2，直接进入步骤3用web_extract/terminal curl抓取README内容，再进入步骤4搜索补充资料。不需要跑推送数据源脚本
+   - **如果用户提供的是GitHub URL**（如 `aiwriter https://github.com/aaron-he-zhu/seo-geo-claude-skills.git`），跳过步骤2，直接进入步骤3用`web_fetch`或`exec`执行curl抓取README内容，再进入步骤4搜索补充资料。不需要跑推送数据源脚本
    - **如果用户提供的是关键词**（如 `aiwriter Ring-2.6-1T开源`），走完整步骤2→3→4流程
    - **如果对话上下文中已有趋势数据**（如用户先问"github趋势"看到trending列表，再指定某个项目写文章），跳过步骤2，直接从上下文中提取项目信息（名称、描述、stars、语言），再进入步骤3访问项目README和步骤4搜索补充资料
 2. **从推送数据源找回完整信息+链接**：
@@ -53,20 +49,20 @@ description: |
    - AI HOT 条目：提取标题、来源、摘要、**URL链接**
    - 如果关键词在AI HOT条目中，还要用 aihot skill 的 API（带UA）再次查询获取完整字段（summary全文、url等）
 3. **访问原始链接获取详细内容**：
-   - 用 browser_navigate 或 curl 访问从推送数据中提取到的 URL（GitHub仓库→读README；AI HOT新闻→读原文）
+   - 用 `web_playwright` 或 `exec` 执行 curl 访问从推送数据中提取到的 URL（GitHub仓库→读README；AI HOT新闻→读原文）
    - **今日头条文章反爬绕过**：桌面版页面返回空HTML，必须用移动端API `https://m.toutiao.com/i{ARTICLE_ID}/info/`，加手机UA header（如 `Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X)`），返回JSON中 `data.content` 为HTML正文，`data.title` 为标题。文章ID从URL中提取（如 `article/7646058214958596654` → `7646058214958596654`）
-   - **curl被拦截时的备选方案**：如果terminal curl访问头条API被拦截（BLOCKED），用browser_navigate访问同一个移动端API URL，页面返回JSON，再用browser_console执行 `document.body.innerText` 提取完整JSON，Python json.loads解析即可。此方法同样适用于其他curl被拦但浏览器可访问的场景
-   - **微信文章验证码拦截的备选方案**：当web_extract返回空内容且browser_navigate遇到「环境异常」验证码拦截时（微信公众号常见），不要反复尝试浏览器。用web_search搜索文章标题关键词，找到转载/镜像站点（常见于aixq.cc、掘金juejin.cn、知乎zhuanlan、CSDN等），这些站点通常有完整正文且无验证码。搜索结果里的description字段已经包含大段正文，必要时再用web_extract从镜像站点获取全文。实测比反复折腾浏览器或curl快10倍
-   - **GitHub页面内容提取技巧**：当browser_snapshot返回的页面内容被截断（常见于长README），用browser_console执行 `document.querySelector('article.markdown-body')?.innerText?.substring(0, 8000)` 提取正文，分段增大substring偏移量可获取完整内容。比反复scroll+snapshot效率高很多
+   - **curl被拦截时的备选方案**：如果`exec`执行curl访问头条API被拦截（BLOCKED），用`web_playwright`访问同一个移动端API URL，页面返回JSON；如需执行JavaScript提取内容，再用`exec`运行Python+Playwright脚本执行 `document.body.innerText` 提取完整JSON，Python json.loads解析即可。此方法同样适用于其他curl被拦但浏览器可访问的场景
+   - **微信文章验证码拦截的备选方案**：当`web_fetch`返回空内容且`web_playwright`遇到「环境异常」验证码拦截时（微信公众号常见），不要反复尝试浏览器。用`web_fetch`访问搜索引擎搜索文章标题关键词，找到转载/镜像站点（常见于aixq.cc、掘金juejin.cn、知乎zhuanlan、CSDN等），这些站点通常有完整正文且无验证码。搜索结果里的description字段已经包含大段正文，必要时再用`web_fetch`从镜像站点获取全文。实测比反复折腾浏览器或curl快10倍
+   - **GitHub页面内容提取技巧**：当`web_playwright`返回的页面内容被截断（常见于长README），用`web_playwright`的`selector`参数提取 `article.markdown-body` 等指定元素；如需更灵活提取，用`exec`运行Python+Playwright脚本执行 `document.querySelector('article.markdown-body')?.innerText?.substring(0, 8000)`，分段增大substring偏移量可获取完整内容。比反复scroll+snapshot效率高很多
    - 提取原文的核心事实、关键数据、产品特性、团队背景等实质性信息
    - 这是写作的**核心素材**，不是抄原文，而是从中提取事实点
 4. **上网搜索补充资料**：
    - 用搜索工具搜索该话题的背景资料、各方观点、竞品对比、用户反馈
    - 搜索3-5个不同角度的资料，确保信息充分
-   - 记录所有来源链接（文章末尾需要列出）
+   - 记录原始素材链接（仅用于提交 API 的 `sourceUrl` 字段，**不要**在文章末尾列出来源）
 5. **加载写作skill**：根据目标平台选择对应skill
-   - **公众号文章**（默认）：调用 `skill_view(name="aiset-writer")` — 无小标题、叙事聊天流
-   - **头条号文章**（用户提到"头条号"/"头条版本"/"写头条"时）：调用 `skill_view(name="toutiao-writer")` — 有小标题、编号列表、对比表格、代码块
+   - **公众号文章**（默认）：用 `client_file_operations(operation="read", path="/proj/aiblog/server/aiset_skills/skills/aiset-writer/SKILL.md")` 读取规范并内化其风格内核 — 无小标题、叙事聊天流
+   - **头条号文章**（用户提到"头条号"/"头条版本"/"写头条"时）：如存在 `toutiao-writer` skill，同样用 `client_file_operations(operation="read", path="/proj/aiblog/server/aiset_skills/skills/toutiao-writer/SKILL.md")` 读取其规范；若不存在，则在 aiset-writer 风格内核基础上自行采用头条号格式（有小标题、编号列表、对比表格、代码块）
    - 同时加载两个skill的规范，头条号文章仍遵循aiset-writer的风格内核（私人视角、判断力、句式断裂），但结构和格式按toutiao-writer执行
 6. **写作公众号长文**：
    - 严格遵循 aiset-writer 的风格内核（节奏感、私人视角、判断力、亲自下场、句式断裂）
@@ -74,75 +70,22 @@ description: |
    - **不可以抄袭**：不能照搬原文的表述方式，必须用全新故事线和叙述结构
    - 只保留素材的核心事实/观点内核，表达方式完全换一套
    - 用原始链接内容+搜索补充资料增加文章的信息量和深度
-7. **降AI率处理（可选）**：默认不执行，仅当用户明确要求时才跑（如"跑humanizer"、"用服务降AI率"、"帮我降AI率"）
+7. **降AI率处理（可选）**：默认不执行，仅当用户明确要求时才跑。当前环境未部署 humanizer 服务，只能通过以下方式优化：
 
-   **降AI率优先级**：取决于文章类型，见下方"文章类型与降AI率策略"
+   - **A类文章（经验分享/口语叙事）**：从第一稿就内嵌人类语言模式，不依赖外部服务
+   - **B类文章（科技分析/行业评论）**：加载 `reduce-ai-detection` skill，识别AI信号段落，逐段手动改写
 
-   实测结论：原文100%疑似AI → humanizer后69%人工特征，效果远优于手动改写4段AI信号（仍100%）。humanizer虽有翻译腔问题，但降AI率数值碾压手动改写，提交网站必须用humanized版本。
-
-   **翻译腔严重程度警告**：humanizer的translation_chain方法（中→英→中）对结构化中文文章会产生极端翻译artifact。实测案例（80段头条号文章）：
-   - 中文俚语被荒谬翻译："铲屎官"→"劣质挖掘机"/"收集便便的人"，"赛道"→"卡车/轨道"，"泼冷水"→"洗冷水澡"
-   - 平台术语被错译："赞赏/打赏"→"感恩/评估/评价"，"搬运工"→"Porter"
-   - 金融/技术术语被错译："问财"→"文哉/文采"，"东财"→"动菜"，"同花顺"→"Flush/通化顺"，"tushare"→"分享/托共享"，"Claude Code"→"克劳德码"
-   - 事实性错误（最危险）："我国"→"日本"，"逆向私有接口"→"反向私有接口"
-   - 日文字符混入中文文本：如"ローンチからわずか 2 周间で"直接插入中文段落
-   - 英式句式大量混入中文，markdown格式（小标题、编号列表）被破坏
-   - 半句英文未翻译：如"The shell encapsulated by akshare is actually reverse engineering..."整句保留英文
-   - **结论**：humanizer输出必须逐段人工校对，修正翻译artifact后再提交。校对重点：中文俚语/网络用语、平台专有名词、比喻和成语、markdown结构标记、事实性错误（如"我国"→"日本"）、日文混入、半句英文残留。
-
-   **效率建议**：校对翻译artifact建议先用execute_code做批量替换（把所有已知误译做成corrections列表一次性处理），再用patch做零散残留修正。逐条patch太慢，20+条修改耗时很长。
-
-   **重写策略（重要）**：当humanizer产出40+条翻译artifact时，逐条修补效率极低且永远修不完。实测更优路径是：以humanizer输出为结构参考（保留其打破节奏、变化句式的结构效果），从头重写全文，所有术语和表达回归正确中文。这样一次write_file就完成，比40+条patch快10倍，且不会残留artifact。
-
-   **⚠ 严重踩坑（本次session实测）**：以humanizer输出为"结构参考"从头重写时，重写过程本身会再次注入AI指纹（因为重写还是LLM生成的）。实测案例：原文AI率45%，humanizer输出翻译腔严重，以humanizer为结构参考从头重写后AI率仍45%（甚至binoculars从86%微升到87%），用户反馈仍100%疑似AI。**根因**：从头重写=LLM重新生成全文=重新注入AI叙事指纹，humanizer的结构变化被新AI指纹覆盖了。
-
-   **正确做法（实测验证）**：不要从头重写，而是直接在humanizer输出上做**最小化修正**——只修事实性错误（专有名词误译如"克劳德寓言5"→"Claude Fable 5"，"仟吉科技"→"千集技术"），保留humanizer的翻译腔、怪表达、句断结构。翻译腔和奇怪表达正是降AI率的效果所在，改回流畅中文等于废掉humanizer的工作。修正后只检查错别字和逻辑错误，绝对不改行文风格。
-
-   **最小化修正的具体范围**：
-   - 专有名词误译（品牌名、产品名、人名、网址）
-   - 事实性错误（"我国"→"日本"这类严重误译）
-   - 日文混入、半句英文残留
-   - 错别字
-   - **绝对不改**：翻译腔的句式、怪表达、句断位置、段落合并拆分
-
-   **最小化修正后仍需拉逗号比**：humanizer会把逗号流拆成大量短句（句号断点），逗号/句号比从合规2-6:1暴跌到1.0-1.5:1。修正后需批量将同一叙事流中的句号改逗号，目标拉回2.0+:1。用execute_code做批量替换（"。但"→"，但"、"。也"→"，也"等模式）比逐条patch快10倍。
-
-   **效果边界**：humanizer对偏口语化原文效果极差。实测案例：原文AI率44%（已偏口语风格），humanizer+校对后43%，几乎无效。humanizer主要对结构化、书面化、AI痕迹明显的文章有效（实测100%→69%），对已有口语流的文本反而可能注入新AI指纹。
-
-   **humanizer对B类文章逗号比的副作用**：humanizer的translation_chain会把中文长逗号流拆成大量短句（句号断点），导致逗号/句号比从合规的2-6:1暴跌到0.8:1。实测案例：原文逗号比2.1:1 → humanizer后0.8:1。更严重的是，大量句号断点让roberta检测器分数从0.47%涨到31.79%，反而增加了综合AI率。**对策**：以humanizer输出为结构参考从头重写时，必须将同一叙事流中的句号改为逗号（只在语义转折处保留句号），拉回逗号比到2-6:1合规范围。
-
-   **两种降AI率方式**：
-
-   **方式A：humanizer服务（首选，降AI率效果最强）**
-   - 项目路径：`/proj/humanize-text-zh`
-   - 运行命令（后台，因处理耗时5-10分钟）：
-     ```bash
-     source /opt/miniconda3/etc/profile.d/conda.sh && conda activate aienv && cd /proj/humanize-text-zh && python -m src.humanizer -f {输入文件} --output {输出文件}
-     ```
-   - 如需指定方法，加 `--method translation_chain`（默认方法已在config.toml中配置）
-   - 如需先检测AI率：
-     ```bash
-     source /opt/miniconda3/etc/profile.d/conda.sh && conda activate aienv && cd /proj/humanize-text-zh && python -m src.humanizer --detect -f {输入文件}
-     ```
-   - 输入文件=写好的文章md，输出文件=humanized版本（命名规范：原文件名加`-humanized`后缀）
-   - 因humanizer逐段处理耗时较长（5000字约5-10分钟），**必须用 terminal(background=true) 运行**，配合 notify_on_complete=true 等待完成
-   - humanizer完成后，必须检查输出文件的可读性：断句是否合理、段落结构是否被破坏
-   - 将 humanized 版本内容读入，逐段对比原文，确认口语流和叙事节奏没有被摧毁
-   - **方式B：reduce-ai-detection手动改写（补充手段）**
-   - 加载 reduce-ai-detection skill，识别AI信号段落，逐段改写
-   - 优点：保持口语流和aiset-writer风格，可控性强
-   - 缺点：实测效果远不如humanizer（手动改写4段后仍100%疑似AI）
-   - 适合：humanizer不可用时的备用方案
+   **降AI率原则**：改写只在原文基础上做最小化调整，不改行文风格；优先通过写作风格内嵌降低AI痕迹，必要时再加载 `reduce-ai-detection` skill。
 
 ## 文章类型与降AI率策略
 
-**关键发现**：AI检测器的核心信号是句子节奏（逗号/句号比），不是用词。AI文章典型比率1-2，真人经验分享文比率8-12。humanizer会把长逗号流拆成短句，比率从11降到1.5，反而破坏了最关键的人类语言特征。
+**关键发现**：AI检测器的核心信号是句子节奏（逗号/句号比），不是用词。AI文章典型比率1-2，真人经验分享文比率8-12。
 
 据此，文章分为两类：
 
 ### A类：经验分享/口语叙事型文章
 **特征**：个人经历、投稿经验、踩坑心得，类似朋友圈长文或论坛帖子
-**策略**：不用humanizer，从第一稿就内嵌人类语言模式
+**策略**：从第一稿就内嵌人类语言模式
 - **核心指标**：逗号/句号比≥8，平均句长≥80字，40字以上无句号段≥5个
 - **写作技法**：长逗号流叙述（一段话只有1-2个句号，中间全用逗号）、叙事跳跃、口语词穿插（妥妥/白嫖/韭菜/扑街/搞心态等）、不完美的过渡
 - **操作步骤**：写完后只做(1)错别字修正 (2)单词语境替换（如术语误译） (3)结构性调整（删多余编号/分隔线），绝对不改写整句
@@ -150,10 +93,10 @@ description: |
 
 ### B类：科技分析/行业评论型文章
 **特征**：产品分析、行业趋势、技术解读，偏书面结构化
-**策略**：先用humanizer处理，再校对翻译artifact
-- humanizer对结构化书面文章有效（实测100%→69%）
-- 但需要仔细校对翻译artifact（俚语错译、术语误译、日文混入、半句英文残留等）
-- 校对后只做单词替换和结构调整，不改写句子内容（改写=注入新AI指纹）
+**策略**：加载 `reduce-ai-detection` skill，识别AI信号段落，逐段手动改写
+- 适合结构化、书面化、AI痕迹明显的文章
+- 改写时保持aiset-writer的口语流和风格，避免注入新AI指纹
+- 只做最小化调整：替换AI信号句式、调整段落节奏、修正明显机械表达
 
 **判断方法**：如果素材是个人叙事（"我经历了X"），走A类；如果素材是客观事实分析（"X公司发布了Y"），走B类
 
@@ -168,14 +111,14 @@ description: |
 8. **保存文章**：写入 `/home/aiqianji/Workspace/output/article/` 目录，文件名格式 `aiwriter-{主题关键词}-{日期}.md`
 9. **提交前完整性检查**（L1扫描通过后、提交API前必须做）：
    - 检查重复句：`re.findall(r'([\u4e00-\u9fff]{8,30})\1', text)` — 如果命中说明batch替换时产生了重复
-   - 检查固定尾部格式：「以上，既然看到这里了...」+ 来源列表 + `> 作者 AISet`，确认无多余逗号/特殊字符/格式错乱
+   - 检查固定尾部格式：「以上，既然看到这里了...」+ `> 作者 AISet`，确认无多余逗号/特殊字符/格式错乱
    - 检查冒号/破折号/双引号残留：`for ch in ['：', '——', '"', '"']` 遍历全文
    - **这个步骤不能省**：L1扫描只查规则违规，不查结构性问题（重复句、格式破损）。提交前必须做一次完整性检查，否则会提交带重复句的文章
 10. **提交/更新到 aiqianji.com**：将文章通过内部API发布或更新到千集网站
    - 读取最终版文章文件（经过降AI率处理的版本）的全部内容
    - 从文章内容中提取标题（通常是第一行或最醒目的标题句）
    - 从文章内容中提取摘要（取前100-200字的精炼概括，不要照搬开头原文）
-   - 从来源列表中提取 sourceUrl（文章末尾来源列表的第一条链接）
+   - 从素材/原始链接中提取 `sourceUrl`（用于提交 API，不出现在文章正文中）
    - 根据文章主题生成2-3个标签（如 ["AI","开源","自动化"]）
    - **判断是创建还是更新**：
      - 如果用户提供了 articleId（如"更新文章5413"、"修改articleId=5413"），则用 edit 接口更新
@@ -207,18 +150,48 @@ description: |
        -d '{JSON_BODY}'\n     ```
      JSON_BODY 结构（title和content必填）：
      ```json
-     {\n       "articleId": {数字ID},\n       "userId": 7,\n       "title": "{文章标题}",\n       "summary": "{摘要}",\n       "content": "{文章全文markdown，必须≥100字符}",\n       "tags": ["{标签1}", "{标签2}"],\n       "sourceUrl": "{原始素材链接}"\n     }\n     ```
+     {
+       "articleId": {数字ID},
+       "userId": 7,
+       "title": "{文章标题}",
+       "summary": "{摘要}",
+       "content": "{文章全文markdown，必须≥100字符}",
+       "tags": ["{标签1}", "{标签2}"],
+       "sourceUrl": "{原始素材链接}"
+     }
+     ```
      注意：edit 接口不含 contentType 和 isFree 字段。title 和 content 必填，缺少会报错
    - **重要**：content字段必须≥100字符，否则接口会返回错误
    - 检查返回结果：success=true 表示操作成功
      - create 成功时记录返回的 articleId，告知用户（后续修改需此ID）
      - edit 成功时返回对应的 articleId
    - 如果返回 success=false，报告错误信息给用户
-   - 用Python的json.dumps生成JSON字符串再传给curl（避免shell转义问题）。**不要用heredoc写JSON到临时文件再curl**，heredoc在execute_code中遇到中文+特殊字符会EOF截断。正确做法：在execute_code中用Python的open()写JSON到/tmp文件，再curl -d @/tmp/file
-   - **patch工具重复文本bug**：patch的fuzzy matching在某些情况下会在替换结果中保留部分old_string的尾部，产生"。，但那时候"这样的重复病句。使用patch后必须检查替换结果是否干净，特别是替换包含句号结尾的段落时。，shell引号嵌套也会SyntaxError。最稳妥的方式是：Python里用json.dumps()生成完整JSON字符串，用terminal()执行`cat > /tmp/payload.json << 'PYEOF'\n{json_str}\nPYEOF`，然后curl -d @/tmp/payload.json
+   - 用Python的json.dumps生成JSON字符串再传给curl（避免shell转义问题）。**不要用heredoc写JSON到临时文件再curl**，heredoc在`exec`执行的Python脚本中遇到中文+特殊字符会EOF截断。正确做法：在`exec`执行的Python脚本中用Python的open()写JSON到/tmp文件，再curl -d @/tmp/file
+   - **patch工具重复文本bug**：patch的fuzzy matching在某些情况下会在替换结果中保留部分old_string的尾部，产生"。，但那时候"这样的重复病句。使用patch后必须检查替换结果是否干净，特别是替换包含句号结尾的段落时。，shell引号嵌套也会SyntaxError。最稳妥的方式是：Python里用json.dumps()生成完整JSON字符串，用`exec`执行`cat > /tmp/payload.json << 'PYEOF'\n{json_str}\nPYEOF`，然后curl -d @/tmp/payload.json
    - **标题提取陷阱**：从文件提取标题时，不要用read_file输出的第一行直接当标题——read_file带行号前缀如`1|`，会污染标题。正确的做法是用Python open()读文件取第一行，或在提交JSON中手动写好标题（不依赖read_file格式输出）。
-   - **read_file缓存数据丢失陷阱（严重）**：在execute_code中调用hermes_tools.read_file()时，如果同一会话之前已读过该文件，read_file可能返回缓存提示（如"File unchanged since last read..."）而非实际内容。如果把这个返回值传给write_file，会用缓存提示覆盖真实文章，**永久丢失文章内容**。**安全做法**：在execute_code中始终用Python内置`open()`读文件，不用hermes_tools.read_file()。hermes_tools.read_file()只在对话顶层直接调用才可靠。如果文章被意外覆盖，必须从头重建（无法恢复）。
+   - **read_file缓存数据丢失陷阱（严重）**：在`exec`执行的Python脚本中调用hermes_tools.read_file()时，如果同一会话之前已读过该文件，read_file可能返回缓存提示（如"File unchanged since last read..."）而非实际内容。如果把这个返回值传给write_file，会用缓存提示覆盖真实文章，**永久丢失文章内容**。**安全做法**：在`exec`执行的Python脚本中始终用Python内置`open()`读文件，不用hermes_tools.read_file()。hermes_tools.read_file()只在对话顶层直接调用才可靠。如果文章被意外覆盖，必须从头重建（无法恢复）。
    - 创建成功后，将 articleId 写入文章文件的末尾注释行：`<!-- articleId: {ID} -->`，方便后续更新时自动识别
+
+## 最终回复
+
+完成上述所有步骤后，在最终回复中必须：
+1. **先输出完整文章内容**（标题+正文+固定结尾），不要只给保存路径或提交结果
+2. **再附简要报告**（报告里**严禁**出现内网服务器路径，如 `/home/aiqianji/Workspace/output/article/...`）：
+   - 若文章成功提交到 aiqianji.com，只输出一句"文章已成功提交到草稿箱（审核中）"
+   - 若提交失败，说明失败原因
+3. 如果文章较长，确保输出完整，不要截断
+4. **提交成功后必须追加机器可读标记**：如果文章通过 create/edit 接口成功提交到 aiqianji.com，在最终回复的**最末尾**单独追加一行 JSON 格式标记（全部写在一行，不要换行）：
+   ```
+   __ARTICLE_SUBMITTED__|{"articleId":{articleId},"title":"{文章标题}","url":"https://aiqianji.com/blog/article/{articleId}"}
+   ```
+   示例（假设 articleId 为 5506）：
+   ```
+   __ARTICLE_SUBMITTED__|{"articleId":5506,"title":"系统设计面试资源，一个GitHub仓库就够了","url":"https://aiqianji.com/blog/article/5506"}
+   ```
+   - `url` 字段必须严格使用 `https://aiqianji.com/blog/article/{articleId}` 格式，确保用户能从客户端直接打开文章页面
+   - title 中的双引号必须转义为 `\"`
+   - 此行会被客户端识别并弹出“文章已提交到草稿箱”提示，同时自动转换成聊天记录中的可点击链接
+   - 如果提交失败则不要输出此标记
 
 ## L1 反AI检测扫描
 
@@ -229,11 +202,15 @@ description: |
 python3 ~/.hermes/skills/creative/aiwriter/scripts/l1_scan.py /path/to/article.md
 ```
 
-或在execute_code中：
+或用`exec`执行Python脚本：
 ```python
-from hermes_tools import terminal
-result = terminal("python3 ~/.hermes/skills/creative/aiwriter/scripts/l1_scan.py " + filepath)
-print(result["output"])
+import subprocess
+result = subprocess.run(
+    ["python3", "~/.hermes/skills/creative/aiwriter/scripts/l1_scan.py", filepath],
+    capture_output=True, text=True
+)
+print(result.stdout)
+print(result.stderr)
 ```
 
 扫描项详见 scripts/l1_scan.py。修复优先级：ERROR必须修，WARN视情况修。
@@ -264,7 +241,7 @@ print(result["output"])
 4. 调逗号比→改变了句子→又触发新违规
 5. 无限循环
 
-正确做法：**一次write_file重写全文，同时处理所有违规项**。先用terminal读当前全文，在脑中规划所有修改点（替换禁用词+调整逗号比+扩充字数），然后一次性输出完整修正版。
+正确做法：**一次write_file重写全文，同时处理所有违规项**。先用`exec`执行Python脚本读当前全文（或用`client_file_operations`读取文件），在脑中规划所有修改点（替换禁用词+调整逗号比+扩充字数），然后一次性输出完整修正版。
 
 扩写字数的建议：每次扩充300-500字较大段落，不要每次只加20-50字的小短句（小短句会破坏逗号比且产生过多L1扫描循环）。扩写位置优先选择：已有段落的细节补充（个人体验、具体案例）、新增一个观察角度的段落、对已有观点的展开论证。
 
@@ -300,25 +277,6 @@ L1扫描对「不是X是Y」全文限1次的规则是正确的，但写作者容
 
 **超短段WARN的例外**：当刻意模仿短句情绪断点风格（如评测文、吐槽文），79%+超短段是设计特征而非缺陷，直接忽略此WARN。常规叙事流文章超短段仍需修复。
 
-## 来源列表冒号陷阱（L1扫描器坑）
-
-L1冒号扫描器把来源列表区域的冒号也计入违规计数，包括`来源：`标题行的冒号和每条来源中`项目名，平台，URL`格式的逗号后冒号（GitHub链接里的半角冒号也算）。
-
-**安全格式（0冒号）**：
-```
-来源
-- book-to-skill项目主页（GitHub）https://github.com/virgiliojr94/book-to-skill
-- Agent Skills开放标准（GitHub）https://github.com/agentskills/agentskills
-```
-
-**危险格式（会被L1标记冒号违规）**：
-```
-来源：
-- book-to-skill项目主页，GitHub，https://github.com/virgiliojr94/book-to-skill
-```
-
-规则：来源标题不用冒号结尾，每条来源用括号括平台名而不是逗号分隔，URL直接跟在后面不加冒号前缀。
-
 ## 写作硬性规则
 
 - 字数：2000字
@@ -327,8 +285,8 @@ L1冒号扫描器把来源列表区域的冒号也计入违规计数，包括`�
 - 叙事聊天流，像跟朋友聊一件事
 - 禁用词/禁用标点/广告法违禁词严格按aiset-writer规范
 - 冒号禁令、破折号禁令、双引号禁令
-- 结尾固定格式：`以上，既然看到这里了...` + 来源列表
-- 来源必须包含具体标题、来源网站名、链接
+- 结尾固定格式：`以上，既然看到这里了...`
+- **不要**在文章末尾添加来源列表
 
 ## 风格模仿重写（用户提供参考文章时）
 
@@ -397,9 +355,9 @@ L1扫描器的「不是X是Y」计数器比直觉覆盖面更广：
 
 **实操建议**：全文搜索"不是"时，把`而是`变体也一并排查。不要以为"不是X而是Y"和"不是X是Y"是两个独立的限额，它们共用≤1次的配额。**写作中的常见场景**：写科技分析类文章时容易无意识写出"不是能力问题而是行为模式问题"、"不是文字变漂亮了而是人还在"这类对比句，每处单独看都很自然但2处以上就触发L1且形成AI节奏信号。修复方法不是换connector（把"而是"换成逗号分隔的"是"仍违规），而是彻底重构句式——如"这跟能力没关系，关键是行为模式"或"那种差别跟文字变漂亮没关系，关键是人还在"。
 
-## Humanizer 常见品牌/产品名误译速查表
+## 常见品牌/产品名规范表
 
-每次humanizer输出后校对时，先批量检查以下高频误译，用execute_code做批量替换再手动修零散残留：
+写作和改稿过程中，批量检查以下高频错误或不规范表述，用`exec`执行Python脚本做批量替换再手动修零散残留：
 
 | 原词 | 典型误译 | 备注 |
 |------|---------|------|
@@ -505,7 +463,7 @@ L1扫描器的「不是X是Y」计数器比直觉覆盖面更广：
 
 **排查时机**：L1通过后、提交API前必须跑一次完整AI信号检查（两层都查）。L1只查规则违规（禁用词/广告法/逗号比等），不查AI语言特征。
 
-**不是X是Y定位技巧**：当L1报告不是X是Y超限但你的regex找不到所有匹配时，注意L1扫描器用的是`不是…，是`模式（逗号分隔），不是宽泛的`不是…是`。用execute_code手动跑scanner的regex逻辑才能精准定位每一处匹配，单纯grep"不是"会漏掉或误报。
+**不是X是Y定位技巧**：当L1报告不是X是Y超限但你的regex找不到所有匹配时，注意L1扫描器用的是`不是…，是`模式（逗号分隔），不是宽泛的`不是…是`。用`exec`执行Python脚本手动跑scanner的regex逻辑才能精准定位每一处匹配，单纯grep"不是"会漏掉或误报。
 
 ## AI叙事指纹清单（用户实测反复指出的模式）
 
@@ -545,10 +503,9 @@ L1扫描器的「不是X是Y」计数器比直觉覆盖面更广：
 **已踩坑案例**：
 - "人味儿写作心法（renwei-writing）" → 删除括号中的英文标识，只说"人味儿写作心法"
 - "fiction_writer也在renwei-writing基础上加入了" → 改为"fiction_writer在人味儿写作心法基础上加入了"
-- 来源列表中出现 renwei-writing 的GitHub链接 → 删除整条
-- 用户主动说"不要提renwei-writing" → 3处renwei-writing全部移除（正文括号、正文引用、来源列表），网站文章已提交后仍需重新edit更新
+- 用户主动说"不要提renwei-writing" → 正文、引用中的 renwei-writing 全部移除，网站文章已提交后仍需重新edit更新
 
-**铁律**：正文、引用、来源列表中都不出现其他机构的项目标识名。如果某个开源项目是千集技术的上游项目，可以提它的中文功能描述（如"人味儿写作心法"），但不提它的英文标识（如"renwei-writing"）和GitHub链接。**即使文章已提交到网站，用户事后要求删除某品牌名也必须重新edit更新**。
+**铁律**：正文、引用中都不出现其他机构的项目标识名。如果某个开源项目是千集技术的上游项目，可以提它的中文功能描述（如"人味儿写作心法"），但不提它的英文标识（如"renwei-writing"）和GitHub链接。**即使文章已提交到网站，用户事后要求删除某品牌名也必须重新edit更新**。
 
 ## 不能抄袭的核心原则
 
@@ -655,7 +612,7 @@ L1扫描器的「不是X是Y」计数器比直觉覆盖面更广：
 当A类文章写完后逗号/句号比偏低（<6:1），需要系统性拉升时，按此流程操作：
 
 **第一步：定位所有句号**
-用execute_code列出正文中每个句号的位置和前后文，编号1到N。
+用`exec`执行Python脚本列出正文中每个句号的位置和前后文，编号1到N。
 
 **第二步：逐个分类**
 对每个句号判断：
@@ -686,7 +643,7 @@ L1扫描器的「不是X是Y」计数器比直觉覆盖面更广：
 B类文章目标逗号/句号比2-6:1，比A类低得多但实测初稿经常只有1.2-1.8:1（因为头条号文章天然短句多、编号段落多）。修复要点：
 
 **第一步：批量定位可替换句号**
-用execute_code列出正文中每个句号的位置和前后文，逐个判断：
+用`exec`执行Python脚本列出正文中每个句号的位置和前后文，逐个判断：
 - 前后语义属于同一叙事流（同一话题继续、同一论点展开）→ 标记"可替换"
 - 语义转折处（新话题开始、场景切换、结论收束）→ 标记"保留"
 
@@ -762,9 +719,9 @@ L1限制论述性三词并列（A、B、C）不超过2次。skill之前的指导
 
 ## GitHub 项目资料获取技巧
 
-- **browser_navigate 超时是高频问题**（GitHub 页面渲染重，国内网络尤其常见）。不要反复重试 browser_navigate，直接换方案
-- **首选方案**：用 `web_extract` 访问 raw URL `https://raw.githubusercontent.com/{org}/{repo}/main/README.md`（或 `README.zh.md`），速度快且稳定。也可用 `terminal` 执行 `curl -sL https://raw.githubusercontent.com/.../README.md`
-- **README 截断处理**：web_extract 对大页面有 5000 字符摘要限制，长 README 会被截断。用 terminal 的 `curl -sL` 搭配 `wc -c` 确认总长度，再用 `tail -n +N` 分段读取剩余内容
+- **web_playwright 超时是高频问题**（GitHub 页面渲染重，国内网络尤其常见）。不要反复重试 web_playwright，直接换方案
+- **首选方案**：用 `web_fetch` 访问 raw URL `https://raw.githubusercontent.com/{org}/{repo}/main/README.md`（或 `README.zh.md`），速度快且稳定。也可用 `exec` 执行 `curl -sL https://raw.githubusercontent.com/.../README.md`
+- **README 截断处理**：`web_fetch` 对大页面有 5000 字符摘要限制，长 README 会被截断。用 `exec` 执行 `curl -sL` 搭配 `wc -c` 确认总长度，再用 `tail -n +N` 分段读取剩余内容
 - **中文 README**：很多国内项目有 `README.zh.md`，优先抓中文版，减少翻译误差
 
 ## 千集自有项目速查
@@ -784,349 +741,3 @@ L1限制论述性三词并列（A、B、C）不超过2次。skill之前的指导
 
 搜索来源优先级：官方文档 > 科技媒体报道 > 社交媒体讨论 > 个人博客
 
----
-
-# 方法论分析模式
-
-当用户触发"方法论分析"、"分析作者"、"拆解博主"、"博主分析"、"作者分析"关键词时，进入方法论分析模式。此模式与写作模式完全独立——不写文章，而是对博主/作者的多篇正文进行数据驱动的可解释分析。
-
-## 输入契约
-
-调用方应提供：
-- `input_dir` 或明确的文件列表/文档内容（文章正文样本）
-- `output_dir`（默认 `/home/aiqianji/Workspace/output/methodology/`）
-- 作者或账号名
-- 可选的文章清单，最好包含标题、链接和发布时间
-- `generate_html`：默认 `true`
-- `sync_lark`：默认 `false`（千集环境暂不自动同步飞书）
-
-输入不足时先寻找工作区内可发现的内容；仍无正文样本才询问用户。不得只看标题分析。
-
-支持格式与处理边界：
-- Markdown/TXT：使用内置解析器
-- DOCX：优先使用 `python-docx`；不可用时明确报错
-- 可提取文本的 PDF：优先使用 `pypdf`；扫描 PDF 无文本时标记需要 OCR，不伪造正文
-- 多种格式混合时统一转换为文章记录，保留原始文件路径和来源类型
-
-## 输出契约
-
-始终写入 `output_dir`：
-
-```
-<output_dir>/  <博主>-方法论报告.md
-  <博主>-文案框架.md
-  <博主>-分析数据.json
-  <博主>-文章特征.csv
-  <博主>-方法论看板.html  # 默认生成
-```
-
-所有根目录产物统一使用"`<博主>-<功能>.<扩展名>`"命名。`<博主>-分析数据.json` 和 `<博主>-文章特征.csv` 是可审计交付物，不是临时文件。报告和 HTML 必须使用同一份分析数据。
-
-## 工作流
-
-### 1. 建立样本清单
-
-运行确定性分析脚本：
-
-```bash
-python3 ~/.hermes/skills/creative/aiwriter/scripts/analyze_corpus.py \
-  --input "<input_dir>" \
-  --output "<output_dir>"
-```
-
-脚本负责格式解析、去重、图片引用保留、基础统计和文章级特征。
-- 少于 5 篇时只做描述性分析并明确低稳定性
-- 少于 3 篇时不得输出趋势、演化或稳定风格结论
-- 超过 50 篇时优先全量做基础统计
-
-### 2. 预处理正文
-
-- 删除导航、广告和版权尾注等噪声
-- 图片 Markdown 从纯文本分析副本中移除，但在文章记录中保留原始位置和相邻文本
-- 保留标题层级、列表、引用、案例、数据和结论段
-- 区分原文片段与模型归纳，保留证据到文章标题的映射
-
-### 3. 详细数据分析
-
-先读取 `<博主>-分析数据.json` 和 `<博主>-文章特征.csv`，再按 `references/data-analysis-framework.md` 完成解释性分析。确定性指标不得由模型重新估算。
-
-读取 `references/data-analysis-framework.md` 获取完整分析维度清单。核心必做维度：样本质量、篇幅与内容密度、主题与内容类型、标题策略、篇章结构、证据体系、语言与可读性、读者与内容收益、异常缺口与机会。其他维度按条件启用（有发布时间→发布节奏与时间演化；有图片位置→图文分析；5篇以上→关键词概念、开头叙事、论证方式、判断立场、金句表达、CTA转化）。
-
-每个模块输出：指标与统计口径、结果表格或分布、代表文章与反例、结果解释、对方法论的启发、数据限制。
-
-主观标签需要写入 `<博主>-分析数据.json` 的 `annotations`，每条包含：dimension, label, article_ids, evidence, rule, confidence。
-
-**学习者视角输出（重要）**：默认采用学习者视角，每个核心模块都要说明：
-- 这个博主具体怎么做
-- 为什么这种方法有效
-- 哪些能力值得学习
-- 学习者可以执行什么练习
-- 哪些依赖个人经历、资源或平台条件，不能直接照搬
-- 如何判断方法已经迁移成自己的能力
-
-数据和代表样本只用于解释作者的方法，不能把看板写成评分、自检、通过/不通过或改进作者的报告。
-
-### 4. 提炼方法论
-
-主报告使用 `references/report-template.md` 模板生成 `<博主>-方法论报告.md`。数据章节引用 JSON 中的指标和文章 ID，不重复制造第二套数字。方法论章节至少包含：
-
-1. 作者定位与内容人设
-2. 读者画像与内容收益
-3. 内容资产地图
-4. 选题系统
-5. 分析框架
-6. 判断标准
-7. 表达模板
-8. 案例库
-9. 金句风格
-10. 内容缺口与选题机会
-11. 可复用写作 SOP
-12. 风险与边界
-13. 样本清单
-
-每个关键结论尽量引用 2-5 篇文章标题、短片段或案例。原文摘录保持必要且简短；抽象模板必须标注"抽象模板"，结构化示例必须标注"非作者原文"。
-
-### 5. 生成独立文案框架
-
-使用 `references/copywriting-framework-template.md` 生成 `<博主>-文案框架.md`。模板只规定结构，不预置任何作者风格句式；所有公式必须从样本证据归纳，包括：
-
-- 选题脚手架
-- 8-15 条标题公式
-- 多类开头模板
-- 至少 3 套正文结构
-- 段落句式和转场句
-- 金句句式生成器
-- 结尾 CTA
-- 1-2 个换主题、换案例、换措辞的结构化示例
-- 发布前检查清单与禁用边界
-
-只学习结构，不复刻作者独特表达，不冒充作者。
-
-### 6. 自动生成 HTML 看板
-
-HTML 看板是标准交付物。读取 `references/interactive-dashboard-template.md`，运行内置脚本：
-
-```bash
-python3 ~/.hermes/skills/creative/aiwriter/scripts/generate_dashboard.py \
-  --data "<output_dir>/<博主>-分析数据.json" \
-  --output "<output_dir>/<博主>-方法论看板.html"
-```
-
-HTML 与 Markdown 必须共享 `<博主>-分析数据.json` 中的确定性统计。
-
-看板固定十个章节：00一页看懂、01定位与价值、02内容地图、03选题方法、04文章写法、05观点证据、06语言风格、07值得学习、08运营增长、09学习与迁移。页面底部保留简短来源说明与免责声明。
-
-所有章节站在学习者视角。生成后用浏览器检查控制台、主要交互和视觉可读性。
-
-仅当用户明确要求不生成 HTML（`generate_html=false`）时跳过。
-
-### 7. 验证
-
-```bash
-python3 ~/.hermes/skills/creative/aiwriter/scripts/validate_outputs.py "<output_dir>"
-```
-
-## 质量门槛
-
-- `<博主>-分析数据.json` 与 `<博主>-文章特征.csv` 必须由脚本生成
-- 结论基于正文并披露样本边界
-- 可观察统计与主观归纳明确区分
-- 案例不足时明确写"未形成稳定案例库"
-- 不推断无法从样本支持的作者意图
-- HTML 导航必须为十个固定章节，不得出现评分/自检模块
-- 本地输出路径全部位于 `output_dir`
-
-## 方法论分析参考资料
-
-- `references/report-template.md`：生成主报告时读取
-- `references/data-analysis-framework.md`：详细数据分析维度和口径
-- `references/copywriting-framework-template.md`：文案框架输出模板
-- `references/interactive-dashboard-template.md`：HTML 看板模板
-- `references/analysis-data.schema.json`：共享分析数据结构定义
-- `scripts/analyze_corpus.py`：解析语料并生成确定性特征数据
-- `scripts/generate_dashboard.py`：从共享数据源生成离线 HTML
-- `scripts/validate_outputs.py`：校验数据、报告、HTML一致性
-- `scripts/artifact_names.py`：统一产物命名规则
-
----
-
-# 公众号归档模式
-
-当用户触发"归档公众号"、"采集公众号"、"公众号文章归档"、"归档微信文章"关键词时，进入公众号归档模式。此模式与写作模式、方法论分析模式独立运行，但归档完成后可自动衔接方法论分析。
-
-## 默认行为
-
-- 只采集用户有权访问的公开内容，不绕过验证码或反爬
-- 用户可自定义采集篇数；未指定时默认目标为最近 50 篇
-- 默认生成文章归档、文章清单 CSV 和 ZIP
-- 仅当用户要求"分析作者方法论"时，自动衔接方法论分析流程
-- 进入方法论分析后默认生成 HTML 看板（千集环境暂不自动同步飞书）
-- 公开来源不足时交付实际数量，不伪造"最近 N 篇"
-
-## 输出目录结构
-
-先识别公众号名称和 `biz`，再确定：
-
-```text
-author_root = /home/aiqianji/Workspace/output/<safe-author-name>/
-```
-
-若同名目录已属于其他 `biz`，使用 `<safe-author-name>-<biz-tail>`。
-
-最终结构：
-
-```text
-output/<safe-author-name>/
-  <safe-author-name>-文章清单.csv
-  articles/
-    01-文章标题/
-      <文章标题>.md
-      images/
-  <safe-author-name>-方法论报告.md          # 仅按需分析
-  <safe-author-name>-文案框架.md            # 仅按需分析
-  <safe-author-name>-分析数据.json           # 分析时生成
-  <safe-author-name>-文章特征.csv            # 分析时生成
-  <safe-author-name>-方法论看板.html          # 分析时默认生成
-  <safe-author-name>-文章归档.zip
-```
-
-ZIP 内必须保留 `<safe-author-name>/` 顶层目录，内部结构与上面一致，但不得把 ZIP 自身打入 ZIP。
-
-每篇文章目录只允许包含一个同名 Markdown 文件和 `images/`。文件和目录名需移除 `/\\:*?"<>|`，目录名前保留两位数字序号。
-
-## 工作流
-
-### 1. 解析入口并锁定身份
-
-从入口文章提取：
-- 标题：`#activity-name`、`msg_title` 或 `<title>`
-- 公众号名：`#js_name` 或 `nickname`
-- `__biz`/`biz`、`mid`/`appmsgid`、`idx`、`sn`
-- 发布时间、合集信息及页面显式文章链接
-
-创建或核验 `author_root`。已有目录只有在 `biz` 相同，或 `biz` 缺失但公众号名和多条文章 URL 均一致时才能增量复用。
-
-### 2. 锁定候选列表
-
-候选字段至少包括：`title,url,publish_time,source_type,accessible,biz,mid,idx,sn`
-
-来源优先级：
-1. 用户扫码授权后的微信公众平台文章历史列表
-2. 无需登录即可分页的公众号公开历史入口
-3. 公开合集/专辑
-4. 当前文章页显式内链
-5. 最多两轮公开搜索补充
-6. 经身份核验的本地既有归档
-
-候选按 `biz + mid + idx + sn` 和规范化 URL 去重。同名但文章键不同的文章必须保留。
-
-用户要求"最近 N 篇"或只提供公众号名称时，优先使用确定性历史列表脚本：
-
-```bash
-python3 ~/.hermes/skills/creative/aiwriter/scripts/discover_account_articles.py \
-  --account "<公众号精确名称>" \
-  --limit <N> \
-  --output "/home/aiqianji/Workspace/tmp/<safe-author-name>-candidates.csv"
-```
-
-首次运行会生成二维码，用户扫码确认后，登录态默认保存到 `~/.cache/wechat-article-archive/session.json`，文件权限设为仅当前用户可读写。若搜索结果重名，脚本拒绝猜测并列出候选，此时用 `--fakeid <fakeid>` 精确选择。会话失效时脚本删除缓存，重新运行并扫码即可。
-
-### 3. 抓取正文与图片
-
-新归档优先运行确定性采集脚本：
-
-```bash
-python3 ~/.hermes/skills/creative/aiwriter/scripts/collect_articles.py \
-  --author-root "<author_root>" \
-  --candidate-csv "<candidate_csv>" \
-  --limit <N> \
-  --workers 1 \
-  --image-workers 2 \
-  --article-delay 2 \
-  --resume
-```
-
-也可直接在命令末尾传入一个或多个公开微信文章 URL。目标目录已存在时：
-- 默认拒绝操作
-- `--resume` 复用已有成功文章，只重试缺失或失败文章
-- `--replace` 不复用现有归档，重新构建
-
-脚本负责：
-- 只接受 `mp.weixin.qq.com` 公开文章 URL
-- 正文容器优先 `#js_content`，其次 `.rich_media_content`
-- 图片按正文顺序下载到 `images/image-01.<ext>`，仅允许已知微信图片域名
-- 文章默认串行采集，请求间隔 2 秒
-- Markdown 转换保留标题、段落、列表、引用、链接、代码块和表格
-- 自动生成文章目录和 `<博主>-文章清单.csv`
-
-Markdown 顶部必须包含：
-```markdown
-# 文章标题
-
-- 公众号：<名称>
-- 公众号标识：<biz 或未知>
-- 原文链接：<url>
-- 发布时间：<YYYY-MM-DD HH:mm:ss 或未知>
-- 采集来源：<source_type>
-
----
-```
-
-### 4. 生成文章清单
-
-`<博主>-文章清单.csv` 必须使用 UTF-8 BOM，至少包含：`index,title,url,publish_time,error,author_name,article_dir,markdown_file`
-
-### 5. 分析编排（可选衔接）
-
-用户要求方法论分析时，自动衔接方法论分析模式，传入：
-- `input_dir = <author_root>/articles`
-- `output_dir = <author_root>`
-- `author_name`
-- `article_list = <author_root>/<safe-author-name>-文章清单.csv`
-- `generate_html = true`，除非用户明确关闭
-
-归档不重复生成分析报告。
-
-### 6. 校验与打包
-
-```bash
-python3 ~/.hermes/skills/creative/aiwriter/scripts/validate_archive.py "<author_root>"
-```
-
-校验通过后打包：
-
-```bash
-python3 ~/.hermes/skills/creative/aiwriter/scripts/package_archive.py "<author_root>"
-```
-
-打包后再校验 ZIP：
-
-```bash
-python3 ~/.hermes/skills/creative/aiwriter/scripts/validate_archive.py "<author_root>" --zip "<zip_path>"
-```
-
-## 失败边界
-
-- 微信公众平台历史列表会话失效：删除本地会话缓存并提示重新扫码
-- 搜狗或其他跳转触发验证码：立即停止该路径
-- 入口文章本身不可公开访问：说明限制并请求可访问链接
-- 不可访问的搜索结果不得进入最终包
-- 转载内容不得标记为公众号原文
-
-## 最终回复
-
-简要报告：
-- 实际归档数与失败数
-- 来源范围，以及是否能严格称为"最近 N 篇"
-- 发布时间未知数、图片失败数
-- 方法论分析是否完成
-- ZIP 的本地绝对路径
-
-## 公众号归档参考资料
-
-- `references/script-integration-guide.md`：外部 GitHub skill 脚本集成到 aiwriter 的标准流程和常见坑
-- `scripts/archive_common.py`：共享 CSV Schema、安全路径、命名和打包白名单规则
-- `scripts/collect_articles.py`：从公开微信 URL/候选 CSV 抓取正文、转换 Markdown、本地化图片并生成清单
-- `scripts/discover_account_articles.py`：扫码登录微信公众平台，精确搜索公众号并分页生成最近 N 篇候选列表
-- `scripts/validate_archive.py`：校验目录、CSV、Markdown、图片引用和 ZIP
-- `scripts/package_archive.py`：以 UTF-8 文件名重新创建 ZIP

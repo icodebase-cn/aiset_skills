@@ -9,6 +9,16 @@ description: |
 ## 描述
 AI千集（aiset）的公众号长文写作基础版。
 
+## 可用工具映射
+
+本 skill 已被注册为 Agent 类 skill，执行时可以使用以下工具。文档中若出现旧 Hermes 工具名，请按以下映射使用：
+
+- `web_fetch`：HTTP 抓取网页内容
+- `web_playwright`：Playwright 无头浏览器访问
+- `skill_execute`：执行带有入口脚本的 skill，参数为 `skill_name` 和 `args`
+- `exec`：执行 shell 命令或 Python 脚本（替代旧 `terminal` / `execute_code`）
+- `client_file_operations`：文件读写，通过 `operation` 参数指定 `read` / `write` / `patch` / `list`（替代旧 `write_file` / `read_file` / `patch`）
+
 ## 13. 降AI率实战案例（已验证有效）
 
 以下修复技巧在真实检测器验证中有效：
@@ -283,7 +293,7 @@ for ch in text:
 当用户说"延续上篇文章的人设"或要求改写某篇文章且之前有相关系列文章时，必须先读取上篇文章，理解并延续人设。
 
 **步骤**：
-1. 用 read_file 读取上篇文章，提取人设核心特征（职业背景、具体经历、写作定位）
+1. 用 `client_file_operations(operation="read", path="上篇文章路径")` 读取上篇文章，提取人设核心特征（职业背景、具体经历、写作定位）
 2. **关键：显式列出人设关键事实清单**（年龄、职业、第一篇作品内容、稿费金额、具体经历等），写新文章时逐一对照
 3. 在新文章开头呼应上篇（"上一篇发了之后，有读者私信问我"）
 4. 在文章中间埋入上篇的具体情节/细节作为callback（如上篇的"便利店酱油"故事）
@@ -353,11 +363,11 @@ for ch in text:
 
 - 原文已被检测器验证为人工特征，说明其困惑度分布是人类写作的
 - 重写会重建困惑度分布，可能从人工特征变成AI特征
-- 正确做法：在原文基础上用patch增量添加新段落/新内容，保持原文结构
+- 正确做法：在原文基础上用 `client_file_operations(operation="patch", old_string="...", new_string="...")` 增量添加新段落/新内容，保持原文结构
 
 **已踩坑案例**：
 - 原文A（人工特征100%）→ 用户要求补充平台信息 → 我彻底重写为B → 用户反馈"这次的为0"
-- 正确做法：原文A基础上用patch插入新平台段落，不改动原有结构和内容
+- 正确做法：原文A基础上用 `client_file_operations(operation="patch")` 插入新平台段落，不改动原有结构和内容
 
 **区分两种场景**：
 - AI率100%（高AI特征）→ 需深度重建（脱口秀角色重写）
@@ -389,7 +399,7 @@ for ch in text:
 用户说"导入范文"时，这篇范文是真人写的（AI率0%），不是需要修改的对象，而是风格参考素材。**千万不要把范文当AI文去诊断和优化！**
 
 正确流程：
-1. 用 write_file 把范文保存为 markdown 格式（如 `/home/aiqianji/Workspace/output/exemplar-{topic}-input.md`）
+1. 用 `client_file_operations(operation="write", path="/home/aiqianji/Workspace/output/exemplar-{topic}-input.md", content="...")` 把范文保存为 markdown 格式
 2. 运行 `cd ~/.hermes/skills/creative/aiset-writer && python3 scripts/extract_exemplar.py {文件路径} --category {分类} --source "{来源描述}"` 提取风格特征并存入范文库
 3. 分类选择：hot-take（热点观点型）、list-practical（清单实操型）、story-narrative（故事叙事型）、deep-analysis（深度分析型）
 4. 脚本会自动在 `references/exemplars/` 下生成 `{category}-NNN.md` 并更新 `index.yaml`
@@ -410,31 +420,31 @@ for ch in text:
 - **固定尾部模板里的冒号**：`> / 作者：AISet` 中的 `：` 是冒号，属于禁用标点。L1扫描时footer行容易漏检（因为`>`开头行容易被排除规则跳过）。修复：改为 `> 作者 AISet`（去掉`/`和冒号，用空格替代）
 - **顿号并列的大批量修复策略**：写科技项目分析文时，项目feature/spec/category列举天然密集（数据源、策略、分析、资产类别、加密货币、资金流向、工具），每条都是事实性并列，但L1扫描器无法区分事实性和论述性。直接逐条改顿号→逗号会留下三词并列问题（逗号也是并列标点），逐条拆成独立句子会让段落膨胀失控。实战有效策略：**去顿号拼接+吸收词兜底**——把顿号直接删掉让名词串联（「同花顺东方财富富途的都行」），超过3个的截断加「之类」「等等」「这些」兜底（「投资委员会、量化策略研究台之类」）。这比逐条拆句式效率高10倍，且保留原文信息密度和节奏。
 
-**不要分散做多轮替换**。多轮execute_code的替换容易互相冲突或遗漏（上一轮修了A但没修B，下一轮修B但A又被旧文本覆盖）。正确做法：
+**不要分散做多轮替换**。多轮 `exec` 执行 Python 脚本的替换容易互相冲突或遗漏（上一轮修了A但没修B，下一轮修B但A又被旧文本覆盖）。正确做法：
 
-1. 用terminal("cat file")读取当前纯文本
+1. 用 `exec` 执行 `cat file` 读取当前纯文本
 2. 在一个Python脚本中列出所有需要修复的问题，一次性做所有replace
-3. 用write_file写入
+3. 用 `client_file_operations(operation="write", path="...", content="...")` 写入
 4. 做一次最终验证扫描，确认所有问题已修复
 
 如果验证后发现还有遗漏，再做一轮修复，但尽量控制在两轮以内。
 
-**重要坑**：execute_code沙箱每次调用是新脚本，变量不跨调用保留。如果在脚本1里read_file+replace+write_file，脚本2里再read_file+replace+write_file，脚本2读到的已经是脚本1修改后的版本，但脚本2里的text变量是空的（没有从脚本1继承）。解决方案：每次脚本开头都要terminal("cat file")重新读取，或者在单个脚本内完成所有操作。
+**重要坑**：`exec` 执行的 Python 脚本沙箱每次调用是新脚本，变量不跨调用保留。如果在脚本1里用 `client_file_operations` 读取+replace+写入，脚本2里再用 `client_file_operations` 读取+replace+写入，脚本2读到的已经是脚本1修改后的版本，但脚本2里的text变量是空的（没有从脚本1继承）。解决方案：每次脚本开头都要用 `exec` 执行 `cat file` 重新读取，或者在单个脚本内完成所有操作。
 
-**更可靠的替代方案**：用patch工具逐个修复。patch是独立的find-replace操作，不需要在同一脚本上下文中运行，适合分散修复。但多个patch间如果有重叠文本，要注意修复顺序——先修前面的再修后面的。
+**更可靠的替代方案**：用 `client_file_operations(operation="patch")` 逐个修复。`patch` 是独立的 find-replace 操作，不需要在同一脚本上下文中运行，适合分散修复。但多个 patch 间如果有重叠文本，要注意修复顺序——先修前面的再修后面的。
 
 ### L1程序化自检实现
 
-L1自检可以用execute_code+Python regex批量扫描，以下是经过实战验证的扫描模式和排除规则：
+L1自检可以用 `exec` 执行 Python 脚本 + Python regex 批量扫描，以下是经过实战验证的扫描模式和排除规则：
 
-**扫描代码模板**（直接放入execute_code）：
+**扫描代码模板**（直接放入 `exec` 执行的 Python 脚本）：
 
 ```python
-from hermes_tools import terminal
+import subprocess
 import re
 
-result = terminal("cat /path/to/article.md")
-text = result["output"]
+result = subprocess.run(["cat", "/path/to/article.md"], capture_output=True, text=True)
+text = result.stdout
 issues = []
 
 # L1-1: 禁用词
@@ -532,11 +542,11 @@ if not issues:
 
 1. 用户贴出文章中的一段文字（可能是开头、某几段、某个类比）
 2. 你按风格内核逐段诊断问题，列出具体改动点
-3. 用 execute_code 读取全文 → 优化该段 → replace替换回全文 → write_file写回原文件
+3. 用 `exec` 执行 Python 脚本读取全文 → 优化该段 → replace替换回全文 → 用 `client_file_operations(operation="write")` 写回原文件
 4. 验证替换是否成功（检查关键短语是否出现在新文本中）
 5. 向用户展示改动点清单，不需要展示全文
 
-注意：用户贴出的文字可能跟文件中的不完全一致（中间可能有其他段落被省略），所以 replace 时要用用户贴出的原始文字作为 old_string，不要手动拼接上下文。如果用户贴的跟文件中的不完全匹配导致 replace 失败，可以用 terminal("cat file") 获取纯文本，再用 Python 的 .replace() 做模糊匹配。
+注意：用户贴出的文字可能跟文件中的不完全一致（中间可能有其他段落被省略），所以 replace 时要用用户贴出的原始文字作为 old_string，不要手动拼接上下文。如果用户贴的跟文件中的不完全匹配导致 replace 失败，可以用 `exec` 执行 `cat file` 获取纯文本，再用 Python 的 .replace() 做模糊匹配。
 
 **跨段落频次规则**：有些禁用规则是按全文频次限制的（如「不是X，是Y」论证句式全文最多1次、三连排比全文最多2次并列）。诊断时必须扫描全文，不只是用户贴出的那一段。用户贴后半段时，前半段可能已经有1次「不是X是Y」，那后半段就不能再出现任何一次。修复策略：先统计全文中该模式的出现次数和位置，决定保留哪1次（通常保留最有力度的那次），其余全部改掉。
 
@@ -694,7 +704,7 @@ if not issues:
 
 **多列排名页面的陷阱**：artificialanalysis.ai这类网站的模型名和数值是分开的列表（模型名一列、数值一列），逐行对应容易出错。必须逐一核对每个模型名对应的具体数值，不能靠"大致看位置"猜测。例如29个模型配29个数值时，如果只看Claude Opus出现在列表某位置就匹配同位置的数值，很可能对错行。
 
-验证方法：在browser_console里用JavaScript提取模型名列表和数值列表，逐个对照确认每个数据点。
+验证方法：用 `web_playwright` 的 `selector` 参数或 `exec` 运行 Python+Playwright 脚本，在浏览器里用 JavaScript 提取模型名列表和数值列表，逐个对照确认每个数据点。
 
 文章末尾（固定尾部之前）必须列出所有引用的新闻/数据出处，格式：
 

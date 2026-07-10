@@ -10,6 +10,16 @@ description: |
 
 AI千集（AISet）的公众号长文写作skill。当用户需要撰写公众号文章、写稿子、续写文章、根据素材产出长文时使用。适用于用户丢过来PDF、brief、新闻链接、语音转文字或任何素材说"帮我写篇文章"的场景。
 
+## 可用工具映射
+
+本 skill 已被注册为 Agent 类 skill，执行时可以使用以下工具：
+
+- `web_fetch`：HTTP 抓取网页内容
+- `web_playwright`：Playwright 无头浏览器访问
+- `skill_execute`：执行带有入口脚本的 skill，参数为 `skill_name` 和 `args`
+- `exec`：执行 shell 命令或 Python 脚本
+- `client_file_operations`：文件读写，通过 `operation` 参数指定 `read` / `write` / `patch` / `list`
+
 ## 功能
 
 - 撰写公众号长文
