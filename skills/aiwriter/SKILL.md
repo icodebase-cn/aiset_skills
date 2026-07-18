@@ -130,29 +130,30 @@ description: |
        -H "X-Internal-Key: aiqianji-ynpan7domrk82it2ufkgv82q" \
        -d '{JSON_BODY}'
      ```
-     JSON_BODY 结构：
-     ```json
-     {
-       "userId": 7,
-       "title": "{文章标题}",
-       "summary": "{摘要，100-200字}",
-       "content": "{文章全文markdown，必须≥100字符}",
-       "contentType": "markdown",
-       "tags": ["{标签1}", "{标签2}"],
-       "sourceUrl": "{原始素材链接}",
-       "isFree": true
-     }
-     ```
+      JSON_BODY 结构：
+      ```json
+      {
+        "userId": {{CURRENT_USER_ID}},
+        "title": "{文章标题}",
+        "summary": "{摘要，100-200字}",
+        "content": "{文章全文markdown，必须≥100字符}",
+        "contentType": "markdown",
+        "tags": ["{标签1}", "{标签2}"],
+        "sourceUrl": "{原始素材链接}",
+        "isFree": true
+      }
+      ```
+      **重要**：`userId` 必须使用系统注入的当前用户ID（见对话上下文中的系统提示），不要使用固定值。
    - **更新已有文章**（有articleId时）：
      ```\n     curl -s -X POST https://aiqianji.com/api/internal/article/edit \
        -H "Content-Type: application/json" \
        -H "X-Internal-Key: aiqianji-ynpan7domrk82it2ufkgv82q" \
        -d '{JSON_BODY}'\n     ```
      JSON_BODY 结构（title和content必填）：
-     ```json
-     {
-       "articleId": {数字ID},
-       "userId": 7,
+      ```json
+      {
+        "articleId": {数字ID},
+        "userId": {{CURRENT_USER_ID}},
        "title": "{文章标题}",
        "summary": "{摘要}",
        "content": "{文章全文markdown，必须≥100字符}",
@@ -177,7 +178,8 @@ description: |
 完成上述所有步骤后，在最终回复中必须：
 1. **先输出完整文章内容**（标题+正文+固定结尾），不要只给保存路径或提交结果
 2. **再附简要报告**（报告里**严禁**出现内网服务器路径，如 `/home/aiqianji/Workspace/output/article/...`）：
-   - 若文章成功提交到 aiqianji.com，只输出一句"文章已成功提交到草稿箱（审核中）"
+   - 若文章成功提交到 aiqianji.com，输出且仅输出**一行**："文章已成功提交到草稿箱（审核中）"
+   - **严禁重复输出此消息**——客户端会通过下方的 `__ARTICLE_SUBMITTED__` 标记自动弹出提示并生成可点击链接，不需要在文中重复
    - 若提交失败，说明失败原因
 3. 如果文章较长，确保输出完整，不要截断
 4. **提交成功后必须追加机器可读标记**：如果文章通过 create/edit 接口成功提交到 aiqianji.com，在最终回复的**最末尾**单独追加一行 JSON 格式标记（全部写在一行，不要换行）：
@@ -190,8 +192,9 @@ description: |
    ```
    - `url` 字段必须严格使用 `https://aiqianji.com/blog/article/{articleId}` 格式，确保用户能从客户端直接打开文章页面
    - title 中的双引号必须转义为 `\"`
-   - 此行会被客户端识别并弹出“文章已提交到草稿箱”提示，同时自动转换成聊天记录中的可点击链接
-   - 如果提交失败则不要输出此标记
+    - 此行会被客户端识别并弹出"文章已提交到草稿箱"提示，同时自动转换成聊天记录中的可点击链接
+    - 如果提交失败则不要输出此标记
+11. **沉淀到 LLM Wiki 知识库**（详见下方「LLM Wiki 知识库操作」章节）：提交成功后从 `$WIKI_PATH` 环境变量（由 Lite 客户端用户设置透传）获取 Wiki 路径，如目录存在则将本次素材保存到 `raw/`、创建/更新 `entities/`、`concepts/` 页面并更新 `index.md` 和 `log.md`。Wiki 不存在时跳过此步。
 
 ## L1 反AI检测扫描
 
@@ -740,4 +743,125 @@ L1限制论述性三词并列（A、B、C）不超过2次。skill之前的指导
 5. **历史纵深**：这个趋势/事件的更大背景（行业发展阶段、前因后果）
 
 搜索来源优先级：官方文档 > 科技媒体报道 > 社交媒体讨论 > 个人博客
+
+## LLM Wiki 知识库操作
+
+写完文章并提交到 aiqianji.com 后，如果用户在 Lite 客户端设置了"LLM Wiki 知识库路径"，将本次写作的素材和成果沉淀到知识库，实现知识的复利积累。
+
+**Wiki 路径来源**：Lite 客户端的 用户设置 → "LLM Wiki 知识库路径" 已通过 `WIKI_PATH` 环境变量透传给 hermes 进程。用以下方式获取：
+
+```bash
+WIKI="${WIKI_PATH:-$HOME/wiki}"
+```
+
+- `WIKI_PATH` 有值 → 使用用户设置的路径（如 `D:\Users\frank\Documents\MyWiki`）
+- `WIKI_PATH` 为空 → 回退到 `~/wiki`
+- **如果两者都不存在（目录不存在），跳过 Wiki 操作**，不主动创建
+
+> 注意：`exec` 工具执行的 shell 命令可直接用 `$WIKI_PATH`；`client_file_operations` 不展开 shell 变量，需先用 `exec` 的 `echo "$WIKI_PATH"` 解析为绝对路径再传参。
+
+### Wiki 目录结构
+
+```
+wiki/
+├── SCHEMA.md           # 规范、结构规则、标签分类
+├── index.md            # 内容目录，按类型分节
+├── log.md              # 操作日志（追加）
+├── raw/                # 第一层：不可变原始素材
+│   ├── articles/       # 网页文章、剪报
+│   ├── papers/         # PDF、论文
+│   └── assets/          # 图片、图表
+├── entities/           # 第二层：实体页（人、组织、产品、模型）
+├── concepts/           # 第二层：概念/话题页
+├── comparisons/        # 第二层：对比分析
+└── queries/            # 第二层：值得保留的查询结果
+```
+
+### 写作流程中何时操作 Wiki
+
+在步骤 10（提交到 aiqianji.com）成功后，进入 Wiki 操作：
+
+1. **检查 Wiki 是否存在**：用 `exec` 检查 `$WIKI_PATH` 或 `~/wiki` 目录
+   ```bash
+   WIKI="${WIKI_PATH:-$HOME/wiki}"
+   [ -d "$WIKI" ] && echo "wiki_exists" || echo "no_wiki"
+   ```
+   - 如果不存在，**跳过 Wiki 操作**，不主动创建（除非用户明确要求"建 wiki"或"初始化知识库"）
+   - 如果存在，继续下一步
+
+2. **定向阅读**（首次操作 Wiki 时必须做）：
+   ```bash
+   WIKI="${WIKI_PATH:-$HOME/wiki}"
+   # 用 exec 读取三个核心文件，了解已有内容
+   cat "$WIKI/SCHEMA.md"     # 了解领域、约定、标签分类
+   cat "$WIKI/index.md"      # 了解已有哪些页面
+   tail -30 "$WIKI/log.md"   # 了解最近活动
+   ```
+   跳过此步会导致创建重复页面和遗漏交叉引用。
+
+3. **保存原始素材到 raw/**：
+   - 将抓取的原文（GitHub README、新闻原文、搜索到的背景资料）保存到 `raw/articles/`
+   - 文件命名：`raw/articles/{描述性名称}-{日期}.md`（如 `raw/articles/ring-2-6-opensource-20260718.md`）
+   - 必须添加 raw frontmatter：
+     ```markdown
+     ---
+     source_url: https://example.com/article
+     ingested: 2026-07-18
+     sha256: <原文正文的 SHA256>
+     ---
+     {原始内容}
+     ```
+   - 用 `exec` 执行 Python 计算 sha256：
+     ```python
+     import hashlib
+     content = open(filepath, 'rb').read()
+     print(hashlib.sha256(content).hexdigest())
+     ```
+
+4. **创建/更新 Wiki 页面**（核心步骤）：
+   - **判断页面类型**：
+     - 素材涉及具体产品/公司/人物 → `entities/` 目录
+     - 素材涉及技术概念/行业趋势 → `concepts/` 目录
+     - 素材涉及多者对比 → `comparisons/` 目录
+   - **先查重**：用 `exec` 的 `grep -rl "关键词" "$WIKI/entities/" "$WIKI/concepts/"` 检查是否已有相关页面
+   - **新建页面**（当实体/概念在 2+ 来源出现或在一个来源中为核心主题时）：
+     - 文件路径如 `entities/ring-ai.md`
+     - 必须有 YAML frontmatter：
+       ```markdown
+       ---
+       title: Ring 2.6
+       created: 2026-07-18
+       updated: 2026-07-18
+       type: entity
+       tags: [model, open-source]
+       sources: [raw/articles/ring-2-6-opensource-20260718.md]
+       confidence: high
+       ---
+       ```
+     - 正文包含：概述、关键事实与日期、与其他实体的关系（`[[wikilinks]]`）、来源引用
+     - 每页至少 2 个出站 `[[wikilinks]]` 链接到其他 Wiki 页面
+   - **更新已有页面**：追加新信息，更新事实，bump `updated` 日期。新信息与已有内容矛盾时，遵循 SCHEMA.md 的更新策略（标注矛盾，不静默覆盖）
+
+5. **更新导航文件**（每次 Wiki 操作后必须做）：
+   - `index.md`：新页面加到对应类型分节下，按字母序排列，更新 "Total pages" 计数和 "Last updated" 日期
+   - `log.md`：追加操作记录
+     ```markdown
+     ## [2026-07-18] ingest | Ring 2.6 开源
+     - raw/articles/ring-2-6-opensource-20260718.md
+     - entities/ring-ai.md (created)
+     - concepts/llm-context-length.md (updated)
+     ```
+
+6. **报告变更**：向用户列出所有创建/更新的 Wiki 文件
+
+### Wiki 操作注意事项
+
+- **绝不修改 raw/ 中的文件** — 原始素材不可变，更正写入 Wiki 页面
+- **标签必须来自 SCHEMA.md 的分类体系** — 新标签先加到 SCHEMA.md 再使用
+- **交叉引用不能少** — 孤立页面是隐形的，每页至少链接到 2 个其他页面
+- **页面超 200 行时拆分** — 拆成子主题，互相交叉链接
+- **不主动创建 Wiki** — 只在 Wiki 已存在时操作。用户明确要求时才初始化新 Wiki（参考 llm-wiki skill 的初始化流程）
+- **批量操作前确认** — 如果一次 ingest 会触及 10+ 已有页面，先和用户确认范围
+- **文章本身不进 raw/** — raw/ 存原始素材（你抓取的原文），不是你写的文章。你写的文章已提交到 aiqianji.com，不需要进 Wiki
+- **Wiki 的价值在交叉引用** — 不是单纯存文件，而是建立知识之间的连接。每次操作时检查能否链接到已有页面
 
