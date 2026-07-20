@@ -108,7 +108,7 @@ description: |
 - 写作时内嵌L1约束意识：句号只在话题切换处用，同一叙事流内用逗号连接；避免三词并列顿号结构（用逗号或拆句）；每段至少40字以上中文
 - 如果L1报告逗号比超标（>6:1），在长逗号链的语义自然停顿处插入2-3个句号即可，每次修改3-5处再验证，不要全文重写
 - 如果L1报告逗号比偏低（<2:1），将相邻叙事性短句的句号改为逗号串联成长句，每次修改5-8处再验证
-8. **保存文章**：写入 `/home/aiqianji/Workspace/output/article/` 目录，文件名格式 `aiwriter-{主题关键词}-{日期}.md`
+8. **保存文章**：`/home/aiqianji/Workspace/output/article/` 为已废弃的内网服务器路径，线上服务不再使用。请将文章保存到用户默认保存路径（`$AISET_DEFAULT_SAVE_PATH`，如 `E:\aiset_data`），文件名格式 `aiwriter-{主题关键词}-{日期}.md`。若用户未配置默认路径，则只提供文件名，由系统自动保存到 Documents 目录。
 9. **提交前完整性检查**（L1扫描通过后、提交API前必须做）：
    - 检查重复句：`re.findall(r'([\u4e00-\u9fff]{8,30})\1', text)` — 如果命中说明batch替换时产生了重复
    - 检查固定尾部格式：「以上，既然看到这里了...」+ `> 作者 AISet`，确认无多余逗号/特殊字符/格式错乱
@@ -177,7 +177,7 @@ description: |
 
 完成上述所有步骤后，在最终回复中必须：
 1. **先输出完整文章内容**（标题+正文+固定结尾），不要只给保存路径或提交结果
-2. **再附简要报告**（报告里**严禁**出现内网服务器路径，如 `/home/aiqianji/Workspace/output/article/...`）：
+2. **再附简要报告**（报告里**严禁**出现已废弃的内网服务器路径，如 `/home/aiqianji/Workspace/output/article/...` 或本地默认保存路径的完整绝对路径）：
    - 若文章成功提交到 aiqianji.com，输出且仅输出**一行**："文章已成功提交到草稿箱（审核中）"
    - **严禁重复输出此消息**——客户端会通过下方的 `__ARTICLE_SUBMITTED__` 标记自动弹出提示并生成可点击链接，不需要在文中重复
    - 若提交失败，说明失败原因
@@ -194,7 +194,7 @@ description: |
    - title 中的双引号必须转义为 `\"`
     - 此行会被客户端识别并弹出"文章已提交到草稿箱"提示，同时自动转换成聊天记录中的可点击链接
     - 如果提交失败则不要输出此标记
-11. **沉淀到 LLM Wiki 知识库**（详见下方「LLM Wiki 知识库操作」章节）：提交成功后从 `$WIKI_PATH` 环境变量（由 Lite 客户端用户设置透传）获取 Wiki 路径，如目录存在则将本次素材保存到 `raw/`、创建/更新 `entities/`、`concepts/` 页面并更新 `index.md` 和 `log.md`。Wiki 不存在时跳过此步。
+11. **沉淀到 LLM Wiki 知识库**（详见下方「LLM Wiki 知识库操作」章节）：提交成功后优先从 system prompt 中的【本地 LLM Wiki 路径】提取 Wiki 路径（服务端 Agent 模式）；若未提供，再从 `$WIKI_PATH` 环境变量（本地 hermes CLI 模式）获取。若 Wiki 目录已存在，将本次素材保存到 `wiki/原始资料/`、创建/更新 `wiki/实体/`、`wiki/概念/` 页面并更新 `wiki/index.md` 和 `wiki/log.md`；**若 Wiki 目录不存在，则自动初始化全中文知识库后再沉淀**，不再跳过。
 
 ## L1 反AI检测扫描
 
@@ -748,60 +748,75 @@ L1限制论述性三词并列（A、B、C）不超过2次。skill之前的指导
 
 写完文章并提交到 aiqianji.com 后，如果用户在 Lite 客户端设置了"LLM Wiki 知识库路径"，将本次写作的素材和成果沉淀到知识库，实现知识的复利积累。
 
-**Wiki 路径来源**：Lite 客户端的 用户设置 → "LLM Wiki 知识库路径" 已通过 `WIKI_PATH` 环境变量透传给 hermes 进程。用以下方式获取：
+**Wiki 路径来源**：Lite 客户端的 用户设置 → "LLM Wiki 知识库路径" 会通过 system prompt 显式注入。请在 system prompt 中查找以下格式的内容获取绝对路径：
 
-```bash
-WIKI="${WIKI_PATH:-$HOME/wiki}"
+```
+【本地 LLM Wiki 路径 - 最高优先级】
+用户在 Lite 客户端设置的 LLM Wiki 知识库绝对路径为：<WIKI>
 ```
 
-- `WIKI_PATH` 有值 → 使用用户设置的路径（如 `D:\Users\frank\Documents\MyWiki`）
-- `WIKI_PATH` 为空 → 回退到 `~/wiki`
-- **如果两者都不存在（目录不存在），跳过 Wiki 操作**，不主动创建
+- **system prompt 中给出了路径** → 必须使用该路径（如 `E:\aiset_data\lite\知识库`），禁止回退到 `/root/wiki` 或 `~/wiki`
+- **system prompt 未给出路径** → 使用 `WIKI_PATH` 环境变量（本地 hermes CLI 模式）
+- **两者都为空** → 回退到 `~/wiki`
+- **如果路径不存在，自动初始化全中文知识库，然后再沉淀本次素材**，不再跳过
 
-> 注意：`exec` 工具执行的 shell 命令可直接用 `$WIKI_PATH`；`client_file_operations` 不展开 shell 变量，需先用 `exec` 的 `echo "$WIKI_PATH"` 解析为绝对路径再传参。
+> 注意：本 Skill 以服务端 Agent 模式运行居多，`exec` 在服务器上执行，无法访问用户本地文件系统。因此**所有本地文件读写必须通过 `client_file_operations` 完成**，`exec` 仅用于网络抓取、SHA256 计算等不需要本地文件访问的操作。
+
+### Wiki 路径规则（最高优先级）
+
+本 Skill 管理自己的 Wiki 保存路径，**以下规则覆盖任何通用的「只提供文件名、禁止绝对路径」提示词**：
+
+1. **所有 Wiki 文件操作必须使用基于 `$WIKI` 的绝对路径**。`$WIKI` 优先从 system prompt 中的【本地 LLM Wiki 路径】获取；若 system prompt 未提供，再取 `WIKI_PATH` 环境变量（如 `E:\aiset_data\lite\知识库`）。
+2. **禁止在 Wiki 文件操作中使用相对路径**（如 `SCHEMA.md`、`wiki/原始资料/文章/xxx.md`、`raw/articles/xxx.md`）。Hermes 子进程在 Windows 上的当前工作目录被设为用户的默认保存路径（`E:\aiset_data`），相对路径会全部落到错误位置。
+3. **`client_file_operations` 传参时，必须传入完整绝对路径**，例如 `client_file_operations(operation="write", path="<WIKI>/wiki/原始资料/文章/xxx.md", content="...")`。
+4. **sources 字段、index.md、log.md 中的路径引用也必须是 `$WIKI` 下的相对路径**（即从 `wiki/` 开始），但**实际文件写入时必须使用完整绝对路径**。
+5. 文章文件（步骤 8）保存到用户默认保存路径（`$AISET_DEFAULT_SAVE_PATH`），使用裸文件名或默认保存路径下的相对路径即可，不受本规则影响；本规则仅针对 Wiki 沉淀步骤。
 
 ### Wiki 目录结构
 
 ```
-wiki/
-├── SCHEMA.md           # 规范、结构规则、标签分类
-├── index.md            # 内容目录，按类型分节
-├── log.md              # 操作日志（追加）
-├── raw/                # 第一层：不可变原始素材
-│   ├── articles/       # 网页文章、剪报
-│   ├── papers/         # PDF、论文
-│   └── assets/          # 图片、图表
-├── entities/           # 第二层：实体页（人、组织、产品、模型）
-├── concepts/           # 第二层：概念/话题页
-├── comparisons/        # 第二层：对比分析
-└── queries/            # 第二层：值得保留的查询结果
+知识库/
+├── SCHEMA.md              # 规范、结构规则、标签分类
+├── wiki/
+│   ├── index.md           # 内容目录（按类型分区）
+│   ├── log.md             # 操作日志（追加）
+│   ├── 原始资料/           # 第1层：不可变原始素材
+│   │   ├── 文章/
+│   │   ├── 论文/
+│   │   ├── 访谈记录/
+│   │   ├── 灵感碎片/       # 短篇小说创作原料
+│   │   └── 附件/
+│   ├── 实体/              # 第2层：人、组织、产品、模型
+│   ├── 概念/              # 第2层：主题、方法、现象
+│   ├── 对比/              # 第2层：并排分析
+│   ├── 查询/              # 第2层：值得保留的查询结果
+│   ├── 指南/              # 使用教程与速查
+│   └── 概览/              # 跨领域综合总结
+└── raw/                   # 原始文件备份（英文路径兼容部分工具链）
+    ├── sources/
+    └── assets/
 ```
 
 ### 写作流程中何时操作 Wiki
 
 在步骤 10（提交到 aiqianji.com）成功后，进入 Wiki 操作：
 
-1. **检查 Wiki 是否存在**：用 `exec` 检查 `$WIKI_PATH` 或 `~/wiki` 目录
-   ```bash
-   WIKI="${WIKI_PATH:-$HOME/wiki}"
-   [ -d "$WIKI" ] && echo "wiki_exists" || echo "no_wiki"
-   ```
-   - 如果不存在，**跳过 Wiki 操作**，不主动创建（除非用户明确要求"建 wiki"或"初始化知识库"）
-   - 如果存在，继续下一步
+1. **检查 Wiki 是否存在并解析绝对路径**：
+   - 先从 system prompt 中的【本地 LLM Wiki 路径】提取 `<WIKI>` 绝对路径；若 system prompt 未提供，再用 `exec` 执行 `echo "$WIKI_PATH"` 获取；若仍为空则回退到 `~/wiki`
+   - 用 `client_file_operations(operation="exists", path="<WIKI>")` 检查目录是否存在
+   - **如果存在**，继续下一步
+   - **如果不存在**，执行第 1.5 步自动初始化，然后继续
 
-2. **定向阅读**（首次操作 Wiki 时必须做）：
-   ```bash
-   WIKI="${WIKI_PATH:-$HOME/wiki}"
-   # 用 exec 读取三个核心文件，了解已有内容
-   cat "$WIKI/SCHEMA.md"     # 了解领域、约定、标签分类
-   cat "$WIKI/index.md"      # 了解已有哪些页面
-   tail -30 "$WIKI/log.md"   # 了解最近活动
-   ```
-   跳过此步会导致创建重复页面和遗漏交叉引用。
+2. **定向阅读**（首次操作 Wiki 或刚初始化后必须做，**通过 client_file_operations 读取本地文件**）：
+   - `client_file_operations(operation="read", path="<WIKI>/SCHEMA.md")` — 了解领域、约定、标签分类
+   - `client_file_operations(operation="read", path="<WIKI>/wiki/index.md")` — 了解已有哪些页面
+   - `client_file_operations(operation="read", path="<WIKI>/wiki/log.md")` — 了解最近活动（读取后取最后 30 行）
+   - 跳过此步会导致创建重复页面和遗漏交叉引用。
 
-3. **保存原始素材到 raw/**：
-   - 将抓取的原文（GitHub README、新闻原文、搜索到的背景资料）保存到 `raw/articles/`
-   - 文件命名：`raw/articles/{描述性名称}-{日期}.md`（如 `raw/articles/ring-2-6-opensource-20260718.md`）
+3. **保存原始素材到 `$WIKI/wiki/原始资料/`**：
+   - 将抓取的原文（GitHub README、新闻原文、搜索到的背景资料）保存到 `$WIKI/wiki/原始资料/文章/`
+   - 文件命名：`$WIKI/wiki/原始资料/文章/{描述性名称}-{日期}.md`（如 `$WIKI/wiki/原始资料/文章/ring-2-6-opensource-20260718.md`）
+   - 调用示例：`client_file_operations(operation="write", path="<WIKI>/wiki/原始资料/文章/ring-2-6-opensource-20260718.md", content="...")`
    - 必须添加 raw frontmatter：
      ```markdown
      ---
@@ -811,57 +826,98 @@ wiki/
      ---
      {原始内容}
      ```
-   - 用 `exec` 执行 Python 计算 sha256：
+   - 计算 SHA256 时**不要读取本地文件**（`exec` 在服务端执行，无法访问用户本地文件），直接对内存中的原文内容计算：
      ```python
      import hashlib
-     content = open(filepath, 'rb').read()
-     print(hashlib.sha256(content).hexdigest())
+     content = """{已经抓取到的原文正文}"""
+     print(hashlib.sha256(content.encode('utf-8')).hexdigest())
      ```
 
 4. **创建/更新 Wiki 页面**（核心步骤）：
-   - **判断页面类型**：
-     - 素材涉及具体产品/公司/人物 → `entities/` 目录
-     - 素材涉及技术概念/行业趋势 → `concepts/` 目录
-     - 素材涉及多者对比 → `comparisons/` 目录
-   - **先查重**：用 `exec` 的 `grep -rl "关键词" "$WIKI/entities/" "$WIKI/concepts/"` 检查是否已有相关页面
+   - **判断页面类型**（实际写入路径必须带 `$WIKI/` 前缀）：
+     - 素材涉及具体产品/公司/人物 → `$WIKI/wiki/实体/` 目录
+     - 素材涉及技术概念/行业趋势 → `$WIKI/wiki/概念/` 目录
+     - 素材涉及多者对比 → `$WIKI/wiki/对比/` 目录
+   - **先查重**：用 `client_file_operations(operation="list", path="<WIKI>/wiki/实体/")` 和 `client_file_operations(operation="list", path="<WIKI>/wiki/概念/")` 列出候选文件，再读取文件内容判断是否存在相关页面（避免用 `exec grep` 读取本地文件）
    - **新建页面**（当实体/概念在 2+ 来源出现或在一个来源中为核心主题时）：
-     - 文件路径如 `entities/ring-ai.md`
-     - 必须有 YAML frontmatter：
+     - 文件路径如 `$WIKI/wiki/实体/ring-ai.md`
+     - 调用示例：`client_file_operations(operation="write", path="<WIKI>/wiki/实体/ring-ai.md", content="...")`
+     - 必须有 YAML frontmatter（type 使用中文）：
        ```markdown
        ---
        title: Ring 2.6
        created: 2026-07-18
        updated: 2026-07-18
-       type: entity
-       tags: [model, open-source]
-       sources: [raw/articles/ring-2-6-opensource-20260718.md]
-       confidence: high
+       type: 实体
+       tags: [模型, 开源模型]
+       sources: [wiki/原始资料/文章/ring-2-6-opensource-20260718.md]
+       confidence: 高
        ---
        ```
      - 正文包含：概述、关键事实与日期、与其他实体的关系（`[[wikilinks]]`）、来源引用
      - 每页至少 2 个出站 `[[wikilinks]]` 链接到其他 Wiki 页面
    - **更新已有页面**：追加新信息，更新事实，bump `updated` 日期。新信息与已有内容矛盾时，遵循 SCHEMA.md 的更新策略（标注矛盾，不静默覆盖）
 
-5. **更新导航文件**（每次 Wiki 操作后必须做）：
-   - `index.md`：新页面加到对应类型分节下，按字母序排列，更新 "Total pages" 计数和 "Last updated" 日期
-   - `log.md`：追加操作记录
+5. **更新导航文件**（每次 Wiki 操作后必须做，实际写入路径必须带 `$WIKI/` 前缀）：
+   - `$WIKI/wiki/index.md`：新页面加到对应类型分节下，按字母序排列，更新 "总页面数" 计数和 "最后更新" 日期
+   - `$WIKI/wiki/log.md`：追加操作记录
      ```markdown
-     ## [2026-07-18] ingest | Ring 2.6 开源
-     - raw/articles/ring-2-6-opensource-20260718.md
-     - entities/ring-ai.md (created)
-     - concepts/llm-context-length.md (updated)
+     ## [2026-07-18] 摄取 | Ring 2.6 开源
+     - wiki/原始资料/文章/ring-2-6-opensource-20260718.md
+     - wiki/实体/ring-ai.md (created)
+     - wiki/概念/llm-context-length.md (updated)
      ```
+   - 调用示例：
+     - `client_file_operations(operation="write", path="<WIKI>/wiki/index.md", content="...")`
+     - `client_file_operations(operation="write", path="<WIKI>/wiki/log.md", content="...")`
 
 6. **报告变更**：向用户列出所有创建/更新的 Wiki 文件
 
+### Wiki 自动初始化规范（新用户首次使用时执行）
+
+当 `client_file_operations(operation="exists", path="<WIKI>")` 返回不存在时，按以下规范初始化：
+
+1. **创建目录**：使用 `client_file_operations(operation="write", path="<WIKI>/wiki/原始资料/文章/.gitkeep", content="")` 等方式创建空目录占位（lite 客户端会自动创建父目录）
+   - `<WIKI>/wiki/原始资料/文章/`、`<WIKI>/wiki/原始资料/论文/`、`<WIKI>/wiki/原始资料/访谈记录/`、`<WIKI>/wiki/原始资料/灵感碎片/`、`<WIKI>/wiki/原始资料/附件/`
+   - `<WIKI>/wiki/实体/`、`<WIKI>/wiki/概念/`、`<WIKI>/wiki/对比/`、`<WIKI>/wiki/查询/`、`<WIKI>/wiki/指南/`、`<WIKI>/wiki/概览/`
+   - `<WIKI>/raw/sources/`、`<WIKI>/raw/assets/`
+
+2. **创建 `<WIKI>/SCHEMA.md`**：写入包含以下内容的知识库规范
+   - 领域：AI / 大模型 / Agent / 创作研究知识库
+   - 目录结构（同上）
+   - 命名约定：文件名英文小写 + 连字符；页面标题全中文
+   - Frontmatter 规范：必填 `title`、`created`、`updated`、`type`、`tags`、`sources`
+   - 8 类中文标签体系（共 49 个）：
+     - 模型/架构：模型、架构、大语言模型、多模态、开源模型、国产大模型
+     - 训练/技术：训练、微调、LoRA、RLHF、推理优化、量化、对齐
+     - Agent：Agent、工具调用、RAG、多智能体、代码Agent、Agent框架
+     - 公司/组织：公司、创业公司、实验室、OpenAI、Google、Meta、Anthropic、中国公司
+     - 人物：人物、研究者、创始人
+     - 产业/商业：融资、产品、评测、监管、政策
+     - 创作/写作：创作、写作、小说、叙事、灵感、世界观、人物设定、风格、润色
+     - 元信息：对比、时间线、争议、预测、概览
+   - 页面创建阈值、双向链接规则、矛盾处理、更新策略
+   - 短篇小说创作规范：
+     - 灵感碎片页（`wiki/原始资料/灵感碎片/`）frontmatter 含 `status: 原始 | 已评估 | 已发展`
+     - 世界观与角色设定页（`wiki/概念/`）frontmatter 含 `belongs_to: [[故事名]]`
+     - 故事大纲页（`wiki/指南/`）frontmatter 含 `characters`、`status: 大纲 | 初稿 | 润色 | 完成`
+
+3. **创建 `<WIKI>/wiki/index.md`**：内容目录，按类型分节，初始各分区为空，记录总页面数 0 和最后更新日期
+
+4. **创建 `<WIKI>/wiki/log.md`**：操作日志，首条记录初始化事件
+   ```markdown
+   ## [YYYY-MM-DD] 初始化 | 全中文 AI/大模型/Agent/创作研究知识库
+   - 创建目录结构
+   - 创建 SCHEMA.md、wiki/index.md、wiki/log.md
+   ```
+
 ### Wiki 操作注意事项
 
-- **绝不修改 raw/ 中的文件** — 原始素材不可变，更正写入 Wiki 页面
+- **绝不修改 wiki/原始资料/ 中的文件** — 原始素材不可变，更正写入 Wiki 页面
 - **标签必须来自 SCHEMA.md 的分类体系** — 新标签先加到 SCHEMA.md 再使用
 - **交叉引用不能少** — 孤立页面是隐形的，每页至少链接到 2 个其他页面
 - **页面超 200 行时拆分** — 拆成子主题，互相交叉链接
-- **不主动创建 Wiki** — 只在 Wiki 已存在时操作。用户明确要求时才初始化新 Wiki（参考 llm-wiki skill 的初始化流程）
 - **批量操作前确认** — 如果一次 ingest 会触及 10+ 已有页面，先和用户确认范围
-- **文章本身不进 raw/** — raw/ 存原始素材（你抓取的原文），不是你写的文章。你写的文章已提交到 aiqianji.com，不需要进 Wiki
+- **文章本身不进 wiki/原始资料/** — 原始资料目录存你抓取的原文，你写的文章已提交到 aiqianji.com，不需要进 Wiki
 - **Wiki 的价值在交叉引用** — 不是单纯存文件，而是建立知识之间的连接。每次操作时检查能否链接到已有页面
 
