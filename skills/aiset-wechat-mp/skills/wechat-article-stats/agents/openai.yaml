@@ -1,0 +1,5 @@
+interface:
+  display_name: "AISet WeChat Article Stats"
+  short_description: "AI千集公众号文章互动数据采集"
+  default_prompt: "Use the skill_execute tool with skill_name 'aiset-wechat-mp' and args starting with '--sub-skill wechat-article-stats' to fetch interaction stats for this WeChat article. Do not output Python code or fabricate results."
+

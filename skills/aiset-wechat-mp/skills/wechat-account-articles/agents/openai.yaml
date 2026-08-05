@@ -1,0 +1,5 @@
+interface:
+  display_name: "AISet WeChat Account Articles"
+  short_description: "AI千集竞品公众号文章列表采集"
+  default_prompt: "Use the skill_execute tool with skill_name 'aiset-wechat-mp' and args starting with '--sub-skill wechat-account-articles' to fetch recent articles from this gh_username. Do not output Python code or fabricate results."
+

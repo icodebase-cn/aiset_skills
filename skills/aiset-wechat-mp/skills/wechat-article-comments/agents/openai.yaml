@@ -1,0 +1,5 @@
+﻿interface:
+  display_name: "AISet WeChat Article Comments"
+  short_description: "AI千集公众号评论需求挖掘"
+  default_prompt: "Use the skill_execute tool with skill_name 'aiset-wechat-mp' and args starting with '--sub-skill wechat-article-comments' to fetch comments for this WeChat article. Do not output Python code or fabricate results."
+

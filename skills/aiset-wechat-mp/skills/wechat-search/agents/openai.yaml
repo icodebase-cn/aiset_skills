@@ -1,0 +1,5 @@
+interface:
+  display_name: "AISet WeChat Search"
+  short_description: "AI千集公众号搜索与样本发现"
+  default_prompt: "Use the skill_execute tool with skill_name 'aiset-wechat-mp' and args starting with '--sub-skill wechat-search' to find WeChat article or account results. Do not output Python code or fabricate results."
+

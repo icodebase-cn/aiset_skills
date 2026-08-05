@@ -1,0 +1,523 @@
+{
+  "code": 200,
+  "request_id": "1a7e8529-0cdd-463b-85a4-4e8d941a77e0",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 04:43:24",
+  "time_stamp": 1785757404,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Media-Platform-V2-API/fetch_article_detail_api_v1_wechat_mp_v2_fetch_article_detail_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/1a7e8529-0cdd-463b-85a4-4e8d941a77e0?sign=49c062b9c2e2e17cf57478f37f89c4ad8763c8c9a3d8735b218b46147ba7f57e",
+  "router": "/api/v1/wechat_mp/v2/fetch_article_detail",
+  "params": {
+    "url": "http://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&mid=2651772018&idx=1&sn=3a8ad81bf25f14a7f5eb33799f261fb0&chksm=8a93f6644b7243981d55740eb99bed381c801c5205580112a78ef9388a56a59bcd24c6711d33#rd",
+    "raw": false
+  },
+  "data": {
+    "url": "http://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&mid=2651772018&idx=1&sn=3a8ad81bf25f14a7f5eb33799f261fb0&chksm=8a93f6644b7243981d55740eb99bed381c801c5205580112a78ef9388a56a59bcd24c6711d33#rd",
+    "bizUin": 3095567221,
+    "itemIdx": 1,
+    "content": {
+      "user_name": "gh_228cd30523bc",
+      "nick_name": "刘哥聊技术",
+      "round_head_img": "http://mmbiz.qpic.cn/mmbiz_png/DmRcjjl0It6e6E7R0agVLMWrbCC0BXFZd0ibdUnicf6T5Fd4wje8jJUU9XCGHrrctsgibrO58cqZayWUwsgq2LjuQ/0?wx_fmt=png",
+      "title": "开源|一款可私有化部署的 AI 智能客服系统，支持客服小窗、知识库问答和人工协同",
+      "desc": "一款开源的 AI 智能客服系统，支持网站客服小窗、知识库问答、人工协同、日志中心和数据报表，也支持私有化部署。对想快速落地网站在线客服能力的团队来说，这个项目很有参考价值。",
+      "create_time": "2026-06-11 07:33",
+      "cdn_url": "https://mmbiz.qpic.cn/mmbiz_jpg/E0RzbBvxVGJV4lGcYtDpm5KHwicc8KfcnvjlWVtC0icRH7KoNzdsuibpw1gYDuMRoGYufcQ4umYB0yoQ7UWHzLEbuvnxGL5yCp1vBFJ7mHw7Xw/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;mid=2651772018&amp;idx=1&amp;sn=3a8ad81bf25f14a7f5eb33799f261fb0&amp;chksm=8a9ebbb1d1a6cae4d61611ff8f25e637c2c6723a85b651492b10b59a15a9e30bc393f7786b26#rd",
+      "source_url": "",
+      "can_share": 1,
+      "alias": "chiyan_keji",
+      "type": 9,
+      "author": "刘哥聊技术",
+      "is_limit_user": 0,
+      "show_cover_pic": 0,
+      "advertisement_info": [],
+      "ori_create_time": 1781134423,
+      "total_item_num": 1,
+      "is_async": 1,
+      "comment_id": "4555720872598290434",
+      "img_format": "jpeg",
+      "svr_time": 1785757340,
+      "copyright_info": {
+        "copyright_stat": 1,
+        "ori_article_type": "",
+        "is_cartoon_copyright": 0
+      },
+      "can_reward": 0,
+      "signature": "致力于分享技术、职场技能和创业经验方面的知识和经验，内容包括但不限于Java技术、技术趋势、开源项目和技术架构。关注互联网和科技的发展，分享人工智能和其他前沿技术的信息。",
+      "in_mm": 0,
+      "app_id": "wx4baca4a520f26f9c",
+      "show_comment": 0,
+      "can_use_page": 0,
+      "hd_head_img": "http://wx.qlogo.cn/mmhead/kiaXicXJs2M4c9lmeuv06XUhEw2thnplHz8PfGFxOAGz8Es4PNZHmnreMCrjOsxNWhwScqczjtXcE/0",
+      "del_reason_id": 0,
+      "need_report_cost": 0,
+      "use_tx_video_player": 0,
+      "is_only_read": 1,
+      "use_outer_link": 0,
+      "ban_scene": 0,
+      "msg_daily_idx": 1,
+      "ori_head_img_url": "http://wx.qlogo.cn/mmhead/kiaXicXJs2M4c9lmeuv06XUhEw2thnplHz8PfGFxOAGz8Es4PNZHmnreMCrjOsxNWhwScqczjtXcE/132",
+      "filter_time": 1781134391,
+      "appmsg_fe_filter": "contenteditable",
+      "item_show_type": 0,
+      "voice_in_appmsg": [],
+      "video_page_info": {
+        "mp_video_trans_info": [],
+        "drama_video_info": {},
+        "drama_info": {}
+      },
+      "malicious_title_reason_id": 0,
+      "picture_page_info_list": [
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGIAVquvCicogqBZkQUVqU7w2kr0PdBjA20ibbp7OQugNibDmKZtms9WevDt6TQOYpUE9weZJL0ebvXZypEaQNwR2HLSML1xKDMAf4/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.989322245121,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGK1KR325vO1XzadDcVYZ8EDTY2wzkJNNUcPcCZWA9WngC2GgGI0knNibJrOq9ebprK3LVd9TiarfuyYMv86Xlh6TIBIyTX9yG6fM/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGLypDZ1UIQ2WC2Ugl0d4aiaJTLW1ucfHTwiaveH0XNvKGa8o3GyLBYicW7NgkC8VdicQcfMsaQARohwF7Vk7sBz1kNegicib4XKOlZo0/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.198047786951,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGIo3npn0icm0dSyicfZepXUy17rzkwvJbsSAbhkVJJWERI4z1FxiayPKCibOAa7dKcek2sTiaB7CoJ11gqZEgOicWsDXxpzsc7AcBI8Q/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGLeJM4F2hYJCUuN9SNN9kzsfMyJqTybawrCsv6l7Jr5oibiaicJzxddGPriak1dLR5VlZ6BH5rRt3mOqLogdU7WCUMLPT7taDLPxhg/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.986113548279,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGKJZmovMFXAUDrYda0sibvwq98LEPoPu6pZuLeIIFPyZ48kS7sVFB4RR5EUMUobF2uDrWaZSehIBXEWiaNblwSiab3NdgP2IreuEA/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGKcwg3MibKVFV9Nddwh1QGKJia9O3TO8mTQxt8f3pqWxfNQ5RHY3FL3hrkhTIpnz3r4qdMkFD0IOB8UyOIyuDrY5eR56XYxiaCAeo/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.20000000298,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGJzZJfpia6dZ5ILXpljXo4oMUZhbzFTeTZYNYdUHf5cQ8FMN8LsJDJibNhtJfdrBXwKrV2VlNxsFia8w6DtmLmXzJPDickV2sjYuGs/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGL7PpC5QAA6ZKGgDRU2XKRrwBl7icHhg0CpSSiccFFSIFHQTibvB1JAUorsjibtyXcEYiaJ1uicsic5TEvkaqfFwtOF6DyjAfOZ1XqhTA/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.20000000298,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGIjbYW6IKCr9ferzYxCiczFvCqCL52kErHNKJtadGFiax3WSTsKayOVicP55ozGiasibc9ox2uNcpHRynSdrnXvw5NpLT1RTS8jf4hM/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGIKwfaS8ajKxy3ehaibbgEQtLq45cQCMUz70hvx7TxKMGU7P2slQ9T8pTxf3lP4ukDYoceroJhKbLvicYyL0YkXg3ejthddKKh7U/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.20000000298,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGJtm8rSuVLXGYU3CoX21rERRjZyjBVRWjzYRnPAvM3fUbicO4p3uuGrpPEnkI9GarjO2iahLxMXmIoEpRENIeO7Pq4y1jYehUQRw/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGKaSicH2PzvOLamjY613aKIm0N8YicGZjKgeIic2sNrhbjKaE59PzgD8AjMLpy1ssh6Iic3eANNwjsNXbdiank4MyiawSMxkc84yicibE0/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.20000000298,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGIYfZtPtendhLpNyepGTUZwLbpJ2pJFhD3880LsEKyP09E3wbyyoNQBvRKIA06znpiauSZT25jhJOb0ugjk9iaBg4yJicVzXIp8KQ/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGKu8diaFib5TKyvpMxSI3SLQ6LYQdkkJialLVpyFUfAXmd6UcWgyT9hP1310Eqpw4aH9EfQChx8cH5iaqW6rAiboSLt24jCGZPrSvGY/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.20000000298,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGKJLfZHkNat4caxG3JOUCXj3MZlMdRhpmHgTIMTdZHE865ZccxzseWUxeFNI0Z8AK9uejhI3k0EsTKy28ib9j39XmKHLkjXqVCk/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGJsTYgaVWDzAZZxGYsTDutGO5Shiaic57X7efwvQ9BRYPNbVeJRT6djzVOKHOQPiaat1hxhVrs8ImuXv0A0sMg3hfvia20q9Q0hqEY/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.998919725418,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGJ8Xia33OGR4MpJcor8vxeVWPEicfACiaJ581icrbXGs8xD3S9ibfN4LUZyew0XHMHTzLRCHcpdE6HiaXUZI3h85SbsUUAqNVoohKOL8/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGJvYy8k72T7ic6CYRKib1wJKOG0iaJvsMKWibUexsUOJpARLajmFEv27Z0aibicnXicKd64gCB7aYXUvQkB5EIxUviaqWicziaG65nTxJoC8/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.979960739613,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGIKbeiaKGdNqMDdjKeMsjKYeoOib3ibJVSqSun5HFaK3HEnTIR02s7ZmPYew7AtmLgGtUkVuI8K4icRCT6DGrAXS7PopJsiaqXTbTy8/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGKoAYPxJ9sIqf3mAXGKwEax7X0GwNlR7MTkMBm4Xy37zXR946lVNpYpKWEXYibmQqMxAfpibzTy9zlFhQyAt4j4J7X7jz4wQaTIk/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 1,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGJCEhvYa9SwJf8L0em5ssvPdGJDcwvYZKanK2wMuz7Dkc1MPGR7dv6QzKIY9qu9oiccU2vyWNmr0ftOBoKAfnjibgCCsR1e6T83A/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGIEjlpDCSsTSiaclYkWxjk3fnUOKLicia6tCRbj7lnxTcoUzEwNQQ8CDUyGUTQc31IAvV0LX7AuTBrxQSWqWq9QEBdEO0nr6raFro/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.999081611633,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGKGrCjia0f5WSsS68ddJ6FmLBqJZGLLJh2tJk2GlkQ9PictFicdj4mz7xNIxgySY9PHpYQd4zoAKbWW741cCvGKB6cnD1In4SJc9A/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGLFiaibc9BlAmzb5XZWlzZM1L2w3icmMHHOPZMZCEplYy23aVpqicP9DQGqlAXVFWsMm9nl8qU4026AVjxytD3abyuicfbb1hUEBiauo/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 578,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.999734044075,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGLYQ5DajTRQnRGeC6so8tE1bKZB1rz2iaKaAgBRZktftrjHR6prN8mYrTibgnZ8wSgVt8j4ZylNlswQW1GDjf9tMjFeFic46wOmX8/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        }
+      ],
+      "show_msg_voice": 0,
+      "locationlist": [],
+      "hotspotinfolist": [],
+      "isnew": 0,
+      "malicious_content_type": 0,
+      "fasttmpl_version": 8374057,
+      "is_top_stories": 0,
+      "video_ids": [],
+      "isprofileblock": 0,
+      "cdn_url_235_1": "https://mmbiz.qpic.cn/mmbiz_jpg/E0RzbBvxVGJV4lGcYtDpm5KHwicc8KfcnvjlWVtC0icRH7KoNzdsuibpw1gYDuMRoGYufcQ4umYB0yoQ7UWHzLEbuvnxGL5yCp1vBFJ7mHw7Xw/0?wx_fmt=jpeg",
+      "cdn_url_1_1": "https://mmbiz.qpic.cn/mmbiz_jpg/E0RzbBvxVGL7NVexTjxC9h2K1icnkMTrgqufy5BymHmrRaNJZCtCRFQpm7KicEF157nE9gueGVmyf8vVF7KmscBPszDOjx89jZlJPTYnknicXo/0?wx_fmt=jpeg",
+      "more_read_type": 0,
+      "appmsg_like_type": 2,
+      "ori_send_time": 1781134423,
+      "show_top_bar": 0,
+      "related_tag": [],
+      "ainfos": [
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "开源|一款企业级网盘系统，支持大文件秒传、插件化存储及多空间协作",
+          "subject_name": "刘哥聊技术",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;amp;mid=2651772001&amp;amp;idx=1&amp;amp;sn=9bd72fe8119e93b6ac8e2c4d64906ffb&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "开源|一款集成监控点、分布式日志及可视化大屏的监控系统",
+          "subject_name": "刘哥聊技术",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;amp;mid=2651771993&amp;amp;idx=1&amp;amp;sn=a55f020e6fbf3c722c42e0ea5ea4da0f&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "开源|一款端口管理小工具，支持端口扫描、进程查看、监控告警和一键释放占用",
+          "subject_name": "刘哥聊技术",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;amp;mid=2651771978&amp;amp;idx=1&amp;amp;sn=2de68dbcae9d8a3af944e479dc47088d&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "开源|一款轻量级数据库备份系统，支持灵活的计划备份，自动还原验证，多存储与通知",
+          "subject_name": "刘哥聊技术",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;amp;mid=2651771962&amp;amp;idx=1&amp;amp;sn=ed0fe6897f80226d07df05a9d86edede&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "开源|一款数据库备份工具，支持 MySQL、PostgreSQL、MongoDB 等多库自动备份",
+          "subject_name": "刘哥聊技术",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;amp;mid=2651771941&amp;amp;idx=1&amp;amp;sn=af2e52092891fa740810204b3928925a&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        }
+      ],
+      "related_article_info": {
+        "has_related_article_info": 0
+      },
+      "has_red_packet_cover": 0,
+      "is_pay_subscribe": 0,
+      "pay_subscribe_info": {
+        "preview_percent": 0,
+        "desc": "",
+        "fee": 0,
+        "gifts_count": 0,
+        "wecoin_amount": 0
+      },
+      "video_in_article": [],
+      "appmsgalbuminfo": {
+        "album_id": "3315440463335899140",
+        "title": "开源项目",
+        "link": "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzA5NTU2NzIyMQ==&amp;action=getalbum&amp;album_id=3315440463335899140#wechat_redirect",
+        "isupdating": 0,
+        "content_size": 252,
+        "fee": 0,
+        "album_needpay": 0,
+        "appmsg_needpay": 0,
+        "type": 0,
+        "continous_read_on": 1,
+        "article_titles": [],
+        "pre_article_link": "http://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;mid=2651772001&amp;idx=1&amp;sn=9bd72fe8119e93b6ac8e2c4d64906ffb&amp;chksm=8b47187bbc30916d9d19bc786ae910a78509ffc5d5888d7c9c329b5b486da56f4643d45fd943#wechat_redirect",
+        "next_article_link": "http://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;mid=2651772029&amp;idx=1&amp;sn=23752e03e3653b815fa6347110ed8f73&amp;chksm=8b471867bc3091710d279ea2ed8bad100306e84b996bff36ae27ef2a7e7e90180f06d9e727ae#wechat_redirect",
+        "pre_article_title": "开源|一款企业级网盘系统，支持大文件秒传、插件化存储及多空间协作",
+        "next_article_title": "开源|一款学习级 AI 应用平台，支持知识库问答、智能体编排、MCP、多模型接入",
+        "album_id_str": "3315440463335899140",
+        "is_wxa_novel": false,
+        "category_playlist_info_base64": "ChttcGFsYnVtLTMzMTU0NDA0NjMzMzU4OTkxNDAQEBgCIgblkIjpm4ZIAg=="
+      },
+      "is_area_shield": 0,
+      "shield_areaids": [],
+      "appmsg_ext_get": {
+        "func_flag": 0
+      },
+      "anchor_tree": [],
+      "voice_in_appmsg_list_json": "{\"voice_in_appmsg\":[]}",
+      "public_tag_info": {
+        "tags": [
+          {
+            "tag_name": "开源项目",
+            "tag_link": "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzA5NTU2NzIyMQ==&amp;action=getalbum&amp;album_id=3315440463335899140#wechat_redirect",
+            "tag_content_num": 252,
+            "album_id": "3315440463335899140",
+            "album_info": {
+              "album_id": "3315440463335899140",
+              "title": "开源项目",
+              "link": "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzA5NTU2NzIyMQ==&amp;action=getalbum&amp;album_id=3315440463335899140#wechat_redirect",
+              "isupdating": 0,
+              "content_size": 252,
+              "fee": 0,
+              "album_needpay": 0,
+              "appmsg_needpay": 0,
+              "type": 0,
+              "continous_read_on": 1,
+              "article_titles": [],
+              "album_id_str": "3315440463335899140"
+            }
+          }
+        ]
+      },
+      "live_info": [],
+      "lang": "zh_CN",
+      "cdn_url_16_9": "",
+      "biz_card": {
+        "list": [
+          {
+            "fakeid": "MzA5NTU2NzIyMQ==",
+            "nickname": "刘哥聊技术",
+            "alias": "chiyan_keji",
+            "round_head_img": "http://mmbiz.qpic.cn/mmbiz_png/DmRcjjl0It6e6E7R0agVLMWrbCC0BXFZd0ibdUnicf6T5Fd4wje8jJUU9XCGHrrctsgibrO58cqZayWUwsgq2LjuQ/0?wx_fmt=png",
+            "service_type": 0,
+            "signature": "致力于分享技术、职场技能和创业经验方面的知识和经验，内容包括但不限于Java技术、技术趋势、开源项目和技术架构。关注互联网和科技的发展，分享人工智能和其他前沿技术的信息。",
+            "orignal_num": 492,
+            "is_biz_ban": 0,
+            "username": "gh_228cd30523bc",
+            "biz_account_status": 0,
+            "verify_status": 0
+          }
+        ],
+        "total": 1
+      },
+      "real_item_show_type": 0,
+      "url_item_show_type": 0,
+      "video_page_infos": [],
+      "can_use_wecoin": 1,
+      "wecoin_tips": 0,
+      "front_end_additional_fields": {
+        "is_auto_type_setting": 3,
+        "save_type": 0,
+        "template_version": ""
+      },
+      "open_fansmsg": 0,
+      "is_cooling_appmsg": 0,
+      "ip_wording": {
+        "country_name": "中国",
+        "country_id": "156",
+        "province_name": "广东"
+      },
+      "show_ip_wording": 1,
+      "is_acct_area_shield": 0,
+      "shield_acct_areaids": [],
+      "style_type": 3,
+      "shield_areas_info": [],
+      "create_timestamp": 1781134423,
+      "picture_list_in_pictext": [],
+      "servicetype": 0,
+      "segment_comment_id": "4555720891841757185",
+      "ad_mark_status": 0,
+      "hide_ad_mark_on_cps": 0,
+      "finder_audio_card": "{\"list\":[]}",
+      "claim_source": {
+        "claim_source_type": 4,
+        "claim_source": "个人观点，仅供参考"
+      },
+      "at_biz_list": {
+        "list": [],
+        "total": 0
+      },
+      "extra_comment_id": "4555720891187445762",
+      "last_text": [],
+      "wash_status": 0,
+      "zhuge_qa_id_list": [],
+      "sec_control_info": {
+        "list": []
+      },
+      "cdn_url_3_4": "",
+      "window_product_list": [],
+      "finder_music_card": "{\"list\":[]}",
+      "finder_audio_card_list": {
+        "list": []
+      },
+      "finder_music_card_list": {
+        "list": []
+      },
+      "new_service_type": 1,
+      "product_activity": {},
+      "rt_biz_info": {
+        "elected_comment_total_cnt": 9
+      },
+      "redpacket_cover_list": [],
+      "footer_gift_activity": {},
+      "verify_status": 0,
+      "watermark_setting": 2,
+      "title_gen_type": 0,
+      "inner_ctx": {},
+      "appmsg_listen_id": "150442669352685450",
+      "trans_appmsg_info": {},
+      "location": {},
+      "topic_infos": [],
+      "footer_common_shops": [],
+      "footer_product_card": {},
+      "desc_empty": false,
+      "hashtags": {
+        "hashtag": []
+      },
+      "aigc_pictures": [],
+      "private_info": {},
+      "biz_type": 1,
+      "ai_chat_info": {
+        "ai_chat_status": 0,
+        "room_info": ""
+      },
+      "special_biz": false,
+      "preload_comment_item_list": [],
+      "is_phacct_verify": 0,
+      "content_noencode": "<p style=\"font-size: 0px;line-height: 0;margin: 0px;\" data-pm-slice=\"0 0 []\"><span leaf=\"\">&nbsp;</span></p><section style=\"font-family: Menlo, Monaco, &#39;Courier New&#39;, monospace;font-size: 16px;line-height: 1.75;text-align: left;\"><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;margin-top: 0 !important;\"><span leaf=\"\">这两年不少团队都在折腾网站智能客服，但真做下来，大家踩的坑其实都差不多。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">纯人工吧，成本不低，值班也累，尤其是晚上、周末、活动期，消息一多就很容易顾不过来。纯 AI 吧，看着省事，真碰到业务一点的问题又容易答偏。更尴尬的是，很多所谓的“智能客服”其实就只是一个聊天框，前台能聊，后台却没工作台、没日志、没报表，真要上线时总觉得差点意思。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">所以我看到这个开源项目时，第一感觉不是“又一个 AI 对话项目”，而是这作者明显是按真实客服场景在想问题。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">它做的不是一个单独的聊天 Demo，而是把&nbsp;</span><strong style=\"color: #009874;font-weight: bold;font-size: inherit;\"><span leaf=\"\">网站右下角客服小窗、客服工作台、知识库问答、AI 与人工协同</span></strong><span leaf=\"\">&nbsp;一起做出来了。这个思路我挺认同，因为网站客服这件事，本来就不是“让用户发出一句话”这么简单，后面还牵扯接待、回复、协作、排障一整套流程。</span></p><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-aistatus=\"1\" data-imgfileid=\"504288354\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-src=\"https://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGIAVquvCicogqBZkQUVqU7w2kr0PdBjA20ibbp7OQugNibDmKZtms9WevDt6TQOYpUE9weZJL0ebvXZypEaQNwR2HLSML1xKDMAf4/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><h3 data-heading=\"true\" style=\"padding-left: 8px;border-left: 3px solid #009874;margin: 2em 8px 0.75em 0;color: #3f3f3f;font-size: 17.6px;font-weight: bold;line-height: 1.2;\"><span leaf=\"\">这项目能做什么</span></h3><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">支持把聊天小窗直接嵌到自己的网站里，访客打开后就能聊，既可以走 AI 模式，也可以切到人工模式。文件上传、消息提示音、可选联网搜索这些能力，它也都带了。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">但我觉得更有价值的，还是它的后台工作台。客服侧能看到会话列表、实时消息、未读提醒，还能看到访客 IP 和大致地理位置。对于有售前咨询、产品答疑、客户跟进需求的团队来说，这部分才是真正决定“能不能用起来”的地方。</span></p><h3 data-heading=\"true\" style=\"padding-left: 8px;border-left: 3px solid #009874;margin: 2em 8px 0.75em 0;color: #3f3f3f;font-size: 17.6px;font-weight: bold;line-height: 1.2;\"><span leaf=\"\">我比较看重的几个点</span></h3><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><strong style=\"color: #009874;font-weight: bold;font-size: inherit;\"><span leaf=\"\">AI 和人工不是对立关系</span></strong><span leaf=\"\">。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">很多团队上 AI 客服，并不是奔着“把人工全部替掉”去的，而是想先让 AI 接住那些高频、重复、标准化的问题，把人工精力留给更复杂、更需要判断的沟通。AI-CS 走的就是这个路子，我觉得很务实。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><strong style=\"color: #009874;font-weight: bold;font-size: inherit;\"><span leaf=\"\">知识库 + RAG</span></strong><span leaf=\"\">。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">它支持知识库管理和向量检索，适合把产品文档、FAQ、业务资料接进去。这样用户问的就不再是那种泛泛而谈的答案，而是更贴近你自己业务的话术。网站客服最怕的不是不会说，而是说了很多，结果对用户没帮助。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><strong style=\"color: #009874;font-weight: bold;font-size: inherit;\"><span leaf=\"\">可观测性</span></strong><span leaf=\"\">。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">项目里带日志中心和数据报表，可以看 AI 回复、知识库命中、转人工这些指标。说白了，出了问题能查，效果好不好能看，这种系统你才敢慢慢往线上放。</span></p><h3 data-heading=\"true\" style=\"padding-left: 8px;border-left: 3px solid #009874;margin: 2em 8px 0.75em 0;color: #3f3f3f;font-size: 17.6px;font-weight: bold;line-height: 1.2;\"><span leaf=\"\">技术架构和部署方式</span></h3><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">项目后端用的是&nbsp;</span><strong style=\"color: #009874;font-weight: bold;font-size: inherit;\"><span leaf=\"\">Go</span></strong><span leaf=\"\">，前端是&nbsp;</span><strong style=\"color: #009874;font-weight: bold;font-size: inherit;\"><span leaf=\"\">Next.js</span></strong><span leaf=\"\">，数据库用&nbsp;</span><strong style=\"color: #009874;font-weight: bold;font-size: inherit;\"><span leaf=\"\">MySQL</span></strong><span leaf=\"\">；如果要启用知识库检索，可以接&nbsp;</span><strong style=\"color: #009874;font-weight: bold;font-size: inherit;\"><span leaf=\"\">Milvus</span></strong><span leaf=\"\">；多实例实时消息一致性还能通过&nbsp;</span><strong style=\"color: #009874;font-weight: bold;font-size: inherit;\"><span leaf=\"\">Redis</span></strong><span leaf=\"\">&nbsp;来做。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">整个技术栈不算花哨，但看得出来是奔着“稳、清晰、好维护”去的，对二开也比较友好。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">部署这块也比较接地气，支持预构建镜像部署、Docker 本地构建部署和传统部署。配置集中在根目录&nbsp;</span><code style=\"font-size: 90%;color: #d14;background: rgba(27, 31, 35, 0.05);padding: 3px 5px;border-radius: 4px;\"><span leaf=\"\">/.env</span></code><span leaf=\"\">，数据库、管理员账号、密钥这些都统一管理。对想先跑起来试试的同学来说，上手门槛不算高。</span></p><h3 data-heading=\"true\" style=\"padding-left: 8px;border-left: 3px solid #009874;margin: 2em 8px 0.75em 0;color: #3f3f3f;font-size: 17.6px;font-weight: bold;line-height: 1.2;\"><span leaf=\"\">开源协议</span></h3><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">项目采用&nbsp;</span><strong style=\"color: #009874;font-weight: bold;font-size: inherit;\"><span leaf=\"\">MIT 协议</span></strong><span leaf=\"\">。这个协议整体比较宽松，商用一般问题不大，记得保留原始版权和许可声明就行。对想私有部署或者继续二次开发的团队来说，比较友好。</span></p><h3 data-heading=\"true\" style=\"padding-left: 8px;border-left: 3px solid #009874;margin: 2em 8px 0.75em 0;color: #3f3f3f;font-size: 17.6px;font-weight: bold;line-height: 1.2;\"><span leaf=\"\">即刻体验一波</span></h3><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">如果你最近正想给网站补一套真正能用的智能客服，而不是只在页面角落里塞一个“能聊两句”的 AI 小窗，那 这个项目可以看看。它不是只做聊天，而是把网站客服入口、客服工作台、知识库问答、AI 和人工协同这几件事，一次性串到了一起。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">下面是部分功能截图:</span></p><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288356\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGLypDZ1UIQ2WC2Ugl0d4aiaJTLW1ucfHTwiaveH0XNvKGa8o3GyLBYicW7NgkC8VdicQcfMsaQARohwF7Vk7sBz1kNegicib4XKOlZo0/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288358\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGLeJM4F2hYJCUuN9SNN9kzsfMyJqTybawrCsv6l7Jr5oibiaicJzxddGPriak1dLR5VlZ6BH5rRt3mOqLogdU7WCUMLPT7taDLPxhg/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288357\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGKcwg3MibKVFV9Nddwh1QGKJia9O3TO8mTQxt8f3pqWxfNQ5RHY3FL3hrkhTIpnz3r4qdMkFD0IOB8UyOIyuDrY5eR56XYxiaCAeo/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288355\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGL7PpC5QAA6ZKGgDRU2XKRrwBl7icHhg0CpSSiccFFSIFHQTibvB1JAUorsjibtyXcEYiaJ1uicsic5TEvkaqfFwtOF6DyjAfOZ1XqhTA/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288359\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGIKwfaS8ajKxy3ehaibbgEQtLq45cQCMUz70hvx7TxKMGU7P2slQ9T8pTxf3lP4ukDYoceroJhKbLvicYyL0YkXg3ejthddKKh7U/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288362\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGKaSicH2PzvOLamjY613aKIm0N8YicGZjKgeIic2sNrhbjKaE59PzgD8AjMLpy1ssh6Iic3eANNwjsNXbdiank4MyiawSMxkc84yicibE0/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288363\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGKu8diaFib5TKyvpMxSI3SLQ6LYQdkkJialLVpyFUfAXmd6UcWgyT9hP1310Eqpw4aH9EfQChx8cH5iaqW6rAiboSLt24jCGZPrSvGY/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288361\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGJsTYgaVWDzAZZxGYsTDutGO5Shiaic57X7efwvQ9BRYPNbVeJRT6djzVOKHOQPiaat1hxhVrs8ImuXv0A0sMg3hfvia20q9Q0hqEY/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288360\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/mmbiz_png/E0RzbBvxVGJvYy8k72T7ic6CYRKib1wJKOG0iaJvsMKWibUexsUOJpARLajmFEv27Z0aibicnXicKd64gCB7aYXUvQkB5EIxUviaqWicziaG65nTxJoC8/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288366\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGKoAYPxJ9sIqf3mAXGKwEax7X0GwNlR7MTkMBm4Xy37zXR946lVNpYpKWEXYibmQqMxAfpibzTy9zlFhQyAt4j4J7X7jz4wQaTIk/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288365\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGIEjlpDCSsTSiaclYkWxjk3fnUOKLicia6tCRbj7lnxTcoUzEwNQQ8CDUyGUTQc31IAvV0LX7AuTBrxQSWqWq9QEBdEO0nr6raFro/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure><figure style=\"margin: 1.5em 8px;color: #3f3f3f;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-ratio=\"0.5351851851851852\" data-type=\"png\" data-w=\"1080\" style=\"display: block;max-width: 100%;margin: 0.1em auto 0.5em;border-radius: 4px;height: auto !important;\" data-imgfileid=\"504288364\" data-aistatus=\"1\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/E0RzbBvxVGLFiaibc9BlAmzb5XZWlzZM1L2w3icmMHHOPZMZCEplYy23aVpqicP9DQGqlAXVFWsMm9nl8qU4026AVjxytD3abyuicfbb1hUEBiauo/640?wx_fmt=png&amp;from=appmsg\"  /></span></figure></section><section style=\"font-family: Menlo, Monaco, &#39;Courier New&#39;, monospace;font-size: 16px;line-height: 1.75;text-align: left;\"><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\" data-pm-slice=\"1 1 [&quot;para&quot;,{&quot;tagName&quot;:&quot;section&quot;,&quot;attributes&quot;:{&quot;class&quot;:&quot;container&quot;,&quot;style&quot;:&quot;font-family: Menlo, Monaco, &#39;Courier New&#39;, monospace; font-size: 16px; line-height: 1.75; text-align: left;&quot;},&quot;namespaceURI&quot;:&quot;http://www.w3.org/1999/xhtml&quot;},&quot;para&quot;,{&quot;tagName&quot;:&quot;p&quot;,&quot;attributes&quot;:{&quot;class&quot;:&quot;p&quot;,&quot;style&quot;:&quot;margin: 1.5em 8px; letter-spacing: 0.1em; color: #3f3f3f;&quot;},&quot;namespaceURI&quot;:&quot;http://www.w3.org/1999/xhtml&quot;}]\">更多功能待你来发现。</span></p><h3 data-heading=\"true\" style=\"padding-left: 8px;border-left: 3px solid #009874;margin: 2em 8px 0.75em 0;color: #3f3f3f;font-size: 17.6px;font-weight: bold;line-height: 1.2;\"><span leaf=\"\">结语</span></h3><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">现在大家看过的 AI 项目已经很多了，真正能往业务现场走的，拼的从来不是概念有多新，而是系统是不是完整、接入是不是省事、出了问题能不能查。</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">如果你最近正好在看网站智能客服这类方案，这个项目值得看看，最好自己跑一遍，感受会更直观。</span></p><section class=\"mp_profile_iframe_wrp\"><mp-common-profile class=\"custom_select_card mp_profile_iframe mp_common_widget\" data-pluginname=\"mpprofile\" data-nickname=\"刘哥聊技术\" data-alias=\"chiyan_keji\" data-from=\"0\" data-headimg=\"http://mmbiz.qpic.cn/mmbiz_png/DmRcjjl0It6e6E7R0agVLMWrbCC0BXFZd0ibdUnicf6T5Fd4wje8jJUU9XCGHrrctsgibrO58cqZayWUwsgq2LjuQ/0?wx_fmt=png\" data-signature=\"致力于分享技术、职场技能和创业经验方面的知识和经验，内容包括但不限于Java技术、技术趋势、开源项目和技术架构。关注互联网和科技的发展，分享人工智能和其他前沿技术的信息。\" data-id=\"MzA5NTU2NzIyMQ==\" data-service_type=\"1\" data-verify_status=\"0\"></mp-common-profile></section><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\" mpa-font-style=\"mq89mct75pu\" style=\"font-size: 12px;\" data-mpa-action-id=\"mq89mcto1pw3\" data-pm-slice=\"0 0 []\">源码：https://github.com/2930134478/AI-CS</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">往期项目</span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\"><a class=\"normal_text_link mp_article_text_link\" target=\"_blank\" style=\"\" href=\"https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;mid=2651772001&amp;idx=1&amp;sn=9bd72fe8119e93b6ac8e2c4d64906ffb&amp;scene=21#wechat_redirect\" textvalue=\"开源|一款企业级网盘系统，支持大文件秒传、插件化存储及多空间协作\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\">开源|一款企业级网盘系统，支持大文件秒传、插件化存储及多空间协作</a></span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\"><a class=\"normal_text_link mp_article_text_link\" target=\"_blank\" style=\"\" href=\"https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;mid=2651771993&amp;idx=1&amp;sn=a55f020e6fbf3c722c42e0ea5ea4da0f&amp;scene=21#wechat_redirect\" textvalue=\"开源|一款集成监控点、分布式日志及可视化大屏的监控系统\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\">开源|一款集成监控点、分布式日志及可视化大屏的监控系统</a></span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\"><a class=\"normal_text_link mp_article_text_link\" target=\"_blank\" style=\"\" href=\"https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;mid=2651771978&amp;idx=1&amp;sn=2de68dbcae9d8a3af944e479dc47088d&amp;scene=21#wechat_redirect\" textvalue=\"开源|一款端口管理小工具，支持端口扫描、进程查看、监控告警和一键释放占用\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\">开源|一款端口管理小工具，支持端口扫描、进程查看、监控告警和一键释放占用</a></span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\"><a class=\"normal_text_link mp_article_text_link\" target=\"_blank\" style=\"\" href=\"https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;mid=2651771962&amp;idx=1&amp;sn=ed0fe6897f80226d07df05a9d86edede&amp;scene=21#wechat_redirect\" textvalue=\"开源|一款轻量级数据库备份系统，支持灵活的计划备份，自动还原验证，多存储与通知\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\">开源|一款轻量级数据库备份系统，支持灵活的计划备份，自动还原验证，多存储与通知</a></span></p><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\"><a class=\"normal_text_link mp_article_text_link\" target=\"_blank\" style=\"\" href=\"https://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&amp;mid=2651771941&amp;idx=1&amp;sn=af2e52092891fa740810204b3928925a&amp;scene=21#wechat_redirect\" textvalue=\"开源|一款数据库备份工具，支持 MySQL、PostgreSQL、MongoDB 等多库自动备份\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\">开源|一款数据库备份工具，支持 MySQL、PostgreSQL、MongoDB 等多库自动备份</a></span></p><h3 data-heading=\"true\" style=\"padding-left: 8px;border-left: 3px solid #009874;margin: 2em 8px 0.75em 0;color: #3f3f3f;font-size: 17.6px;font-weight: bold;line-height: 1.2;\"><span leaf=\"\">了解更多</span></h3><p style=\"margin: 1.5em 8px;letter-spacing: 0.1em;color: #3f3f3f;\"><span leaf=\"\">AI-CS、智能客服系统、开源客服系统、AI客服、知识库问答、RAG、Go、Next.js、私有化部署、网站客服小窗</span></p></section><p style=\"display: none;\"><mp-style-type data-value=\"3\"></mp-style-type></p>",
+      "bizuin": "MzA5NTU2NzIyMQ==",
+      "mid": 2651772018,
+      "idx": 1,
+      "sn": "3a8ad81bf25f14a7f5eb33799f261fb0",
+      "content_text": "这两年不少团队都在折腾网站智能客服，但真做下来，大家踩的坑其实都差不多。 纯人工吧，成本不低，值班也累，尤其是晚上、周末、活动期，消息一多就很容易顾不过来。纯 AI 吧，看着省事，真碰到业务一点的问题又容易答偏。更尴尬的是，很多所谓的“智能客服”其实就只是一个聊天框，前台能聊，后台却没工作台、没日志、没报表，真要上线时总觉得差点意思。 所以我看到这个开源项目时，第一感觉不是“又一个 AI 对话项目”，而是这作者明显是按真实客服场景在想问题。 它做的不是一个单独的聊天 Demo，而是把 网站右下角客服小窗、客服工作台、知识库问答、AI 与人工协同 一起做出来了。这个思路我挺认同，因为网站客服这件事，本来就不是“让用户发出一句话”这么简单，后面还牵扯接待、回复、协作、排障一整套流程。 这项目能做什么 支持把聊天小窗直接嵌到自己的网站里，访客打开后就能聊，既可以走 AI 模式，也可以切到人工模式。文件上传、消息提示音、可选联网搜索这些能力，它也都带了。 但我觉得更有价值的，还是它的后台工作台。客服侧能看到会话列表、实时消息、未读提醒，还能看到访客 IP 和大致地理位置。对于有售前咨询、产品答疑、客户跟进需求的团队来说，这部分才是真正决定“能不能用起来”的地方。 我比较看重的几个点 AI 和人工不是对立关系。 很多团队上 AI 客服，并不是奔着“把人工全部替掉”去的，而是想先让 AI 接住那些高频、重复、标准化的问题，把人工精力留给更复杂、更需要判断的沟通。AI-CS 走的就是这个路子，我觉得很务实。 知识库 + RAG。 它支持知识库管理和向量检索，适合把产品文档、FAQ、业务资料接进去。这样用户问的就不再是那种泛泛而谈的答案，而是更贴近你自己业务的话术。网站客服最怕的不是不会说，而是说了很多，结果对用户没帮助。 可观测性。 项目里带日志中心和数据报表，可以看 AI 回复、知识库命中、转人工这些指标。说白了，出了问题能查，效果好不好能看，这种系统你才敢慢慢往线上放。 技术架构和部署方式 项目后端用的是 Go，前端是 Next.js，数据库用 MySQL；如果要启用知识库检索，可以接 Milvus；多实例实时消息一致性还能通过 Redis 来做。 整个技术栈不算花哨，但看得出来是奔着“稳、清晰、好维护”去的，对二开也比较友好。 部署这块也比较接地气，支持预构建镜像部署、Docker 本地构建部署和传统部署。配置集中在根目录 /.env，数据库、管理员账号、密钥这些都统一管理。对想先跑起来试试的同学来说，上手门槛不算高。 开源协议 项目采用 MIT 协议。这个协议整体比较宽松，商用一般问题不大，记得保留原始版权和许可声明就行。对想私有部署或者继续二次开发的团队来说，比较友好。 即刻体验一波 如果你最近正想给网站补一套真正能用的智能客服，而不是只在页面角落里塞一个“能聊两句”的 AI 小窗，那 这个项目可以看看。它不是只做聊天，而是把网站客服入口、客服工作台、知识库问答、AI 和人工协同这几件事，一次性串到了一起。 下面是部分功能截图: 更多功能待你来发现。 结语 现在大家看过的 AI 项目已经很多了，真正能往业务现场走的，拼的从来不是概念有多新，而是系统是不是完整、接入是不是省事、出了问题能不能查。 如果你最近正好在看网站智能客服这类方案，这个项目值得看看，最好自己跑一遍，感受会更直观。 源码：https://github.com/2930134478/AI-CS 往期项目 开源|一款企业级网盘系统，支持大文件秒传、插件化存储及多空间协作 开源|一款集成监控点、分布式日志及可视化大屏的监控系统 开源|一款端口管理小工具，支持端口扫描、进程查看、监控告警和一键释放占用 开源|一款轻量级数据库备份系统，支持灵活的计划备份，自动还原验证，多存储与通知 开源|一款数据库备份工具，支持 MySQL、PostgreSQL、MongoDB 等多库自动备份 了解更多 AI-CS、智能客服系统、开源客服系统、AI客服、知识库问答、RAG、Go、Next.js、私有化部署、网站客服小窗"
+    },
+    "debug_id": "a417efa8",
+    "debug_info": "gAAAAABqcH7cb-ENVhDqupWtk0fS146VzUyMepnG5du-j1ByuwOZn4lUdrZWvO8TsBMFNmdggMDV_XUH4IGwQb8YHTxFn7fzLudt6rpIG6wVSN1d5RDMMZzrteMiLTxfgoSbraIz8ySNuCr4p43BpD3oBgZLeLBp7I4Qp4cB3XgV-zadl_v3qg6COtlGKBmw7Wx_1Xk9GhvqsnAJ-Sh8U9veUN8YXsyf-vWTlSKz6Cj0B7ciO5J3BvZZldFuDgCJxMzLt1SgVWS-mghZnLkdIWd4xgaA3agk0A=="
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "code": 200,
+  "request_id": "1f319706-5b35-4554-b275-e84cb6c5020a",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 04:44:11",
+  "time_stamp": 1785757451,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Media-Platform-V2-API/fetch_article_comments_api_v1_wechat_mp_v2_fetch_article_comments_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/1f319706-5b35-4554-b275-e84cb6c5020a?sign=e771254373e1b997af7a1ae48886efe7fb2c386bf233da00cf500663a980dc41",
+  "router": "/api/v1/wechat_mp/v2/fetch_article_comments",
+  "params": {
+    "url": "http://mp.weixin.qq.com/s?__biz=Mzk0ODI4NjUyNA==&mid=2247508508&idx=1&sn=9c2516782111b2d1a713b542e2a83597&chksm=c2a9714183af1b8b6ca18f44c9e5fcc7a3fd58e7999df002f50caf8f9f6be44de4a5fe5b3cdb#rd",
+    "buffer": "",
+    "raw": false
+  },
+  "data": {
+    "elected_total": 1,
+    "total_count": 2,
+    "comments": [
+      {
+        "content_id": "10800635434133094410",
+        "nick_name": "众里寻她千百度",
+        "content": "<a class=\"js_mention_entry wx_at_link\" data-biz=\"Mzk0NzY4MjM5MA==\" data-servicetype=\"0\" data-username=\"gh_63f7f08149c4\" href=\"\">@元宝</a>什么开源协议  免费吗 ",
+        "like_num": 2,
+        "create_time": 1778763859,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "广东"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "oPBJW696fZRbGRBBNiKBvS9hED2A",
+        "reply_total": 1,
+        "replies": [
+          {
+            "reply_id": 1,
+            "nick_name": "元宝",
+            "content": "该项目使用MIT开源协议，允许免费商用、修改和分发，只需保留原版权和许可声明。MIT是业界最宽松的开源协议之一。",
+            "create_time": 1778763891,
+            "ip_wording": {
+              "country_id": "156",
+              "province_name": "广东"
+            },
+            "identity_name": "gh_63f7f08149c4",
+            "from_ai": true,
+            "reply_is_elected": 1
+          }
+        ],
+        "bucket": "elected_comment"
+      }
+    ],
+    "continue_flag": false,
+    "appmsgid": "2247508508",
+    "comment_id": "4514551518880301062",
+    "buffer": "GAEgADAA",
+    "has_more": false,
+    "debug_id": "16898463",
+    "debug_info": "gAAAAABqcH8L2cv_NT-mpVV8nT1u3Ia5LEWb3b17y_81dYzWneHZukoOx2OnnBt-G42YIv6S5Yz_NVRnTujSgu4FWtBQ8y3j_7I83UowMSbrxSdyvGyMrKwyhQuQ0Xw5VlbglBbaT_l8I4zWPbVFNGVLmnjJ5vciead0FahISisLXP1slbd3dIpKbpLm3zYpj3gs-fKLdyTo4HTd3f8KslueDOoAW47O0LJK4-Pnav3rqpXrtXIsiH5pL07NDiYa3zhKf08I-cmltMaegNMc0Xe2TdCI3Ezy8g=="
+  }
+}

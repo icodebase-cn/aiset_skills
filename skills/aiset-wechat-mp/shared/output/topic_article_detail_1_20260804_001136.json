@@ -1,0 +1,603 @@
+{
+  "code": 200,
+  "request_id": "a6665186-3bf2-452f-86e8-a80b10950227",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 09:11:36",
+  "time_stamp": 1785773496,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Media-Platform-V2-API/fetch_article_detail_api_v1_wechat_mp_v2_fetch_article_detail_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/a6665186-3bf2-452f-86e8-a80b10950227?sign=f93afcf7f7433e740ca67ba3d67a9e62f9c87b9ba190e51916982b785cc8b46f",
+  "router": "/api/v1/wechat_mp/v2/fetch_article_detail",
+  "params": {
+    "url": "http://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&mid=2247483912&idx=1&sn=b714392c1015abe0a4d9fc27b3ac411e&chksm=c3b70ba90c990bc476867cfc05c67488e82b23272243b8c6c1d7b8e0ed2631a3884e4d63a79a#rd",
+    "raw": false
+  },
+  "data": {
+    "url": "http://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&mid=2247483912&idx=1&sn=b714392c1015abe0a4d9fc27b3ac411e&chksm=c3b70ba90c990bc476867cfc05c67488e82b23272243b8c6c1d7b8e0ed2631a3884e4d63a79a#rd",
+    "bizUin": 3933427291,
+    "itemIdx": 1,
+    "content": {
+      "user_name": "gh_975571aafdd0",
+      "nick_name": "AgentGuide",
+      "round_head_img": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmdWZicDnXEfIgpbiceKleTrx05TKhcKHVAytULgWDF4JXsjEiaLV6LrQEeBh397NlxQ6ia31JcxHVC7qoJkzVw237WdEHEPYbGf5n4/0?wx_fmt=png",
+      "title": "一篇文章讲清楚 AI Agent 的核心概念：从 Token、Skill、RAG 到 MCP、SDD 和 Harness 工程",
+      "desc": "一篇文章讲清楚 AI Agent 的核心概念：从 Token、Skill、RAG 到 MCP、SDD 和 Harness 工程",
+      "content_noencode": "<section class=\"mp_profile_iframe_wrp\" nodeleaf=\"\"><mp-common-profile class=\"js_uneditable custom_select_card mp_profile_iframe\" data-pluginname=\"mpprofile\" data-nickname=\"AgentGuide\" data-alias=\"gh_9e735a8237ba\" data-from=\"0\" data-headimg=\"http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmdWZicDnXEfIgpbiceKleTrx05TKhcKHVAytULgWDF4JXsjEiaLV6LrQEeBh397NlxQ6ia31JcxHVC7qoJkzVw237WdEHEPYbGf5n4/0?wx_fmt=png\" data-signature=\"持续分享AI Agent开发面试题&amp;标准答案，助力搞定Agent八股面试，大厂资深AI Agent开发在职\" data-id=\"MzkzMzQyNzI5MQ==\" data-is_biz_ban=\"0\" data-service_type=\"1\" data-verify_status=\"0\"></mp-common-profile></section><h1 data-layout-id=\"0\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">1、Agent</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"1\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-aistatus=\"1\" data-imgfileid=\"100000249\" data-ratio=\"0.6398148148148148\" data-s=\"300,640\" data-src=\"https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmd7t8eiaK6yUCcVZateekaoGJ9RfbvZokAaa7VtLpw6FpXiaceFVeKDGW8tb7BhJXyH8jlOSDUN6cu0TJK3YTMOCmQia30IHPLricc/640?wx_fmt=png&amp;from=appmsg\" data-type=\"png\" data-w=\"1080\" type=\"block\"></span></section></section><section data-layout-id=\"2\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">Agent是以 LLM 为核心，具备</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">规划（Planning）、记忆（Memory）和工具调用（Tool Use）能力</span><span textstyle=\"\" style=\"font-size: 15px;\">，能够自主拆解复杂任务、循环执行、感知反馈并持续推进任务直到完成的计算实体，实现从“文本生成”到“任务自主执行”，不再只是被动响应指令，而是能像人类员工一样，自主实现任务闭环。</span></span></section><h1 data-layout-id=\"3\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">2、大模型预训练</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"4\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmcrgSN44A6uqm2LvEWBP1mksPRfHLribtWr1pbrtLOj9tAUDGibqnkbibIuJ9KA1tD7mdENyzKJB2WSRbdha9a34NeMPWgE853BrU/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.5398148148148149\" data-s=\"300,640\" data-type=\"png\" data-w=\"1080\" type=\"block\" data-imgfileid=\"100000250\" data-aistatus=\"1\"  /></span></section></section><section data-layout-id=\"5\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">预训练是在海量通用数据上训练模型，让它先学会语言规律、通用知识和基础能力，训练出一个可以复用的基座模型，</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">训练方式是自监督学习</span><span textstyle=\"\" style=\"font-size: 15px;\">，对大语言模型来说，最常见的做法就是不断预测下一个token。</span></span></section><h1 data-layout-id=\"6\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">3、大模型微调</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"7\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmdK6C3eoR80yvn1j2bJBOdle4icN4zsgp5QR4jDziaficqOGFZs6Dm0OvS6icQBY4b8GfgAxeibkecIYw7CcuoXUeLAiaq0RZXKcqMlE/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.38055555555555554\" data-s=\"300,640\" data-type=\"png\" data-w=\"1080\" type=\"block\" data-imgfileid=\"100000252\" data-aistatus=\"1\"  /></span></section></section><section data-layout-id=\"8\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">微调是在这个预训练生成的基座模型之上，用更小规模、更贴近任务的数据继续训练，让模型更适合某个具体场景，</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">训练方式通常是监督微调或者指令微调</span><span textstyle=\"\" style=\"font-size: 15px;\">。</span></span></section><h1 data-layout-id=\"9\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">4、大模型幻觉</span></h1><section data-layout-id=\"10\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">幻觉就是大模型生成看似合理但实际是错误的回答，它会把虚假的信息当做事实来回答，所以我们不要认为大模型的回答就一定是正确的。</span></span></section><h1 data-layout-id=\"11\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">5、MCP协议</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"12\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-aistatus=\"1\" data-imgfileid=\"100000251\" data-ratio=\"0.4666666666666667\" data-s=\"300,640\" data-src=\"https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmcxg5kREybGaRVibVJAKDd3u4icfUNs9PhnTiaMs0ZHutNto6ZMickoqEbXKWbQZn21p18UumIZ4RSQ0ic4FV9sF05iah16FichCLMLWQ/640?wx_fmt=png&amp;from=appmsg\" data-type=\"png\" data-w=\"1080\" type=\"block\"></span></section></section><section data-layout-id=\"13\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">MCP（Model Context Protocol）是模型上下文协议，目的是</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">为AI应用提供一个标准化接口</span><span textstyle=\"\" style=\"font-size: 15px;\">，使其能够连接外部数据源和工具。例如，AI应用可以通过MCP连接到本地文件或数据库、搜索引擎或计算器、工作流或专业提示词等，从而获取到上下文信息并执行实际任务，可以把 MCP 理解为 AI 应用的\"TypeC 接口\"。</span></span></section><h1 data-layout-id=\"14\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">6、Token</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"15\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmf1UbuE8pRpfWfAu6HhVZrIxSA5MwrswsJVicYp2TXNHoiaiaAqnkureY3RDMOcicWR9ticBHwRQWia6806oHn7C7srSMiag28U8n0rpY/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.4027777777777778\" data-s=\"300,640\" data-type=\"png\" data-w=\"1080\" type=\"block\" data-imgfileid=\"100000257\" data-aistatus=\"1\"  /></span></section></section><section data-layout-id=\"16\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">Token中文翻译为</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">词元</span><span textstyle=\"\" style=\"font-size: 15px;\">，对于大模型来说，因为它只能处理数字，所以要找到一种方式把原始输入的文本转换为数字，这个就是分词器（tokenizer）所做的任务。分词器会按照分词算法把输入文本切分为多个token，然后用一个数字ID来表示token，后续大模型推理过程中都是使用这个数字ID来进行计算。</span></span></section><h1 data-layout-id=\"17\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">7、RAG-检索增强生成</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"18\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmdrzGe1R0ytOVRRAd3yyLUwIIZGOS9m72z8R3A1vBeVJgSXl4ZZNaWkRv2aoaBssWicDABiaBlZZU1xO0NdicXNULJP6t4Qv6WqGw/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.3990740740740741\" data-s=\"300,640\" data-type=\"png\" data-w=\"1080\" type=\"block\" data-imgfileid=\"100000253\" data-aistatus=\"1\"  /></span></section></section><section data-layout-id=\"19\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">Retrieval-Augmented Generation：RAG全称</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">检索增强生成</span><span textstyle=\"\" style=\"font-size: 15px;\">，就是让大模型在回答问题前先去“查资料”（检索），相当于让它开卷考试：模型本身可能没学过公司的内部文档，但只要把相关内容找出来给它，它就能结合这些资料给出靠谱的答案（生成）。</span></span></section><h1 data-layout-id=\"20\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">8、记忆模块</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"21\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-aistatus=\"1\" data-imgfileid=\"100000254\" data-ratio=\"0.44166666666666665\" data-s=\"300,640\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmdyOjV0LGKctN7RKLXj7cTPiayThf9W815klNbhkGgCFAC951afhrC9dcV35yUO4s56THVAweqL5pJ6RiasTnP9vTRoQglfQj3ck/640?wx_fmt=png&amp;from=appmsg\" data-type=\"png\" data-w=\"1080\" type=\"block\"></span></section></section><section data-layout-id=\"22\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">Agent的记忆通常拆成两层：</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">第一层是短期记忆</span><span textstyle=\"\" style=\"font-size: 15px;\">，用于当前会话，用截断对话或者总结摘要的方式去控制prompt长度，同时需要保持语义连贯。</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">第二层是长期记忆</span><span textstyle=\"\" style=\"font-size: 15px;\">，用于跨会话场景，用向量召回最相关的历史信息，再按需放回上下文。</span></span></section><h1 data-layout-id=\"23\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">9、Skill</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"24\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-aistatus=\"1\" data-imgfileid=\"100000255\" data-ratio=\"0.612037037037037\" data-s=\"300,640\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmdFnBOxWtG7UDvSzaAibkSy3qVgjoLSs16ujhSXpB19JwdPtiaollLNX6icjMGk35Vs0symcWMPuSJHzjJKwR4qibHxFGxKHztBaKs/640?wx_fmt=png&amp;from=appmsg\" data-type=\"png\" data-w=\"1080\" type=\"block\"></span></section></section><section data-layout-id=\"25\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">Skill本质是结构化的本地文件夹，用来补充某个领域的流程、知识和工具，让模型在相关场景下自动或按需调用，是面向大模型的能力封装，</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">由主说明文件skill.md、规则/流程文档、模板/示例、脚本/工具文件、参考资料</span><span textstyle=\"\" style=\"font-size: 15px;\">等内容组成。</span></span></section><h1 data-layout-id=\"26\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">10、ReAct</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"27\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img class=\"rich_pages wxw-img\" data-aistatus=\"1\" data-imgfileid=\"100000256\" data-ratio=\"0.5287037037037037\" data-s=\"300,640\" data-src=\"https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmedrK4ugoTkjRpicPiakXcD8RzibLaELibFOmOyDCGD0uXWrkzUoNeozDzxz1Bh1lCKGGyAPWqTFDhYBw2BlcoGQJHdSd3WcGc1dEg/640?wx_fmt=png&amp;from=appmsg\" data-type=\"png\" data-w=\"1080\" type=\"block\"></span></section></section><section data-layout-id=\"28\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">ReAct就是</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">Reason（推理）和Act（行动）</span><span textstyle=\"\" style=\"font-size: 15px;\">，它在做任务的时候，会先判断当前的信息够不够完成任务，如果不够，就去调用工具、执行某个动作，等结果回来之后，再继续推理下一步该怎么做，直到把任务走完。</span></span></section><h1 data-layout-id=\"29\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">11、Agent的自我反思</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"30\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmfANdGRS893v4weQVRJcaia70AMxKp6b2eQ7I3gBeQGyicTicRt1FKcT5EYOOgdWrmvh3IISaqFZOEBXFPuQ14BTQSR8OpjUa0WmU/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.6592592592592592\" data-s=\"300,640\" data-type=\"png\" data-w=\"1080\" type=\"block\" data-imgfileid=\"100000261\" data-aistatus=\"1\"  /></span></section></section><section data-layout-id=\"31\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">Agent 的反思机制，本质上是“</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">生成后再评估，然后根据反馈修正结果</span><span textstyle=\"\" style=\"font-size: 15px;\">”。常见有两类：自我反馈和外部反馈，自我反馈靠大模型自己审查输出，适合查文案一致性、约束遵循、有没有误改内容；外部反馈是把结果放进真实工具里验证，适合代码、计算、JSON、图表这类必须拿事实说话的任务。</span></span></section><h1 data-layout-id=\"32\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">12、Harness工程</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"33\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmdC0KuATvjP44ZOGKyNpMMYmTmrpFRRP1tsWb3Mf7tzHjiaP5iaXNraicGs9XVcVco5BgkCLnGQAqbeyUX8TZicPpibNDnZdOpbVwG0/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.9083333333333333\" data-s=\"300,640\" data-type=\"png\" data-w=\"1080\" type=\"block\" data-imgfileid=\"100000258\" data-aistatus=\"1\"  /></span></section></section><section data-layout-id=\"34\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">Harness Engineering，中文是翻译为驾驭工程，是</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">给 AI Agent 设计工作环境的一套工程方法</span><span textstyle=\"\" style=\"font-size: 15px;\">，包括上下文管理、工具调用、沙箱环境、权限控制、测试验证、日志观测、评审机制和反馈回路，目的是为了让Agent在真实工程系统中更可靠、更可控，并持续完成任务。</span></span></section><h1 data-layout-id=\"35\" style=\"font-size: 20px;font-weight: 500;color: rgba(43, 119, 191, 1);line-height: 1.8;margin-bottom: 12px;text-align: center;\"><span leaf=\"\">13、SDD-规格驱动开发</span></h1><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\" data-layout-id=\"36\"><section style=\"text-align: center;font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmf9yP9ib43vTXZe7DAu6Xz3LNicicVibotrd080WG8ibOWGMwOh2huQ5ict2JzCKgvkLPMwtia4dcibvQjY4Xeaxhf6RSJtsERPaaUEhzc/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.5259259259259259\" data-s=\"300,640\" data-type=\"png\" data-w=\"1080\" type=\"block\" data-imgfileid=\"100000259\" data-aistatus=\"1\"  /></span></section></section><section data-layout-id=\"37\" style=\"font-size: 17px;font-weight: 400;color: rgba(0,0,0,0.9);line-height: 1.8;margin-bottom: 24px;\"><span leaf=\"\"><span textstyle=\"\" style=\"font-size: 15px;\">Spec-Driven Development，中文叫</span><span textstyle=\"\" style=\"font-size: 15px;color: rgb(43, 119, 191);font-weight: 500;\">规格驱动开发</span><span textstyle=\"\" style=\"font-size: 15px;\">，是在正式编码之前，先把需求变更的目标、范围、系统行为、设计约束和任务拆分通过文档（规格文档）确定下来，再让AI按照这些文档去开发，能够把模糊需求变成稳定的工程上下文，从而减少AI自己猜需求、误改历史逻辑和实现跑偏的问题。</span></span></section><section data-layout-id=\"57\" data-pm-slice=\"0 0 []\" class=\"js_darkmode__37\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\">-----------------------------------------------------</span></section><section data-layout-id=\"58\" class=\"js_darkmode__38\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><span textstyle=\"\" style=\"font-weight: bold;\">我是 AgentGuide，大厂在职资深开发，后端转 AI Agent 开发。</span></span></section><section data-layout-id=\"59\" class=\"js_darkmode__39\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><span textstyle=\"\" style=\"font-weight: bold;\">持续分享 Agent / 大模型应用的优质面试题和答案解析。</span></span></section><section data-layout-id=\"60\" class=\"js_darkmode__40\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><span textstyle=\"\" style=\"font-weight: bold;\">如果你也在准备 AI 应用开发、大模型工程相关面试，可以继续关注后续系列。</span></span></section><section class=\"mp_profile_iframe_wrp\" nodeleaf=\"\"><mp-common-profile class=\"js_uneditable custom_select_card mp_profile_iframe\" data-pluginname=\"mpprofile\" data-nickname=\"AgentGuide\" data-alias=\"gh_9e735a8237ba\" data-from=\"0\" data-headimg=\"http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmdWZicDnXEfIgpbiceKleTrx05TKhcKHVAytULgWDF4JXsjEiaLV6LrQEeBh397NlxQ6ia31JcxHVC7qoJkzVw237WdEHEPYbGf5n4/0?wx_fmt=png\" data-signature=\"持续分享AI Agent开发面试题&amp;标准答案，助力搞定Agent八股面试，大厂资深AI Agent开发在职\" data-id=\"MzkzMzQyNzI5MQ==\" data-is_biz_ban=\"0\" data-service_type=\"1\" data-verify_status=\"0\"></mp-common-profile></section><section style=\"text-align: center;\" nodeleaf=\"\"><img class=\"rich_pages wxw-img\" data-aistatus=\"1\" data-imgfileid=\"100000207\" data-ratio=\"0.7223880597014926\" data-s=\"300,640\" data-src=\"https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmdLicFWlVBsiaX3iaPJEpHBhU23CyCR8J2YawogWpSOpWj6nF2c22gNjZTbEGxSmAzZLHvdSe6WTm57PIzTgSS7n3vMgeZa2uPAwk/640?wx_fmt=png&amp;from=appmsg\" data-type=\"png\" data-w=\"670\" type=\"block\"></section><section data-layout-id=\"60\" data-pm-slice=\"0 0 []\" class=\"js_darkmode__41\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><span textstyle=\"\" style=\"font-weight: bold;\">推荐阅读：</span></span></section><section data-layout-id=\"60\" data-pm-slice=\"0 0 []\" class=\"js_darkmode__41\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483895&amp;idx=1&amp;sn=d631b4abf9525ec92f3a6ea650826bf2&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：别再直接让 AI写代码了，去学习一下 SDD 规格驱动开发\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：别再直接让 AI写代码了，去学习一下 SDD 规格驱动开发</span></a></span></section><section data-layout-id=\"60\" data-pm-slice=\"0 0 []\" class=\"js_darkmode__42\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(125, 144, 169);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483882&amp;idx=1&amp;sn=63d1107a48a845f08b44a5ddd46dde9b&amp;scene=21#wechat_redirect\" textvalue=\"面试官问：什么是 Harness 工程？可以这样回答\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">面试官问：什么是 Harness 工程？可以这样回答</span></a></span></section><section data-layout-id=\"60\" data-pm-slice=\"0 0 []\" class=\"js_darkmode__43\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(125, 144, 169);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483869&amp;idx=1&amp;sn=2fe630ea24217451d2a7f31632c2d5b7&amp;scene=21#wechat_redirect\" textvalue=\"面试官问：Agent 怎么评测？别再只答“看准确率”了\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">面试官问：Agent 怎么评测？别再只答“看准确率”了</span></a></span></section><section data-layout-id=\"60\" data-pm-slice=\"0 0 []\" class=\"js_darkmode__44\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(125, 144, 169);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483862&amp;idx=1&amp;sn=3d63465be6113a053b616ae1bb2165c5&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：不用看复杂公式，能把大模型训练原理讲清楚吗？一文通俗易懂讲清大模型训练原理\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：不用看复杂公式，能把大模型训练原理讲清楚吗？一文通俗易懂讲清大模型训练原理</span></a></span></section><section data-layout-id=\"60\" data-pm-slice=\"0 0 []\" class=\"js_darkmode__45\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483849&amp;idx=1&amp;sn=627a983c6def76729e037eb4a63286d6&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：大模型预训练和微调的区别是什么？\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：大模型预训练和微调的区别是什么？</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__46\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483841&amp;idx=1&amp;sn=097134b0d07f981ef96ac819226dff39&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：你的Agent系统里面Skill是怎么编写的？如何保证高质量的Skill？\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：你的Agent系统里面Skill是怎么编写的？如何保证高质量的Skill？</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__47\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483832&amp;idx=1&amp;sn=6297fb2233ffbb0e57d26c8a2ff2ed7f&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：Agent的记忆系统是什么？短期和长期记忆方案怎么设计？\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：Agent的记忆系统是什么？短期和长期记忆方案怎么设计？</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__48\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483827&amp;idx=1&amp;sn=6f10d0c6c68ec290f952db03441973c0&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：混合专家模式（MOA）是什么？为什么MOA能够提升效果？\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：混合专家模式（MOA）是什么？为什么MOA能够提升效果？</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__49\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483817&amp;idx=1&amp;sn=b997c2e26eeea250b14b3ad2b742f238&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：Token到底是什么？有哪些分词算法？一篇文章讲清！\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：Token到底是什么？有哪些分词算法？一篇文章讲清！</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__50\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483798&amp;idx=1&amp;sn=a5feead53cbc8fbf95c0540b24f9074e&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：RAG系统怎么进行效果调优？一文讲清评价指标到优化方式！\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：RAG系统怎么进行效果调优？一文讲清评价指标到优化方式！</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__51\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483791&amp;idx=1&amp;sn=e3b5b08e2ebfe04387f32b56a9ac07fd&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：如何评估RAG系统？你项目有哪些测评指标？\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：如何评估RAG系统？你项目有哪些测评指标？</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__52\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483782&amp;idx=1&amp;sn=ab3d2be8ddc01a2a212bff92464b51f6&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：ReAct的工作原理是什么？\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：ReAct的工作原理是什么？</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__53\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483763&amp;idx=1&amp;sn=76a8a4a9896c83b54f93019467858790&amp;scene=21#wechat_redirect\" textvalue=\"面试官：什么是Multi-Agent，有哪些工作模式？\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">面试官：什么是Multi-Agent，有哪些工作模式？</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__54\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483738&amp;idx=1&amp;sn=6f840392543af5e298c77411f921cf7f&amp;scene=21#wechat_redirect\" textvalue=\"面试官：Skills是什么？讲一讲它的工作原理\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">面试官：Skills是什么？讲一讲它的工作原理</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__55\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483721&amp;idx=1&amp;sn=4c2dc4810ca3c97a8b0924cdea352810&amp;scene=21#wechat_redirect\" textvalue=\"面试官：什么是RAG？为什么大模型要先“查资料”，再回答问题？\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">面试官：什么是RAG？为什么大模型要先“查资料”，再回答问题？</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__56\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483705&amp;idx=1&amp;sn=d296462bc728de1fcdf0aa00c47d3f2d&amp;scene=21#wechat_redirect\" textvalue=\"面试官：你项目里面的提示词工程是怎么做的？\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">面试官：你项目里面的提示词工程是怎么做的？</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__57\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483688&amp;idx=1&amp;sn=8a99ab6774f3ef448dc1544106e8039a&amp;scene=21#wechat_redirect\" textvalue=\"字节面试官：你是怎么理解MCP协议的？\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">字节面试官：你是怎么理解MCP协议的？</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__58\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483678&amp;idx=1&amp;sn=b049a102946533f53a9d5b0e3525b6a9&amp;scene=21#wechat_redirect\" textvalue=\"面试官：Agent的本质是什么？一文讲透！\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">面试官：Agent的本质是什么？一文讲透！</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__59\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\"><a class=\"normal_text_link\" target=\"_blank\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;color: rgb(87, 107, 149);text-decoration: none;-webkit-user-drag: none;cursor: default;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\" href=\"https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483655&amp;idx=1&amp;sn=07b46a1298cdf804fe509aa333e7f82d&amp;scene=21#wechat_redirect\" textvalue=\"大厂Agent开发工程师亲测：从入门到胜任高级岗，核心技术学习路线\" data-itemshowtype=\"0\" linktype=\"text\" data-linktype=\"2\"><span textstyle=\"\" style=\"font-size: 14px;\">大厂Agent开发工程师亲测：从入门到胜任高级岗，核心技术学习路线</span></a></span></section><section data-layout-id=\"60\" class=\"js_darkmode__60\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px 0px 24px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;background-color: rgb(255, 255, 255);color: rgba(0, 0, 0, 0.9);font-family: &quot;PingFang SC&quot;, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei UI&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif;font-size: 17px;font-style: normal;font-variant-ligatures: normal;font-variant-caps: normal;font-weight: 400;letter-spacing: 0.544px;orphans: 2;text-align: justify;text-indent: 0px;text-transform: none;widows: 2;word-spacing: 0px;-webkit-text-stroke-width: 0px;white-space: normal;text-decoration-thickness: initial;text-decoration-style: initial;text-decoration-color: initial;line-height: 1.8;\"><span leaf=\"\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);margin: 0px;padding: 0px;outline: 0px;max-width: 100%;box-sizing: border-box !important;overflow-wrap: break-word !important;\">内容无AI创作、润色</span></section><p style=\"display: none;\"><mp-style-type data-value=\"3\"></mp-style-type></p>",
+      "create_time": "2026-05-18 09:10",
+      "cdn_url": "https://mmbiz.qpic.cn/mmbiz_jpg/nkicicwORVWmce5g7zT8md8d5o05Of35vyctAhyIgnt7Daibz3YQsu3RLB0ONmtiab7cWXu9wXUqzaTRpOL7aPM3nVbnMYET96Tmib4ubtfWWGibY/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;mid=2247483912&amp;idx=1&amp;sn=b714392c1015abe0a4d9fc27b3ac411e&amp;chksm=c33e823e1bc1978136e811f6e528f855ecb87565c02ba2fc274214dd40e9b4251dcb021db02f#rd",
+      "source_url": "",
+      "can_share": 1,
+      "alias": "gh_9e735a8237ba",
+      "type": 9,
+      "author": "AgentGuide",
+      "is_limit_user": 0,
+      "show_cover_pic": 0,
+      "advertisement_info": [],
+      "ori_create_time": 1779066600,
+      "total_item_num": 1,
+      "is_async": 1,
+      "comment_id": "4520467565747535873",
+      "img_format": "jpeg",
+      "svr_time": 1785773495,
+      "copyright_info": {
+        "copyright_stat": 1,
+        "ori_article_type": "",
+        "is_cartoon_copyright": 0
+      },
+      "can_reward": 0,
+      "signature": "持续分享AI Agent开发面试题&amp;标准答案，助力搞定Agent八股面试，大厂资深AI Agent开发在职",
+      "in_mm": 0,
+      "app_id": "wxa71d4f60267481b8",
+      "show_comment": 0,
+      "can_use_page": 0,
+      "hd_head_img": "http://wx.qlogo.cn/mmhead/dH8QVxmk2IXDNfGoglkfjcMF2Z6EOKH1QziavZBdbmz0zWibYUH3HdOH5rquIQpab87VWZXloz2rU/0",
+      "del_reason_id": 0,
+      "need_report_cost": 0,
+      "use_tx_video_player": 0,
+      "is_only_read": 1,
+      "use_outer_link": 0,
+      "ban_scene": 0,
+      "msg_daily_idx": 1,
+      "ori_head_img_url": "http://wx.qlogo.cn/mmhead/dH8QVxmk2IXDNfGoglkfjcMF2Z6EOKH1QziavZBdbmz0zWibYUH3HdOH5rquIQpab87VWZXloz2rU/132",
+      "filter_time": 1779033110,
+      "appmsg_fe_filter": "contenteditable",
+      "item_show_type": 0,
+      "voice_in_appmsg": [],
+      "video_page_info": {
+        "mp_video_trans_info": [],
+        "drama_video_info": {},
+        "drama_info": {}
+      },
+      "malicious_title_reason_id": 0,
+      "picture_page_info_list": [
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmd7t8eiaK6yUCcVZateekaoGJ9RfbvZokAaa7VtLpw6FpXiaceFVeKDGW8tb7BhJXyH8jlOSDUN6cu0TJK3YTMOCmQia30IHPLricc/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 691,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.945517122746,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmeYd3ibOSCPLjYibElxd00GBKWQHZvAib1QkArGawXS2crpqHVe4osResuIubdnydrjkjwAk9ykxnYQzmPmLMIQxXeibOtNEGjC4wE/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmcrgSN44A6uqm2LvEWBP1mksPRfHLribtWr1pbrtLOj9tAUDGibqnkbibIuJ9KA1tD7mdENyzKJB2WSRbdha9a34NeMPWgE853BrU/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 583,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.994706332684,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmfX5InibqdvRTZHeiaetvCehbZoBTlrnmTiaTfvRvo2DFxDtXq4Ma1Op91u03Sz3betedibEeuFpYmKYIibCvNcf6icmZ6sasYCiaDBvM/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmdK6C3eoR80yvn1j2bJBOdle4icN4zsgp5QR4jDziaficqOGFZs6Dm0OvS6icQBY4b8GfgAxeibkecIYw7CcuoXUeLAiaq0RZXKcqMlE/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 411,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.942815601826,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmfk1zCaUbtta2tcK4t7ydQ2tVfEy4yhRlncicKG1IgzGSl82aNuCMZ3FiclDeBILVkOFxbbqP04nXYQ1CLA3kOfSt5l9rnQWr3TA/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmcxg5kREybGaRVibVJAKDd3u4icfUNs9PhnTiaMs0ZHutNto6ZMickoqEbXKWbQZn21p18UumIZ4RSQ0ic4FV9sF05iah16FichCLMLWQ/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 504,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.940817117691,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmf7oV9AOneIjN828bTSIfstIIuanefO29hpu2EkSnhSwTQKRhoWe7gXYEWkIFGXVwFkNicBI7OKqibiaOnePia1MDuLqxVXW9mGTmE/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmf1UbuE8pRpfWfAu6HhVZrIxSA5MwrswsJVicYp2TXNHoiaiaAqnkureY3RDMOcicWR9ticBHwRQWia6806oHn7C7srSMiag28U8n0rpY/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 435,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.950535297394,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmd2CficF71dcREwiaVSEmqGb6ugaJIWfUicXkzC0zA8gH0Vv7qw16rZGld3ic8Y00udBVgbCCE9hxcoyYqEUkVgLnRHdLk4mFicHyEo/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmdrzGe1R0ytOVRRAd3yyLUwIIZGOS9m72z8R3A1vBeVJgSXl4ZZNaWkRv2aoaBssWicDABiaBlZZU1xO0NdicXNULJP6t4Qv6WqGw/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 431,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.977889120579,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmcxgS5Qy0ib9s65oUpx501HbTolF3m2F9Y1hgpXudn3MUgLz4E2mUibDOHFSS9rZGHfanH2OTXMmLiaTCIxibd035opw9rtPTClqu4/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmdyOjV0LGKctN7RKLXj7cTPiayThf9W815klNbhkGgCFAC951afhrC9dcV35yUO4s56THVAweqL5pJ6RiasTnP9vTRoQglfQj3ck/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 477,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.912371039391,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmdP4CqwENy96GVD1pwvuWykmDDqiaicl4pjxnQk2WH8E2Odng7cUR6lVEjiaHicBBwibFq0AVzya6fg15RmE23oGDs2NvgtguaEnSibM/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmdFnBOxWtG7UDvSzaAibkSy3qVgjoLSs16ujhSXpB19JwdPtiaollLNX6icjMGk35Vs0symcWMPuSJHzjJKwR4qibHxFGxKHztBaKs/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 661,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.990297496319,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmf9mSiaunJNFy2MJyzyT6mC7QyTEWicaf6ujY1ZPriabW5CgXicftUq5krdg9oqobmcLNhoyJP9tHCxxnuFeoC8WJYUFvHicMW37xfA/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmedrK4ugoTkjRpicPiakXcD8RzibLaELibFOmOyDCGD0uXWrkzUoNeozDzxz1Bh1lCKGGyAPWqTFDhYBw2BlcoGQJHdSd3WcGc1dEg/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 571,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.963940024376,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmcwRhQ4G8hl9EGNMUQmeeiaHeCvc7VjUTII7EZOt7VJw0Km4gaibVx0Ribm0hk7xDXfzkwb87TfZ8P06czc1Hu8BCn621CFzPLLbU/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmfANdGRS893v4weQVRJcaia70AMxKp6b2eQ7I3gBeQGyicTicRt1FKcT5EYOOgdWrmvh3IISaqFZOEBXFPuQ14BTQSR8OpjUa0WmU/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 712,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.948684096336,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmfMLMEemqMDlbyXibtFERtWMXf2iaJhUXua2mSLaGfdca35SoMUE8FJGPEicRlkdVGrcHoB1yBia8EXrYRTdNV2cZwxlOEmk44KjKo/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmdC0KuATvjP44ZOGKyNpMMYmTmrpFRRP1tsWb3Mf7tzHjiaP5iaXNraicGs9XVcVco5BgkCLnGQAqbeyUX8TZicPpibNDnZdOpbVwG0/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 981,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.810315728188,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmcU6KicgRibaP5vlGZrOhqEXa4R4FgMXJAcVPL7r3vKicEic6v3cPHpUpw8eQN2SvDRicjxpm4kpTWVlvdufoChgMNs95bHY4pLN5Dg/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmf9yP9ib43vTXZe7DAu6Xz3LNicicVibotrd080WG8ibOWGMwOh2huQ5ict2JzCKgvkLPMwtia4dcibvQjY4Xeaxhf6RSJtsERPaaUEhzc/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 568,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.985883355141,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmc5HDTyyOk622KLzXbv8kElhvBnFTJcW1vGtiaGzhK0iceCNA9Xn5cS1lmJBMVgBT1qK8sb98nY0OAcyIsU7V3ib3rib34bJnrnrqI/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmdLicFWlVBsiaX3iaPJEpHBhU23CyCR8J2YawogWpSOpWj6nF2c22gNjZTbEGxSmAzZLHvdSe6WTm57PIzTgSS7n3vMgeZa2uPAwk/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 670,
+          "height": 484,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.944140315056,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/nkicicwORVWmfbgxKicx2OhdCfX5AKthslXJqCCvicqT3C2tSlEQ2vOcic9LVnFbX5ic1Hb7fdBBtiab9wLE8hesJBYHD0S3ia65KdDxIFC6SribywXk/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        }
+      ],
+      "show_msg_voice": 0,
+      "locationlist": [],
+      "hotspotinfolist": [],
+      "isnew": 0,
+      "malicious_content_type": 0,
+      "fasttmpl_version": 8374057,
+      "is_top_stories": 0,
+      "video_ids": [],
+      "isprofileblock": 0,
+      "cdn_url_235_1": "https://mmbiz.qpic.cn/mmbiz_jpg/nkicicwORVWmce5g7zT8md8d5o05Of35vyctAhyIgnt7Daibz3YQsu3RLB0ONmtiab7cWXu9wXUqzaTRpOL7aPM3nVbnMYET96Tmib4ubtfWWGibY/0?wx_fmt=jpeg",
+      "cdn_url_1_1": "https://mmbiz.qpic.cn/mmbiz_jpg/nkicicwORVWmeeCrf0EDB719AwnHtCK0rndRFkw7KatR8fjrtWyYqTyAXStzGjox9LYYDHtjI5qXMen9x8PlQd7W0veTzM0K9mcf4F01lIPg8/0?wx_fmt=jpeg",
+      "more_read_type": 0,
+      "appmsg_like_type": 2,
+      "ori_send_time": 1779066600,
+      "show_top_bar": 0,
+      "related_tag": [],
+      "ainfos": [
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：别再直接让 AI写代码了，去学习一下 SDD 规格驱动开发",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483895&amp;amp;idx=1&amp;amp;sn=d631b4abf9525ec92f3a6ea650826bf2&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "面试官问：什么是 Harness 工程？可以这样回答",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483882&amp;amp;idx=1&amp;amp;sn=63d1107a48a845f08b44a5ddd46dde9b&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "面试官问：Agent 怎么评测？别再只答“看准确率”了",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483869&amp;amp;idx=1&amp;amp;sn=2fe630ea24217451d2a7f31632c2d5b7&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：不用看复杂公式，能把大模型训练原理讲清楚吗？一文通俗易懂讲清大模型训练原理",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483862&amp;amp;idx=1&amp;amp;sn=3d63465be6113a053b616ae1bb2165c5&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：大模型预训练和微调的区别是什么？",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483849&amp;amp;idx=1&amp;amp;sn=627a983c6def76729e037eb4a63286d6&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：你的Agent系统里面Skill是怎么编写的？如何保证高质量的Skill？",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483841&amp;amp;idx=1&amp;amp;sn=097134b0d07f981ef96ac819226dff39&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：Agent的记忆系统是什么？短期和长期记忆方案怎么设计？",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483832&amp;amp;idx=1&amp;amp;sn=6297fb2233ffbb0e57d26c8a2ff2ed7f&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：混合专家模式（MOA）是什么？为什么MOA能够提升效果？",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483827&amp;amp;idx=1&amp;amp;sn=6f10d0c6c68ec290f952db03441973c0&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：Token到底是什么？有哪些分词算法？一篇文章讲清！",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483817&amp;amp;idx=1&amp;amp;sn=b997c2e26eeea250b14b3ad2b742f238&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：RAG系统怎么进行效果调优？一文讲清评价指标到优化方式！",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483798&amp;amp;idx=1&amp;amp;sn=a5feead53cbc8fbf95c0540b24f9074e&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：如何评估RAG系统？你项目有哪些测评指标？",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483791&amp;amp;idx=1&amp;amp;sn=e3b5b08e2ebfe04387f32b56a9ac07fd&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：ReAct的工作原理是什么？",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483782&amp;amp;idx=1&amp;amp;sn=ab3d2be8ddc01a2a212bff92464b51f6&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "面试官：什么是Multi-Agent，有哪些工作模式？",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483763&amp;amp;idx=1&amp;amp;sn=76a8a4a9896c83b54f93019467858790&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "面试官：Skills是什么？讲一讲它的工作原理",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483738&amp;amp;idx=1&amp;amp;sn=6f840392543af5e298c77411f921cf7f&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "面试官：什么是RAG？为什么大模型要先“查资料”，再回答问题？",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483721&amp;amp;idx=1&amp;amp;sn=4c2dc4810ca3c97a8b0924cdea352810&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "面试官：你项目里面的提示词工程是怎么做的？",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483705&amp;amp;idx=1&amp;amp;sn=d296462bc728de1fcdf0aa00c47d3f2d&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "字节面试官：你是怎么理解MCP协议的？",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483688&amp;amp;idx=1&amp;amp;sn=8a99ab6774f3ef448dc1544106e8039a&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "面试官：Agent的本质是什么？一文讲透！",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483678&amp;amp;idx=1&amp;amp;sn=b049a102946533f53a9d5b0e3525b6a9&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        },
+        {
+          "link_type": "LINK_TYPE_MP_APPMSG",
+          "title": "大厂Agent开发工程师亲测：从入门到胜任高级岗，核心技术学习路线",
+          "subject_name": "AgentGuide",
+          "item_show_type": 0,
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&amp;amp;mid=2247483655&amp;amp;idx=1&amp;amp;sn=07b46a1298cdf804fe509aa333e7f82d&amp;amp;scene=21#wechat_redirect",
+          "service_type": 0
+        }
+      ],
+      "related_article_info": {
+        "has_related_article_info": 0
+      },
+      "has_red_packet_cover": 0,
+      "is_pay_subscribe": 0,
+      "pay_subscribe_info": {
+        "preview_percent": 0,
+        "desc": "",
+        "fee": 0,
+        "gifts_count": 0,
+        "wecoin_amount": 0
+      },
+      "video_in_article": [],
+      "is_area_shield": 0,
+      "shield_areaids": [],
+      "appmsg_ext_get": {
+        "func_flag": 0
+      },
+      "anchor_tree": [],
+      "voice_in_appmsg_list_json": "{\"voice_in_appmsg\":[]}",
+      "live_info": [],
+      "lang": "zh_CN",
+      "cdn_url_16_9": "",
+      "biz_card": {
+        "list": [
+          {
+            "fakeid": "MzkzMzQyNzI5MQ==",
+            "nickname": "AgentGuide",
+            "alias": "gh_9e735a8237ba",
+            "round_head_img": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmdWZicDnXEfIgpbiceKleTrx05TKhcKHVAytULgWDF4JXsjEiaLV6LrQEeBh397NlxQ6ia31JcxHVC7qoJkzVw237WdEHEPYbGf5n4/0?wx_fmt=png",
+            "service_type": 0,
+            "signature": "持续分享AI Agent开发面试题&amp;标准答案，助力搞定Agent八股面试，大厂资深AI Agent开发在职",
+            "orignal_num": 33,
+            "is_biz_ban": 0,
+            "username": "gh_975571aafdd0",
+            "biz_account_status": 0,
+            "verify_status": 0
+          },
+          {
+            "fakeid": "MzkzMzQyNzI5MQ==",
+            "nickname": "AgentGuide",
+            "alias": "gh_9e735a8237ba",
+            "round_head_img": "http://mmbiz.qpic.cn/mmbiz_png/nkicicwORVWmdWZicDnXEfIgpbiceKleTrx05TKhcKHVAytULgWDF4JXsjEiaLV6LrQEeBh397NlxQ6ia31JcxHVC7qoJkzVw237WdEHEPYbGf5n4/0?wx_fmt=png",
+            "service_type": 0,
+            "signature": "持续分享AI Agent开发面试题&amp;标准答案，助力搞定Agent八股面试，大厂资深AI Agent开发在职",
+            "orignal_num": 33,
+            "is_biz_ban": 0,
+            "username": "gh_975571aafdd0",
+            "biz_account_status": 0,
+            "verify_status": 0
+          }
+        ],
+        "total": 2
+      },
+      "real_item_show_type": 0,
+      "url_item_show_type": 0,
+      "video_page_infos": [],
+      "can_use_wecoin": 1,
+      "wecoin_tips": 0,
+      "front_end_additional_fields": {
+        "is_auto_type_setting": 3,
+        "save_type": 0,
+        "template_version": "67242806"
+      },
+      "open_fansmsg": 0,
+      "is_cooling_appmsg": 0,
+      "ip_wording": {
+        "country_name": "中国",
+        "country_id": "156",
+        "province_name": "江苏"
+      },
+      "show_ip_wording": 1,
+      "is_acct_area_shield": 0,
+      "shield_acct_areaids": [],
+      "style_type": 3,
+      "shield_areas_info": [],
+      "create_timestamp": 1779066600,
+      "picture_list_in_pictext": [],
+      "servicetype": 0,
+      "segment_comment_id": "4520467580326936579",
+      "ad_mark_status": 0,
+      "hide_ad_mark_on_cps": 0,
+      "finder_audio_card": "{\"list\":[]}",
+      "claim_source": {
+        "is_user_no_claim_source": 1
+      },
+      "at_biz_list": {
+        "list": [],
+        "total": 0
+      },
+      "extra_comment_id": "4520467579773288450",
+      "last_text": [],
+      "wash_status": 0,
+      "zhuge_qa_id_list": [],
+      "sec_control_info": {
+        "list": []
+      },
+      "cdn_url_3_4": "",
+      "window_product_list": [],
+      "finder_music_card": "{\"list\":[]}",
+      "finder_audio_card_list": {
+        "list": []
+      },
+      "finder_music_card_list": {
+        "list": []
+      },
+      "new_service_type": 1,
+      "product_activity": {},
+      "rt_biz_info": {
+        "elected_comment_total_cnt": 21
+      },
+      "redpacket_cover_list": [],
+      "footer_gift_activity": {},
+      "verify_status": 0,
+      "watermark_setting": 2,
+      "title_gen_type": 0,
+      "inner_ctx": {},
+      "appmsg_listen_id": "150440551931734930",
+      "trans_appmsg_info": {},
+      "location": {},
+      "topic_infos": [],
+      "footer_common_shops": [],
+      "footer_product_card": {},
+      "desc_empty": false,
+      "hashtags": {
+        "hashtag": []
+      },
+      "aigc_pictures": [],
+      "private_info": {},
+      "biz_type": 1,
+      "ai_chat_info": {
+        "ai_chat_status": 0,
+        "room_info": ""
+      },
+      "special_biz": false,
+      "preload_comment_item_list": [],
+      "is_phacct_verify": 0,
+      "bizuin": "MzkzMzQyNzI5MQ==",
+      "mid": 2247483912,
+      "idx": 1,
+      "sn": "b714392c1015abe0a4d9fc27b3ac411e",
+      "content_text": "1、Agent Agent是以 LLM 为核心，具备规划（Planning）、记忆（Memory）和工具调用（Tool Use）能力，能够自主拆解复杂任务、循环执行、感知反馈并持续推进任务直到完成的计算实体，实现从“文本生成”到“任务自主执行”，不再只是被动响应指令，而是能像人类员工一样，自主实现任务闭环。 2、大模型预训练 预训练是在海量通用数据上训练模型，让它先学会语言规律、通用知识和基础能力，训练出一个可以复用的基座模型，训练方式是自监督学习，对大语言模型来说，最常见的做法就是不断预测下一个token。 3、大模型微调 微调是在这个预训练生成的基座模型之上，用更小规模、更贴近任务的数据继续训练，让模型更适合某个具体场景，训练方式通常是监督微调或者指令微调。 4、大模型幻觉 幻觉就是大模型生成看似合理但实际是错误的回答，它会把虚假的信息当做事实来回答，所以我们不要认为大模型的回答就一定是正确的。 5、MCP协议 MCP（Model Context Protocol）是模型上下文协议，目的是为AI应用提供一个标准化接口，使其能够连接外部数据源和工具。例如，AI应用可以通过MCP连接到本地文件或数据库、搜索引擎或计算器、工作流或专业提示词等，从而获取到上下文信息并执行实际任务，可以把 MCP 理解为 AI 应用的\"TypeC 接口\"。 6、Token Token中文翻译为词元，对于大模型来说，因为它只能处理数字，所以要找到一种方式把原始输入的文本转换为数字，这个就是分词器（tokenizer）所做的任务。分词器会按照分词算法把输入文本切分为多个token，然后用一个数字ID来表示token，后续大模型推理过程中都是使用这个数字ID来进行计算。 7、RAG-检索增强生成 Retrieval-Augmented Generation：RAG全称检索增强生成，就是让大模型在回答问题前先去“查资料”（检索），相当于让它开卷考试：模型本身可能没学过公司的内部文档，但只要把相关内容找出来给它，它就能结合这些资料给出靠谱的答案（生成）。 8、记忆模块 Agent的记忆通常拆成两层：第一层是短期记忆，用于当前会话，用截断对话或者总结摘要的方式去控制prompt长度，同时需要保持语义连贯。第二层是长期记忆，用于跨会话场景，用向量召回最相关的历史信息，再按需放回上下文。 9、Skill Skill本质是结构化的本地文件夹，用来补充某个领域的流程、知识和工具，让模型在相关场景下自动或按需调用，是面向大模型的能力封装，由主说明文件skill.md、规则/流程文档、模板/示例、脚本/工具文件、参考资料等内容组成。 10、ReAct ReAct就是Reason（推理）和Act（行动），它在做任务的时候，会先判断当前的信息够不够完成任务，如果不够，就去调用工具、执行某个动作，等结果回来之后，再继续推理下一步该怎么做，直到把任务走完。 11、Agent的自我反思 Agent 的反思机制，本质上是“生成后再评估，然后根据反馈修正结果”。常见有两类：自我反馈和外部反馈，自我反馈靠大模型自己审查输出，适合查文案一致性、约束遵循、有没有误改内容；外部反馈是把结果放进真实工具里验证，适合代码、计算、JSON、图表这类必须拿事实说话的任务。 12、Harness工程 Harness Engineering，中文是翻译为驾驭工程，是给 AI Agent 设计工作环境的一套工程方法，包括上下文管理、工具调用、沙箱环境、权限控制、测试验证、日志观测、评审机制和反馈回路，目的是为了让Agent在真实工程系统中更可靠、更可控，并持续完成任务。 13、SDD-规格驱动开发 Spec-Driven Development，中文叫规格驱动开发，是在正式编码之前，先把需求变更的目标、范围、系统行为、设计约束和任务拆分通过文档（规格文档）确定下来，再让AI按照这些文档去开发，能够把模糊需求变成稳定的工程上下文，从而减少AI自己猜需求、误改历史逻辑和实现跑偏的问题。 ----------------------------------------------------- 我是 AgentGuide，大厂在职资深开发，后端转 AI Agent 开发。 持续分享 Agent / 大模型应用的优质面试题和答案解析。 如果你也在准备 AI 应用开发、大模型工程相关面试，可以继续关注后续系列。 推荐阅读： 字节面试官：别再直接让 AI写代码了，去学习一下 SDD 规格驱动开发 面试官问：什么是 Harness 工程？可以这样回答 面试官问：Agent 怎么评测？别再只答“看准确率”了 字节面试官：不用看复杂公式，能把大模型训练原理讲清楚吗？一文通俗易懂讲清大模型训练原理 字节面试官：大模型预训练和微调的区别是什么？ 字节面试官：你的Agent系统里面Skill是怎么编写的？如何保证高质量的Skill？ 字节面试官：Agent的记忆系统是什么？短期和长期记忆方案怎么设计？ 字节面试官：混合专家模式（MOA）是什么？为什么MOA能够提升效果？ 字节面试官：Token到底是什么？有哪些分词算法？一篇文章讲清！ 字节面试官：RAG系统怎么进行效果调优？一文讲清评价指标到优化方式！ 字节面试官：如何评估RAG系统？你项目有哪些测评指标？ 字节面试官：ReAct的工作原理是什么？ 面试官：什么是Multi-Agent，有哪些工作模式？ 面试官：Skills是什么？讲一讲它的工作原理 面试官：什么是RAG？为什么大模型要先“查资料”，再回答问题？ 面试官：你项目里面的提示词工程是怎么做的？ 字节面试官：你是怎么理解MCP协议的？ 面试官：Agent的本质是什么？一文讲透！ 大厂Agent开发工程师亲测：从入门到胜任高级岗，核心技术学习路线 内容无AI创作、润色"
+    },
+    "debug_id": "8a24817c",
+    "debug_info": "gAAAAABqcL245_Y16leLAFd_TLhrz6hHrxLhKfapBo7V0bA4wqzBk9ds8DNpKPugKKcPNW8vhRXxCguckaDzGKNEl1C3omdwtU-0gIF_EU68IfxAQ3caE_pgzWC6aUwaATOOYseBCZmPLekN3M2Upccazos9Yis4YLYBePRVD2DthwaqxY9XE6kDU4xHmMM71QB8Lm4L2ktipL-BVNWTBzr6GZyiY-7-pZkuk9GjGT-hI8NCbPqFRoQ6GU-_5kCP4X_00V430f6dh9MDKCQKB7rG2qgKcIE0xw=="
+  }
+}

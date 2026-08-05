@@ -1,0 +1,5 @@
+﻿interface:
+  display_name: "AISet WeChat MP Skills"
+  short_description: "AI千集公众号选题库与文章情报套件"
+  default_prompt: "Use the skill_execute tool with skill_name 'aiset-wechat-mp' to build a WeChat topic library from keywords, accounts, or article URLs. Do not output Python code or fabricate results."
+

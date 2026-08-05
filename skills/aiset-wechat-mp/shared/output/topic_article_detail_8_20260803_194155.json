@@ -1,0 +1,434 @@
+{
+  "code": 200,
+  "request_id": "12671826-a53a-4586-8990-9714e69b6cc9",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 04:43:52",
+  "time_stamp": 1785757432,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Media-Platform-V2-API/fetch_article_detail_api_v1_wechat_mp_v2_fetch_article_detail_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/12671826-a53a-4586-8990-9714e69b6cc9?sign=ff6341b20b5a51f6631e639abcb5b23481e8914443ee99f10275edc4905c0684",
+  "router": "/api/v1/wechat_mp/v2/fetch_article_detail",
+  "params": {
+    "url": "http://mp.weixin.qq.com/s?__biz=Mzg2MTYzNzM5OA==&mid=2247521961&idx=1&sn=90cfda7900145191fe032231619548b4&chksm=cf550d2d6889ada8f9ffe6e904c0754205cf4e05874103112dcf1e977a0a67b399e5a47e63ea#rd",
+    "raw": false
+  },
+  "data": {
+    "url": "http://mp.weixin.qq.com/s?__biz=Mzg2MTYzNzM5OA==&mid=2247521961&idx=1&sn=90cfda7900145191fe032231619548b4&chksm=cf550d2d6889ada8f9ffe6e904c0754205cf4e05874103112dcf1e977a0a67b399e5a47e63ea#rd",
+    "bizUin": 3861637398,
+    "itemIdx": 1,
+    "content": {
+      "user_name": "gh_26083d7410fa",
+      "nick_name": "码个蛋",
+      "round_head_img": "http://mmbiz.qpic.cn/mmbiz_png/zX98n4kmB4SfXniakmq7oLHqnaALCYD3aia6WHBQKibVJiaDtZiaCk29lBzlaqeKlUyRvFkdVFsGFzDlBhPNdclgicmw/0?wx_fmt=png",
+      "title": "教你 3 分钟在微信上搭建 AI 智能客服（无需编码）",
+      "desc": "最近我用一句话做了一个AI智能客服。小微智能体是我们团队研发的产品，平时在群里经常会遇到问题，所以我做了一个AI 智能客服回答常见问题。",
+      "content_noencode": "<p data-pm-slice=\"0 0 []\"><span leaf=\"\">最近我用一句话做了一个AI智能客服。</span></p><p><span leaf=\"\">小微智能体是我们团队研发的产品，平时在群里经常会遇到问题，所以我做了一个AI 智能客服回答常见问题。</span></p><p><span leaf=\"\">它很好地解决了AI助手的幻觉问题，知道的就回答，不知道的就不回答，不会出现一本正经的胡说八道，很靠谱。</span></p><section nodeleaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg4ZkoRIWgOicia1lwV9BxSvTMBUovqVuOoWSHapDOFeNxUxyCU2sb1d0XbdCfcWPwws9nr0ZUKoDECS60ReJ6J4dnEedhxadurlk/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.575\" data-type=\"png\" data-w=\"1080\" style=\"background-color: transparent;\" data-width=\"1632\" data-height=\"938\" data-imgfileid=\"100038304\" data-aistatus=\"1\"  /></section><p><span leaf=\"\">那么接下来我带大家3分钟搞定这个AI智能客服的搭建，不需要编码，不需要电脑，有手机就行。</span></p><p><span leaf=\"\">首先进入「<a class=\"weapp_text_link js_weapp_entry\" style=\"\" data-unique-id=\"mowciyje-7mvoer\" data-miniprogram-type=\"text\" data-miniprogram-appid=\"wxf8cb706022205f40\" data-miniprogram-path=\"pages/index/index\" data-miniprogram-nickname=\"小微智能体\" data-miniprogram-servicetype=\"0\" data-miniprogram-applink=\"\">小微智能体</a>」小程序，选择创建与发布智能体。</span></p><p><span leaf=\"\">选择创建小微智能体，输入你的需求：做一个XX智能客服，帮我回答常见问题XXX。</span></p><p><span leaf=\"\">需求提示：描述的越详细效果越好。</span></p><section nodeleaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg7OIOZu71ibVZvhqzTrJ1PsxEAcjTHCB9pX6RO0HtmibYaM5fkQFpWAibU3GNVdYlv23TW3FP7aJvYaTrUfgx0jlXJaa7yb75ZK5o/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.5833333333333334\" data-type=\"png\" data-w=\"1080\" style=\"background-color: transparent;\" data-width=\"1638\" data-height=\"956\" data-imgfileid=\"100038303\" data-aistatus=\"1\"  /></section><p><span leaf=\"\">最重要的一步就是配置知识库，你可以粘贴文本到这个知识库配置输入框里面。</span></p><p><span leaf=\"\">如果你有现成的文档可以上传文档，在群聊天记录中找到文件，或者发送到文件传输助手。</span></p><section nodeleaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg7icPD203iblHTa7LiaRVDcibDgQiaia7sAiatgHqwUUzY0iaKPnnngPZiayZocnplzib1y74ChBTK79TTEoSW08OwYic2CFTZJDMSgsTe544/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.5407407407407407\" data-type=\"png\" data-w=\"1080\" style=\"background-color: transparent;\" data-width=\"1220\" data-height=\"660\" data-imgfileid=\"100038301\" data-aistatus=\"1\"  /></section><p><span leaf=\"\">上传文件之后，它会自动读取文件内容到知识库输入框中。</span></p><p><span leaf=\"\">你可以对内容进行修改调整，也支持上传多次文件，如果有内容可以选择覆盖或者追加。</span></p><p><span leaf=\"\">建议是将常见问题用问答的形式整理到一个文档里面（目前仅支持文本内容，且字数上限为一万字）。</span></p><p><span leaf=\"\">当确认没问题后点击下方确认按钮即可完成配置，完成配置后会显示“已配置”状态。</span></p><section nodeleaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg5OcENtvHpmqCAJZbiaVuuQmUrPTlVMXVSuDbj3TNI8c3NEZBNWMcRKE7BApMyaD2bnnmcPVhoOpYG3ZKkicoUkat9rQHyW8HPN0/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.5814814814814815\" data-type=\"png\" data-w=\"1080\" style=\"background-color: transparent;\" data-width=\"1630\" data-height=\"948\" data-imgfileid=\"100038302\" data-aistatus=\"1\"  /></section><p><span leaf=\"\">需求和知识库都设置完毕后，然后点击下方一键生成智能体。</span></p><p><span leaf=\"\">生成完成之后可以对智能体进行调整：名称、介绍、提示词、知识库。</span></p><p><span leaf=\"\">在这里重点可以调整一下开场白以及引导问题，确认没问题后可以点击下方【发布智能体】。</span></p><section nodeleaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg4sfjKicJ8mIVDXevPrEaTa9icrAM7ma2S0mvIQsnyic7KRicAcz7tTiaR3LZVOtXMoHODWDvo4YEJjcibDvDac3yTq66zPev2CvKuQw/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.5879629629629629\" data-type=\"png\" data-w=\"1080\" style=\"background-color: transparent;\" data-width=\"1642\" data-height=\"966\" data-imgfileid=\"100038305\" data-aistatus=\"1\"  /></section><p><span leaf=\"\">发布完成之后，你就可以对这个AI智能客服进行提问测试。</span></p><p><span leaf=\"\">如果希望修改智能体的信息，可以通过点击【更多】-【高级设置】-【修改信息】进行调整。</span></p><p><span leaf=\"\">当然如果你确认没有问题也可以分享给你的客户。</span></p><section nodeleaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg6HibPcdowVzlPhwfNh37Z3uhlucdgInBaESRJasia4x1Ced1L3gl3GoyA05nMHvctLhTWP7gKIqiahRCr56wSjtn6NbNYvRzYdsM/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.5842592592592593\" data-type=\"png\" data-w=\"1080\" style=\"background-color: transparent;\" data-width=\"1630\" data-height=\"952\" data-imgfileid=\"100038308\" data-aistatus=\"1\"  /></section><p><strong><span leaf=\"\">如何限制使用？</span></strong></p><p><span leaf=\"\">比如你只想让付费用户使用或者指定人员使用，那么可以开启付费设置，采用兑换码解锁的机制。</span></p><p><span leaf=\"\">设置完成之后用户（非创建者，创建者不会触发兑换窗口）当使用次数超过试用次数后，会弹出获取兑换码的弹窗，用户点击「获取兑换码」后，会显示会员价目表以及创建者的微信二维码，当用户购买兑换码兑换完成后，会自动重发之前用户发送的内容进行对话。</span></p><p><strong><span leaf=\"\">设置方法：</span></strong></p><p><span leaf=\"\">项目管理 — 选择具体智能体 — 设置 — 付费设置 — 开启付费使用。</span></p><p><span leaf=\"\">开启付费后需要上传微信二维码，方便用户添加好友购买兑换码，然后设置试用次数（对话轮数，累计的），设置时长套餐或者次数套餐都支持，可以同时配置多个套餐。</span></p><section nodeleaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg6rhWLG5jEciaUKyAnYKaPQ53rbSm10V7QXJrUOaG3vvjYmuhOu7scypXmImibQaVlpzMwoVpaMibEovvSAQtox6LW9BibfTZ9G6Fo/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.5731481481481482\" data-type=\"png\" data-w=\"1080\" style=\"background-color: transparent;\" data-width=\"1634\" data-height=\"936\" data-imgfileid=\"100038309\" data-aistatus=\"1\"  /></section><p><span leaf=\"\">添加会员：点击会员栏右边「新增」按钮</span></p><ul class=\"list-paddingleft-1\"><li><p><span leaf=\"\">时长套餐：套餐名称、时长、价格</span></p></li><li><p><span leaf=\"\">资源套餐：套餐名称、次数、价格</span></p></li></ul><ol class=\"list-paddingleft-1\" start=\"1\"><li><p><span leaf=\"\">时长类会员，可设置每日上限（次数）</span></p></li><li><p><span leaf=\"\">资源包会员，可设置有效时间（天数）</span></p></li></ol><p><strong><span leaf=\"\">注意：编辑套餐后一定要点击「保存设置」才能生效！</span></strong></p><p><span leaf=\"\">这样设计的好处：会员套餐更灵活，可做单独套餐，也可自由组合搭配。</span></p><section nodeleaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg5XDrcicHes4cibJPiaRbjAVWibIYUk6trzMeVJeia1AHsbxptOueovic3qsFlib0qvq8EWziarEC4n7XnLibZicsj5chribicrWq1jribQic3dU/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.5740740740740741\" data-type=\"png\" data-w=\"1080\" style=\"background-color: transparent;\" data-width=\"1626\" data-height=\"934\" data-imgfileid=\"100038306\" data-aistatus=\"1\"  /></section><p><span leaf=\"\">当二维码、试用次数、套餐都设置并保存后，系统会显示兑换码管理界面：</span></p><ol class=\"list-paddingleft-1\" start=\"1\"><li><p><span leaf=\"\">生成兑换码时，可以选择不同的套餐以及添加不同的渠道标签，便于后续查询</span></p></li><li><p><span leaf=\"\">兑换码生成后支持组合查询、复制、备注、删除(未兑换的)、作废(已兑换的)、批量下载兑换码</span></p></li><li><p><span leaf=\"\">兑换并使用完成后会统计累计收益、使用兑换码数量</span></p></li></ol><section nodeleaf=\"\"><img data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg5cxDXmmGv2biaAQic5g2KGnZtobGPDGtJrgl924sNibJYbHfj5aGuKl4jwibllga9ZVR3rWhqLyP4S3y25fhFskk9ibnP3umXPwYfw/640?wx_fmt=png&amp;from=appmsg\" class=\"rich_pages wxw-img\" data-ratio=\"0.5722222222222222\" data-type=\"png\" data-w=\"1080\" style=\"background-color: transparent;\" data-width=\"1626\" data-height=\"930\" data-imgfileid=\"100038307\" data-aistatus=\"1\"  /></section><h2><span leaf=\"\" mpa-font-style=\"mowcjgxr10ey\" style=\"font-size: 20px;\" data-mpa-action-id=\"mowcjgxwrlu\" data-pm-slice=\"0 0 []\"><span textstyle=\"\" style=\"font-weight: bold;\">最后</span></span></h2><p><span leaf=\"\">到这里，一个靠谱、可控、且支持付费解锁的AI智能客服就搭建完成了。</span></p><p><span leaf=\"\">从创建需求、上传知识库，到设置付费墙与兑换码，整个过程只需要一部手机和几分钟时间。</span></p><p><span leaf=\"\">在这套流程里，我们最核心的坚持就是拒绝幻觉，只回答有据可依的问题。</span></p><p><span leaf=\"\">这让小微智能客服不仅是一个“会聊天的工具”，更是一个真正可以被团队、客户信赖的业务助手。</span></p><p><span leaf=\"\">而付费与兑换码机制，则让它从个人玩具变成商业工具。</span></p><p><span leaf=\"\">你可以放心地把这个智能体投放到社群、公众号或产品落地页，不用怕被滥用，也不用担心无法闭环。</span></p><p><span leaf=\"\">AI 的能力正在变得触手可及，但真正有价值的，不是“它能聊”，而是“它靠谱”。</span></p><p><span leaf=\"\">小微智能体想做的，正是让每一个普通人都能驾驭这种靠谱的智能，无需写代码，也无需昂贵的硬件。</span></p><p><span leaf=\"\">现在，快去</span><span leaf=\"\" data-pm-slice=\"1 1 [&quot;para&quot;,{&quot;tagName&quot;:&quot;p&quot;,&quot;attributes&quot;:{},&quot;namespaceURI&quot;:&quot;http://www.w3.org/1999/xhtml&quot;}]\">「<a class=\"weapp_text_link js_weapp_entry\" style=\"\" data-unique-id=\"mowciyje-7mvoer\" data-miniprogram-type=\"text\" data-miniprogram-appid=\"wxf8cb706022205f40\" data-miniprogram-path=\"pages/index/index\" data-miniprogram-nickname=\"小微智能体\" data-miniprogram-servicetype=\"0\" data-miniprogram-applink=\"\">小微智能体</a>」</span><span leaf=\"\">搭建你的专属 AI 智能客服，让它正式上岗吧。</span></p><p><span leaf=\"\"><img alt=\"图片\" class=\"rich_pages wxw-img\" data-aistatus=\"1\" data-ratio=\"0.4185185185185185\" data-src=\"https://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg5daekjQBuEnvC5N6libHnFYqBVIeBZjJpgQ5z8ibrLhmZL0AsRsicAU1ics7CHCkt7ngpofEs8r36aDohMoicyj5IkZgRJ8EEdySnA/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1#imgIndex=120\" data-w=\"1080\"></span></p><section class=\"mp_profile_iframe_wrp\" nodeleaf=\"\"><mp-common-profile class=\"js_uneditable custom_select_card mp_profile_iframe\" data-pluginname=\"mpprofile\" data-nickname=\"码个蛋\" data-alias=\"codeegg\" data-from=\"0\" data-headimg=\"http://mmbiz.qpic.cn/mmbiz_png/zX98n4kmB4SfXniakmq7oLHqnaALCYD3aia6WHBQKibVJiaDtZiaCk29lBzlaqeKlUyRvFkdVFsGFzDlBhPNdclgicmw/0?wx_fmt=png\" data-signature=\"一名 AI 应用创业者，专注分享 AI 智能体干货\" data-id=\"Mzg2MTYzNzM5OA==\" data-is_biz_ban=\"0\" data-service_type=\"1\" data-verify_status=\"0\"></mp-common-profile></section><p style=\"display: none;\"><mp-style-type data-value=\"3\"></mp-style-type></p>",
+      "create_time": "2026-05-08 11:22",
+      "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/RWodr0jgXg6sfpXPZNEgjiaqicyAIaI3fO683A9Z5DTapM2D0Xk58pWPzIflOKYibJQTh2BUxACODEuQWx5pP4ahqXKylwOsobDdgmqwVo6jAQ/0?wx_fmt=jpeg",
+      "link": "https://mp.weixin.qq.com/s?__biz=Mzg2MTYzNzM5OA==&amp;mid=2247521961&amp;idx=1&amp;sn=90cfda7900145191fe032231619548b4&amp;chksm=cf53884ce48c74d2a091480199de9b6c0bc46bc7839700f954d02f865c55e83223f48521ec11#rd",
+      "source_url": "",
+      "can_share": 1,
+      "alias": "codeegg",
+      "type": 9,
+      "author": "陈宇明",
+      "is_limit_user": 0,
+      "show_cover_pic": 0,
+      "advertisement_info": [],
+      "ori_create_time": 1778210526,
+      "total_item_num": 1,
+      "is_async": 1,
+      "comment_id": "4506666105658294278",
+      "img_format": "jpeg",
+      "svr_time": 1785757432,
+      "copyright_info": {
+        "copyright_stat": 1,
+        "ori_article_type": "",
+        "is_cartoon_copyright": 0
+      },
+      "can_reward": 0,
+      "signature": "一名 AI 应用创业者，专注分享 AI 智能体干货",
+      "in_mm": 0,
+      "app_id": "wx9160b6883790d881",
+      "show_comment": 0,
+      "can_use_page": 0,
+      "hd_head_img": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM42tSrwgRtspxNk4Nz9TKCMayG3NfMvlPfohvFukWQC0w/0",
+      "del_reason_id": 0,
+      "need_report_cost": 0,
+      "use_tx_video_player": 0,
+      "is_only_read": 1,
+      "use_outer_link": 0,
+      "ban_scene": 0,
+      "msg_daily_idx": 1,
+      "ori_head_img_url": "http://wx.qlogo.cn/mmhead/Q3auHgzwzM42tSrwgRtspxNk4Nz9TKCMayG3NfMvlPfohvFukWQC0w/132",
+      "filter_time": 1778210483,
+      "appmsg_fe_filter": "contenteditable",
+      "weapp_card": "{\"weapp_card_list\":[{\"appid\":\"wxf8cb706022205f40\",\"sn\":\"79f6f78f56838fcda6827ee8d0f87d16\"},{\"appid\":\"wxf8cb706022205f40\",\"sn\":\"79f6f78f56838fcda6827ee8d0f87d16\"}]}",
+      "item_show_type": 0,
+      "voice_in_appmsg": [],
+      "video_page_info": {
+        "mp_video_trans_info": [],
+        "drama_video_info": {},
+        "drama_info": {}
+      },
+      "malicious_title_reason_id": 0,
+      "picture_page_info_list": [
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg4ZkoRIWgOicia1lwV9BxSvTMBUovqVuOoWSHapDOFeNxUxyCU2sb1d0XbdCfcWPwws9nr0ZUKoDECS60ReJ6J4dnEedhxadurlk/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 621,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.979247570038,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg5LWMShGtFZ1sQp4s1j2H0KeZKV7caqAjmsibvXfKRGjfguy8jT4VU44nyiaotY5cXufgDLK8UoXawxoNkALcHp6N6unNL52yRWg/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg7OIOZu71ibVZvhqzTrJ1PsxEAcjTHCB9pX6RO0HtmibYaM5fkQFpWAibU3GNVdYlv23TW3FP7aJvYaTrUfgx0jlXJaa7yb75ZK5o/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 630,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.854952633381,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg5cNR2fGyVRonibOAqvnaAmXQDKJf9AdsUarNWdJCRkuGdW4egFEHDn1Lpibl2Yllrlr2Rfxw4H81W9OAyXUz7iabuBhbKRwpibicbM/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg7icPD203iblHTa7LiaRVDcibDgQiaia7sAiatgHqwUUzY0iaKPnnngPZiayZocnplzib1y74ChBTK79TTEoSW08OwYic2CFTZJDMSgsTe544/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 584,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.863302409649,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg7NPl9AXTM8oNsTSzrMkWLVNF7SmBeeWVBYicuA6icJU6pvxnwUP5s423ZfyrEETU3SgE6GgicPV3jZX1wjgzfpGa0S9Db4tD5wRI/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg5OcENtvHpmqCAJZbiaVuuQmUrPTlVMXVSuDbj3TNI8c3NEZBNWMcRKE7BApMyaD2bnnmcPVhoOpYG3ZKkicoUkat9rQHyW8HPN0/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 628,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.834995269775,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg7zKiaXdA70bN8rjf2sRlw3dfCUQWN9gY8g4rV6NUJwb0CjpDks6XP7JVjLQhtTabPNJRa9WM5n656xmp1YpKHX8m6aZsnickgOc/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg4sfjKicJ8mIVDXevPrEaTa9icrAM7ma2S0mvIQsnyic7KRicAcz7tTiaR3LZVOtXMoHODWDvo4YEJjcibDvDac3yTq66zPev2CvKuQw/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 635,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.647614002228,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg4B34KHCY4fcr3C3miaribibgz5yf4eszI9gdIrazw8WibuHsRy9SaLCTlChY7e5C4O7XZjIibSykUymXBvvuoUATkgNsl0Rjb30ZMk/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg6HibPcdowVzlPhwfNh37Z3uhlucdgInBaESRJasia4x1Ced1L3gl3GoyA05nMHvctLhTWP7gKIqiahRCr56wSjtn6NbNYvRzYdsM/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 631,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.554463148117,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg73xJ8qnicQzh6YzqNjibibx8G4G4x0Es9DmdPRicshQSgIEgc8zLB1zfay36I7Fw7av5ftQicRVTMXjh5tS965d6uxU64RkUHPTIfM/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg6rhWLG5jEciaUKyAnYKaPQ53rbSm10V7QXJrUOaG3vvjYmuhOu7scypXmImibQaVlpzMwoVpaMibEovvSAQtox6LW9BibfTZ9G6Fo/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 619,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.810197591782,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg6iaCibN37DQ19URu3MFTSUMqwnOSmw4dWh8MShib3nwrotNox194JK5P5XqYETpIgsKXwuFX1MDnbtbeBloVJR8AhzGTrzB89faw/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg5XDrcicHes4cibJPiaRbjAVWibIYUk6trzMeVJeia1AHsbxptOueovic3qsFlib0qvq8EWziarEC4n7XnLibZicsj5chribicrWq1jribQic3dU/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 620,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.751412332058,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/mmbiz_png/RWodr0jgXg4lIur2FiclHribjT8176tuqibibkbVPeJeI781PCoRcKhfV80nibNVL2h4svu2GuZklSIib4Kb0S197WT0ppzcENSsC7ruL3FmBuibYM/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg5cxDXmmGv2biaAQic5g2KGnZtobGPDGtJrgl924sNibJYbHfj5aGuKl4jwibllga9ZVR3rWhqLyP4S3y25fhFskk9ibnP3umXPwYfw/640?wx_fmt=png&amp;amp;from=appmsg",
+          "width": 1080,
+          "height": 618,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.701425552368,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg62PJYMoArXWgRjXOXKE0gzYJBE2iaKlnwQPhTy7fUavVIYnRHFdajASEOfW7iaaVmbPKQc7IuEDyNMxqdhlibThddwY4GicV0hNjc/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        },
+        {
+          "cdn_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg5daekjQBuEnvC5N6libHnFYqBVIeBZjJpgQ5z8ibrLhmZL0AsRsicAU1ics7CHCkt7ngpofEs8r36aDohMoicyj5IkZgRJ8EEdySnA/640?wx_fmt=png&amp;amp;from=appmsg&amp;amp;tp=webp&amp;amp;wxfrom=5&amp;amp;wx_lazy=1#imgIndex=120",
+          "width": 1080,
+          "height": 452,
+          "poi_info": [],
+          "wxa_info": [],
+          "bind_ad_info": [],
+          "cps_ad_info": [],
+          "show_watermark": true,
+          "bottom_right_brightness": 0.857646226883,
+          "watermark_info": {
+            "cdn_url": "http://mmbiz.qpic.cn/sz_mmbiz_png/RWodr0jgXg5eRJvYia7boSZ1EWb4JGlicebnic1A37Ytua9b0tLM3EMTTLkoMhMSjTVAHRepia4qAtgqzDzjaNkV7bKduYRnjYr0bvicwogpuDrg/0?wx_fmt=png",
+            "is_uploader": true
+          },
+          "spot_product_info": []
+        }
+      ],
+      "show_msg_voice": 0,
+      "locationlist": [],
+      "hotspotinfolist": [],
+      "isnew": 0,
+      "malicious_content_type": 0,
+      "fasttmpl_version": 8374057,
+      "is_top_stories": 0,
+      "video_ids": [],
+      "isprofileblock": 0,
+      "cdn_url_235_1": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/RWodr0jgXg6sfpXPZNEgjiaqicyAIaI3fO683A9Z5DTapM2D0Xk58pWPzIflOKYibJQTh2BUxACODEuQWx5pP4ahqXKylwOsobDdgmqwVo6jAQ/0?wx_fmt=jpeg",
+      "cdn_url_1_1": "https://mmbiz.qpic.cn/mmbiz_jpg/RWodr0jgXg4NiclfwUffVlwbDyRmZZqetoLvicvFbibLnP1cGBoJU1mt98stsydoicEs52stQCbXjhsNRU07ANqRMrvjjY05HMGQMcfziaeY9wz4/0?wx_fmt=jpeg",
+      "more_read_type": 0,
+      "appmsg_like_type": 2,
+      "ori_send_time": 1778210526,
+      "show_top_bar": 0,
+      "related_tag": [],
+      "ainfos": [],
+      "related_article_info": {
+        "has_related_article_info": 0
+      },
+      "has_red_packet_cover": 0,
+      "is_pay_subscribe": 0,
+      "pay_subscribe_info": {
+        "preview_percent": 0,
+        "desc": "",
+        "fee": 0,
+        "gifts_count": 0,
+        "wecoin_amount": 0
+      },
+      "video_in_article": [],
+      "appmsgalbuminfo": {
+        "album_id": "3797804697789169665",
+        "title": "小微智能体",
+        "link": "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2MTYzNzM5OA==&amp;action=getalbum&amp;album_id=3797804697789169665#wechat_redirect",
+        "isupdating": 1,
+        "content_size": 36,
+        "fee": 0,
+        "album_needpay": 0,
+        "appmsg_needpay": 0,
+        "type": 0,
+        "continous_read_on": 1,
+        "article_titles": [],
+        "pre_article_link": "http://mp.weixin.qq.com/s?__biz=Mzg2MTYzNzM5OA==&amp;mid=2247521948&amp;idx=1&amp;sn=fbdd54749a55c82166e1c71f6433d6ae&amp;chksm=ce16c8e5f96141f36b3ed2b8899ef3f1803d5147dd2f97f3e3742923b987dcf7f48aca40c9e6#wechat_redirect",
+        "next_article_link": "http://mp.weixin.qq.com/s?__biz=Mzg2MTYzNzM5OA==&amp;mid=2247522090&amp;idx=1&amp;sn=c2ffa94c6030800c53a575bb2c925fa8&amp;chksm=ce16c953f961404582bcb306d4a6c6efd79d144ad51ff655354baba432b3c0f82672245ca37d#wechat_redirect",
+        "pre_article_title": "我把3个AI拉进一个群，真的跑通了一人公司OPC",
+        "next_article_title": "5分钟捏的AI微信好友，是我见过最会骂老板的嘴替",
+        "album_id_str": "3797804697789169665",
+        "is_wxa_novel": false,
+        "category_playlist_info_base64": "ChttcGFsYnVtLTM3OTc4MDQ2OTc3ODkxNjk2NjUQEBgCIgblkIjpm4ZIAg=="
+      },
+      "is_area_shield": 0,
+      "shield_areaids": [],
+      "appmsg_ext_get": {
+        "func_flag": 0
+      },
+      "anchor_tree": [],
+      "voice_in_appmsg_list_json": "{\"voice_in_appmsg\":[]}",
+      "public_tag_info": {
+        "tags": [
+          {
+            "tag_name": "小微智能体",
+            "tag_link": "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2MTYzNzM5OA==&amp;action=getalbum&amp;album_id=3797804697789169665#wechat_redirect",
+            "tag_content_num": 36,
+            "album_id": "3797804697789169665",
+            "album_info": {
+              "album_id": "3797804697789169665",
+              "title": "小微智能体",
+              "link": "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2MTYzNzM5OA==&amp;action=getalbum&amp;album_id=3797804697789169665#wechat_redirect",
+              "isupdating": 1,
+              "content_size": 36,
+              "fee": 0,
+              "album_needpay": 0,
+              "appmsg_needpay": 0,
+              "type": 0,
+              "continous_read_on": 1,
+              "article_titles": [],
+              "album_id_str": "3797804697789169665"
+            }
+          }
+        ]
+      },
+      "live_info": [],
+      "lang": "zh_CN",
+      "cdn_url_16_9": "",
+      "biz_card": {
+        "list": [
+          {
+            "fakeid": "Mzg2MTYzNzM5OA==",
+            "nickname": "码个蛋",
+            "alias": "codeegg",
+            "round_head_img": "http://mmbiz.qpic.cn/mmbiz_png/zX98n4kmB4SfXniakmq7oLHqnaALCYD3aia6WHBQKibVJiaDtZiaCk29lBzlaqeKlUyRvFkdVFsGFzDlBhPNdclgicmw/0?wx_fmt=png",
+            "service_type": 0,
+            "signature": "一名 AI 应用创业者，专注分享 AI 智能体干货",
+            "orignal_num": 508,
+            "is_biz_ban": 0,
+            "username": "gh_26083d7410fa",
+            "biz_account_status": 0,
+            "verify_status": 0
+          }
+        ],
+        "total": 1
+      },
+      "real_item_show_type": 0,
+      "url_item_show_type": 0,
+      "video_page_infos": [],
+      "can_use_wecoin": 1,
+      "wecoin_tips": 0,
+      "front_end_additional_fields": {
+        "is_auto_type_setting": 3,
+        "save_type": 0,
+        "template_version": "32551073"
+      },
+      "open_fansmsg": 0,
+      "is_cooling_appmsg": 0,
+      "ip_wording": {
+        "country_name": "中国",
+        "country_id": "156",
+        "province_name": "湖南"
+      },
+      "show_ip_wording": 1,
+      "is_acct_area_shield": 0,
+      "shield_acct_areaids": [],
+      "style_type": 3,
+      "shield_areas_info": [],
+      "create_timestamp": 1778210526,
+      "picture_list_in_pictext": [],
+      "servicetype": 0,
+      "segment_comment_id": "4506666117536563202",
+      "ad_mark_status": 0,
+      "hide_ad_mark_on_cps": 0,
+      "finder_audio_card": "{\"list\":[]}",
+      "claim_source": {
+        "is_user_no_claim_source": 1
+      },
+      "at_biz_list": {
+        "list": [],
+        "total": 0
+      },
+      "extra_comment_id": "4506666116999692295",
+      "last_text": [],
+      "wash_status": 0,
+      "zhuge_qa_id_list": [],
+      "sec_control_info": {
+        "list": []
+      },
+      "cdn_url_3_4": "",
+      "window_product_list": [],
+      "finder_music_card": "{\"list\":[]}",
+      "finder_audio_card_list": {
+        "list": []
+      },
+      "finder_music_card_list": {
+        "list": []
+      },
+      "new_service_type": 1,
+      "product_activity": {},
+      "rt_biz_info": {
+        "elected_comment_total_cnt": 6
+      },
+      "redpacket_cover_list": [],
+      "footer_gift_activity": {},
+      "verify_status": 0,
+      "watermark_setting": 3,
+      "title_gen_type": 0,
+      "inner_ctx": {},
+      "appmsg_listen_id": "150439675281061789",
+      "trans_appmsg_info": {},
+      "location": {},
+      "topic_infos": [],
+      "footer_common_shops": [],
+      "footer_product_card": {},
+      "desc_empty": false,
+      "hashtags": {
+        "hashtag": []
+      },
+      "aigc_pictures": [],
+      "private_info": {},
+      "biz_type": 1,
+      "ai_chat_info": {
+        "ai_chat_status": 0,
+        "room_info": ""
+      },
+      "special_biz": false,
+      "preload_comment_item_list": [],
+      "is_phacct_verify": 0,
+      "bizuin": "Mzg2MTYzNzM5OA==",
+      "mid": 2247521961,
+      "idx": 1,
+      "sn": "90cfda7900145191fe032231619548b4",
+      "content_text": "最近我用一句话做了一个AI智能客服。 小微智能体是我们团队研发的产品，平时在群里经常会遇到问题，所以我做了一个AI 智能客服回答常见问题。 它很好地解决了AI助手的幻觉问题，知道的就回答，不知道的就不回答，不会出现一本正经的胡说八道，很靠谱。 那么接下来我带大家3分钟搞定这个AI智能客服的搭建，不需要编码，不需要电脑，有手机就行。 首先进入「小微智能体」小程序，选择创建与发布智能体。 选择创建小微智能体，输入你的需求：做一个XX智能客服，帮我回答常见问题XXX。 需求提示：描述的越详细效果越好。 最重要的一步就是配置知识库，你可以粘贴文本到这个知识库配置输入框里面。 如果你有现成的文档可以上传文档，在群聊天记录中找到文件，或者发送到文件传输助手。 上传文件之后，它会自动读取文件内容到知识库输入框中。 你可以对内容进行修改调整，也支持上传多次文件，如果有内容可以选择覆盖或者追加。 建议是将常见问题用问答的形式整理到一个文档里面（目前仅支持文本内容，且字数上限为一万字）。 当确认没问题后点击下方确认按钮即可完成配置，完成配置后会显示“已配置”状态。 需求和知识库都设置完毕后，然后点击下方一键生成智能体。 生成完成之后可以对智能体进行调整：名称、介绍、提示词、知识库。 在这里重点可以调整一下开场白以及引导问题，确认没问题后可以点击下方【发布智能体】。 发布完成之后，你就可以对这个AI智能客服进行提问测试。 如果希望修改智能体的信息，可以通过点击【更多】-【高级设置】-【修改信息】进行调整。 当然如果你确认没有问题也可以分享给你的客户。 如何限制使用？ 比如你只想让付费用户使用或者指定人员使用，那么可以开启付费设置，采用兑换码解锁的机制。 设置完成之后用户（非创建者，创建者不会触发兑换窗口）当使用次数超过试用次数后，会弹出获取兑换码的弹窗，用户点击「获取兑换码」后，会显示会员价目表以及创建者的微信二维码，当用户购买兑换码兑换完成后，会自动重发之前用户发送的内容进行对话。 设置方法： 项目管理 — 选择具体智能体 — 设置 — 付费设置 — 开启付费使用。 开启付费后需要上传微信二维码，方便用户添加好友购买兑换码，然后设置试用次数（对话轮数，累计的），设置时长套餐或者次数套餐都支持，可以同时配置多个套餐。 添加会员：点击会员栏右边「新增」按钮 时长套餐：套餐名称、时长、价格 资源套餐：套餐名称、次数、价格 时长类会员，可设置每日上限（次数） 资源包会员，可设置有效时间（天数） 注意：编辑套餐后一定要点击「保存设置」才能生效！ 这样设计的好处：会员套餐更灵活，可做单独套餐，也可自由组合搭配。 当二维码、试用次数、套餐都设置并保存后，系统会显示兑换码管理界面： 生成兑换码时，可以选择不同的套餐以及添加不同的渠道标签，便于后续查询 兑换码生成后支持组合查询、复制、备注、删除(未兑换的)、作废(已兑换的)、批量下载兑换码 兑换并使用完成后会统计累计收益、使用兑换码数量 最后 到这里，一个靠谱、可控、且支持付费解锁的AI智能客服就搭建完成了。 从创建需求、上传知识库，到设置付费墙与兑换码，整个过程只需要一部手机和几分钟时间。 在这套流程里，我们最核心的坚持就是拒绝幻觉，只回答有据可依的问题。 这让小微智能客服不仅是一个“会聊天的工具”，更是一个真正可以被团队、客户信赖的业务助手。 而付费与兑换码机制，则让它从个人玩具变成商业工具。 你可以放心地把这个智能体投放到社群、公众号或产品落地页，不用怕被滥用，也不用担心无法闭环。 AI 的能力正在变得触手可及，但真正有价值的，不是“它能聊”，而是“它靠谱”。 小微智能体想做的，正是让每一个普通人都能驾驭这种靠谱的智能，无需写代码，也无需昂贵的硬件。 现在，快去「小微智能体」搭建你的专属 AI 智能客服，让它正式上岗吧。"
+    },
+    "debug_id": "d811416f",
+    "debug_info": "gAAAAABqcH74-qxbPYNq4RRIbYPiZ_wqMEdp28pneo0po7MTzB2P_OG5gqXIeRePIiQFwUyYlyQ305yin3AdvSNKx3opEhuj3O8P5sd6JRuS1Unuw-fSrEyC0QPI7E9Q2Gz_mPzAcHuvphoMYhauB9KUftkbDIHSKyh1ceQbxGL4HTW2s_zcHp1nZAXCHidu97JufjDFLzlGwmAO4946bVv_zYnNQqZAkHRkswe8lMo63T6fVLvwYpYrOm90Qo0MVGwv_TaG_Tdn5r6ROJS5dATNK6G52qTVsw=="
+  }
+}

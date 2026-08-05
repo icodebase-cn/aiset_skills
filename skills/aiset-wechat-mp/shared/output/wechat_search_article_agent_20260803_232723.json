@@ -1,0 +1,36 @@
+{
+  "code": 200,
+  "request_id": "f3c2e5de-6c18-4847-8556-d47621174f0d",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 08:27:23",
+  "time_stamp": 1785770843,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Search-V2-API/fetch_search_api_v1_wechat_search_v2_fetch_search_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/f3c2e5de-6c18-4847-8556-d47621174f0d?sign=019a35dd89d9f34172c9696cd1cadf99f28171dd694a72073e780f298c99499b",
+  "router": "/api/v1/wechat_search/v2/fetch_search",
+  "params": {
+    "keyword": "agent",
+    "business_type": "article",
+    "sort": "hot",
+    "publish_time": "half_year",
+    "offset": 0,
+    "cursor": null,
+    "raw": false
+  },
+  "data": {
+    "keyword": "agent",
+    "business_type": 2,
+    "total": null,
+    "continue_flag": 0,
+    "offset": 20,
+    "cursor": "UtQW3t_adf_EmwedukyKWNonhbyT2a_BBlVWqQ0F4pxfXht1WXl-5AJSj5pbvSPCE-OBe6D4pkRaZq9zDkvhI5tzgQGHH7qNEoIK2TnljLIC7McAcWSNlsAHjuRE8-mBgj6KYYlprInBuIrnWddTVs_vuLWxAyyuxnG6D5BXt5F5mnUJTLDS9QzBy75KDJdbJ4aNRW3fxfJvfWou8Z86kzxIlDk8-bWWjWZs6AxFUM9wqF-5kcZBKRlmYah7D8uDM7prkYyaz6gkxCyRBEs2UNTYdpym3Mvg6C9PWSEGXunW18z_4vq3so50xtD1ORSg2wUE53aqKyPIJy73RhlkNkWWek0LYzyTx9grq24kRTV6KnNf2k1klXyVCywHItpcjV1VVEyqsDDBWFO2qJNrNNY0V2BwUrz_d9XZcstzdjl7vULe",
+    "count": 0,
+    "items": [],
+    "debug_id": "c49441fa",
+    "debug_info": "gAAAAABqcLNbnxS2auqTbzsNqvZ9B3RRmblrVrQP--s0zpKQMppiVon1h3mFmtnuJeP3Ppg3AhoMv_CuSYXXSDy1XtOr8laQhPCXjqV67OEtxKjNTMtjJApEsJ4FAjjKmf51jJ01u6zxz-LGCfHbnKtJtvZqC0KCKpTStaDA8ZYB--Kmhg7mUQF-42p-nMmNgJNtxv09pNIiOdH0ikI57rmSqnJftBpLvogcFpnR0Faffh6A5MYNGftjIHAzDFszgCTbcJBLZArR"
+  }
+}

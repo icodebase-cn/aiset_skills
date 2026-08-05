@@ -1,0 +1,240 @@
+{
+  "code": 200,
+  "request_id": "3ed799f5-f9f8-45cd-b1ac-25365b75befe",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 04:44:14",
+  "time_stamp": 1785757454,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Media-Platform-V2-API/fetch_article_comments_api_v1_wechat_mp_v2_fetch_article_comments_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/3ed799f5-f9f8-45cd-b1ac-25365b75befe?sign=b9fa21e2925c663c35af2375adf631f4a48851fab24175d816096b324ea37d05",
+  "router": "/api/v1/wechat_mp/v2/fetch_article_comments",
+  "params": {
+    "url": "http://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&mid=2651772018&idx=1&sn=3a8ad81bf25f14a7f5eb33799f261fb0&chksm=8a93f6644b7243981d55740eb99bed381c801c5205580112a78ef9388a56a59bcd24c6711d33#rd",
+    "buffer": "",
+    "raw": false
+  },
+  "data": {
+    "elected_total": 9,
+    "total_count": 10,
+    "comments": [
+      {
+        "content_id": "37042954761667958",
+        "nick_name": "周鹤",
+        "content": "这是另一个开源产品的复刻版本",
+        "like_num": 1,
+        "create_time": 1782892050,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "湖南"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "odZuCuEw4SrLfegr9n9wgQcxrOhk",
+        "reply_total": 1,
+        "replies": [
+          {
+            "reply_id": 1,
+            "nick_name": "qdmz",
+            "content": "哪一个呢",
+            "create_time": 1785665412,
+            "ip_wording": {
+              "city_id": "",
+              "city_name": "",
+              "country_id": "156",
+              "country_name": "中国",
+              "province_id": "",
+              "province_name": "贵州"
+            },
+            "identity_name": "odZuCuHy7NuqAv3Ht-Rz8dlMcYRI",
+            "from_ai": false,
+            "reply_is_elected": 1
+          }
+        ],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "13016489962143481858",
+        "nick_name": "金银",
+        "content": "不是应该把AI客服搭建好后，以api的方式接入各个平台的客服接待平台吗？比如微信客服",
+        "like_num": 0,
+        "create_time": 1785386238,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "广东"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "odZuCuBAWP_nSUOMrua3VOTdp0Wg",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "9069723498850549890",
+        "nick_name": "世睿",
+        "content": "AI客服还要有熔断机制，不然客户跟你从诗词歌赋谈到人生哲学",
+        "like_num": 0,
+        "create_time": 1783195618,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "福建"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "phacct_6603da051f12",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "14882098613063795827",
+        "nick_name": "huan666",
+        "content": "[强]",
+        "like_num": 0,
+        "create_time": 1782811886,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "北京"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "gh_f63b3d4bc57a",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "7655981566799118605",
+        "nick_name": "易市",
+        "content": "方言能不能识别",
+        "like_num": 0,
+        "create_time": 1782747252,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "山西"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "odZuCuK2UAyGof4eeqAHBHmbQr34",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "12414812305794007061",
+        "nick_name": "Nik",
+        "content": "请问这个客服系统后端.net8/10+前端vue3的版本有吗？",
+        "like_num": 0,
+        "create_time": 1781516449,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "江苏"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "odZuCuPXcbp3FQYX_D1bPLS7ItCA",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "1222441301253816376",
+        "nick_name": "爱体育",
+        "content": "微信小程序可以用不",
+        "like_num": 0,
+        "create_time": 1781239052,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "广东"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "odZuCuB69TWXEXgQvmOT76PdzTt4",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "3271395835388100614",
+        "nick_name": "丰成 -急事语音",
+        "content": "怎么搞",
+        "like_num": 0,
+        "create_time": 1781139828,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "云南"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "odZuCuOmtGc9lx33lt2Ugp8ZapXk",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "3209766675347931181",
+        "nick_name": "崇霖文化田忠星",
+        "content": "能在结合微信聊天记录导入，然后去学习个人销售的风格，去",
+        "like_num": 0,
+        "create_time": 1781139020,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "青海"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "odZuCuBLm4zJVWoozMP3vYudJuZ0",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      }
+    ],
+    "continue_flag": false,
+    "appmsgid": "2651772018",
+    "comment_id": "4555720872598290434",
+    "buffer": "GAkgADAA",
+    "has_more": false,
+    "debug_id": "286cfc54",
+    "debug_info": "gAAAAABqcH8OyHbopogcdHiLZ5-O-hunZMcLYT_tKqFx651m9p6c84PR9Hc4dQIT4NONEYvuUOFfGGlvFVObGbLPzjWmGl-0cu5oc8cboXFtd3I2F7uEXNLSnKMyoVeWs9sTtagonHMRvcbuxTeFliqMiQ0m1rypoUu8-Rg3PEh1aEonvLwomrR0AUyoT-ggsNJO31vPtgR25_WbRlir8sIrOLmGZnK-xDLKBXUye_l8YAcol0HH22XknnusZ3JTWDKN8NAQL8-Q1or7suGAg7GY7pvt-mL80g=="
+  }
+}

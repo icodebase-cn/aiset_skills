@@ -1,0 +1,517 @@
+{
+  "code": 200,
+  "request_id": "7cb71b80-372b-40d2-9499-5978258cdc2c",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 04:42:04",
+  "time_stamp": 1785757324,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Search-V2-API/fetch_search_api_v1_wechat_search_v2_fetch_search_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/7cb71b80-372b-40d2-9499-5978258cdc2c?sign=565cd6efc657f01c4b8783d015c82c51ddc00484bc02ce770b5ccaae74fcdd68",
+  "router": "/api/v1/wechat_search/v2/fetch_search",
+  "params": {
+    "keyword": "智能客服",
+    "business_type": "article",
+    "sort": "hot",
+    "publish_time": "half_year",
+    "offset": 0,
+    "cursor": null,
+    "raw": false
+  },
+  "data": {
+    "keyword": "智能客服",
+    "business_type": 2,
+    "total": 501,
+    "continue_flag": 1,
+    "offset": 20,
+    "cursor": "ZkejQgPRE076tAEOkQS_HEmPzkeNai6LBEw7VpsdSaV53TzZfgv9DG75w4KRhmgWO_zz4jc9meqaYejzZ4PK2n8VxvF5LFyBcZu2_pjBjQz44A1i5T5l9h9-JCImOCmrDRbUoWk1d_EkBVF1mJyjNGziI68mE7ipheo_U1e96DXggEryar6RyGJrRu6v1qarXp1zoW2pEDJ34Uqw9N04xhAeO8S0NPuG84gkE6A8L5d-hVBvPN6mwrRnGwQ-Jpe4rzjwOkjVKtuhAawPuBNEmditIuJNN5jQHGt558cQoEbFMKs8FMPYQLcQE5XzcgdMYnye_KCFHlqBIk0r08DF_qibdMbB5fRSiV1vMGu9YJlu6V5R5YBrtcqB-sMkuEK_dtH9bIUzDb6ZI5OKXrjwEvPJ2YPR7CK2oCrEgmp2TdvsVAwpSSvzJz1KMCN98X_qIJ9uV1Qti6s1WxoIRA0NoNoCOY4kKNo1vzurR0SmyWMihy1UCzIrFRWfdz7ceSGhwcaq-muSXxgo6NtFp58ivkdElgExttiGgvbbuCYTsAyAjkB60-OTzSRfuQprIOzQqlmzJw3RhKI6PBB5Zz3pEHMHG7vXc6sXNHK88DCdSx17rl60dLYwXHXGVUjIInH1hXT7eQJTdIljzSIdB6H-f8tf0DbvN0T-XDsOuVDm4r_3nyzZTuwMZ2Rk_Nd92Qvv_e1WHlGY2ZJancG3swWUhsjInV4irHXMnN53WW8NtL8ol6W0bBnVFTyAr_WkDNPQ6sX4Y7MqJ5al2hZfvICHii-J6_eVKDrbkT224Ey9eyKlIQ6P8TC2zoE5AMclO-YHdT9D1FewBIwFoKb8Vyc2sN5T24UchpNnJ96jvN0G-lATy-2IL2vWw5dWbi4ssSb9VrGgCG6vPUz47MJBcM5OD0yIkbwlOCZrzyJrSf6wjNoQFOn_lrNLB8NaoGDhDZ_Ge7uc_9YoRzUWS1Ctt3Pufcp-PB8e1xiyyjVBKW6FP2KX1hQv5MhAHh_JphJ489C_lQZ81Mop7dklGM8BgIyYsGe05dokHWm49KPK4zG2e3R-5XaHwVQhSn3_XIM0wLABQ0WO69NQLX5dKboktB5f-M6OkQY3KAXU3tMcgbYotWczUrM7KgguraMtNalsF7Exkn48PLVb9prHaHIMVFvtISizZiA08KXgW3rH4WUWAKOWP7d1v5lzXAuwc5OdzqmAx3w-yYx2BYLKRrxN9GWJsOFLhUBMyv0SLE5bHttNp8i18hy8tu64NrUyE20UE9Z2z-Ug2DcI",
+    "count": 20,
+    "items": [
+      {
+        "date": 1779859813,
+        "desc": "过去十年，<em class=\"highlight\">智能客服</em>的核心叙事是“降本增效”。企业采购AI客服系统，最先问的三个指标极其一致：响应速度、接待效率、人工成本削减比例。这套逻辑今天依然成立，但已经不完整了——因为三件事同时在变。",
+        "docID": "1309239920103475844",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzkxNzE5NzAwNA==&mid=2247502935&idx=1&sn=688b09dbb108bb35bd00091a5ace3c8e&chksm=c036a9d2f2ed246c76334ebe36fbbb883fa5a6356ae99ea0746a89cd23b0649af6ca1bb6d67c#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 2.9万",
+              "type": 2
+            }
+          ],
+          "title": "第一新声"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ojdz5P3scbTH7NjdkFBXzbWibU0qIKLfHlKYrZzHqW3rHJ3BQjKILSSw6LFPUsadolWWm0MHTUgGicf9HcDyvT36ib3eGWAd9bv6zAibtfgfbVE/0?wx_fmt=jpeg",
+        "timestamp": 1779859813,
+        "title": "<em class=\"highlight\">智能客服</em>的“增长进化论”：从“能回答”到“会经营”，一场价值逻辑的重构正在发生"
+      },
+      {
+        "date": 1778680800,
+        "desc": "AI-CS <em class=\"highlight\">智能客服</em>系统开源的 AI 客服系统：AI + 人工一体、可私有化部署、可配置、可观测。适合把“官网右下角客服小窗”与“客服工作台”一起落地的团队。",
+        "docID": "18232146362692514604",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=Mzk0ODI4NjUyNA==&mid=2247508508&idx=1&sn=9c2516782111b2d1a713b542e2a83597&chksm=c2a9714183af1b8b6ca18f44c9e5fcc7a3fd58e7999df002f50caf8f9f6be44de4a5fe5b3cdb#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1.8万",
+              "type": 2
+            }
+          ],
+          "title": "一飞开源"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/rvbNscYfLzb3LTIrrYMLuyoI8fvQsT8Hlc4gvPibSv3ibvich7OjsTNX1mkVe2eXobRvwXZJy8OsuOPMRhBxKKsCESsTa9ZHElicia62wzuJohTA/0?wx_fmt=jpeg",
+        "timestamp": 1778680800,
+        "title": "[开源]一个现代化的<em class=\"highlight\">智能客服</em>系统，AI + 人工一体、可私有化部署"
+      },
+      {
+        "date": 1781410853,
+        "desc": "",
+        "docID": "10201299912386223790",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzA4MDgyMDUyOQ==&mid=2659443057&idx=1&sn=0af1cc66118ab6887c8811b1d4f23930&chksm=850ff29db89be2aab41a8828e8159a9d1d522fda635d1be84652096981ce7c8b24a4316b09c8#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "2个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1.2万",
+              "type": 2
+            }
+          ],
+          "title": "南京公安"
+        },
+        "src_type": 49,
+        "thumbUrl": "http://mmecoa.qpic.cn/mmecoa_jpg/lsZg4QJ5vJVF4mibYaia1r50yEYlOuIhLb3S5lyiaksGMFDjVVj2kxHgWcH1HfvwYk6bgdy4TicwZTmQSZ38CbEHVnc4ux0QFm4nRO3KHjpbHJQ/0?wx_fmt=jpeg",
+        "timestamp": 1781410853,
+        "title": "“宁小i”来了！南京公安推出AI<em class=\"highlight\">智能客服</em>，办事更省心、更贴心！"
+      },
+      {
+        "date": 1781134395,
+        "desc": "如果你最近正想给网站补一套真正能用的<em class=\"highlight\">智能客服</em>，而不是只在页面角落里塞一个“能聊两句”的 AI 小窗，那 这个项目可以看看。它不是只做聊天，而是把网站客服入口、客服工作台、知识库问答、AI 和人工协同这几件事，一",
+        "docID": "9805542804697433567",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzA5NTU2NzIyMQ==&mid=2651772018&idx=1&sn=3a8ad81bf25f14a7f5eb33799f261fb0&chksm=8a93f6644b7243981d55740eb99bed381c801c5205580112a78ef9388a56a59bcd24c6711d33#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "2个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 8377",
+              "type": 2
+            }
+          ],
+          "title": "刘哥聊技术"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/E0RzbBvxVGL7NVexTjxC9h2K1icnkMTrgqufy5BymHmrRaNJZCtCRFQpm7KicEF157nE9gueGVmyf8vVF7KmscBPszDOjx89jZlJPTYnknicXo/0?wx_fmt=jpeg",
+        "timestamp": 1781134395,
+        "title": "开源|一款可私有化部署的 AI <em class=\"highlight\">智能客服</em>系统，支持客服小窗、知识库问答和人工协同"
+      },
+      {
+        "date": 1784517964,
+        "desc": "更值得一提的是，该<em class=\"highlight\">智能客服</em>具备持续学习与自我优化能力，可自动记录回答偏差并触发修正流程，随着业务知识更新动态迭代模型，确保服务品质始终与业务发展同步。",
+        "docID": "2708165683120156495",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MjM5NzI2MjU2Mw==&mid=2654747606&idx=1&sn=55c6f92701b23282494cb0623a6339b9&chksm=bcc9f73632679746720c1c993db7a3535ea3e143752e0ea6016eb02c7074ada604376996386e#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "14天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 7542",
+              "type": 2
+            }
+          ],
+          "title": "光大永明人寿"
+        },
+        "src_type": 49,
+        "thumbUrl": "http://mmecoa.qpic.cn/mmecoa_jpg/7kOwuwSqVtaouzmXwbCdQDgh2ARVSA6NKWI9QPdz9agLMnkYcRVMlP0fW4icQLYyVMWZp1OibGmwT5hEUQOfcWPYWXUHiawibibUXCNibzwWuGIcI/0?wx_fmt=jpeg",
+        "timestamp": 1784517964,
+        "title": "光大永明人寿<em class=\"highlight\">智能</em>文本<em class=\"highlight\">客服</em>上线开启智慧服务新篇章"
+      },
+      {
+        "date": 1785319840,
+        "desc": "<em class=\"highlight\">智能客服</em>时代留下的刻板印象，让AI客服需要花上更大的力气取得人们的信任。一个佐证是，面对AI客服的时候，很多人并不愿尝试沟通，第一反应就是“转人工”。",
+        "docID": "10106782219706178121",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzI3OTEwMDQwNw==&mid=2649969678&idx=1&sn=a2071d977d60535be81d53f13128d6e8&chksm=f2c174eae677d6fdd94407c13d0dcd04c177b2bc69a58614e6fcd82b1b200bd7e22d3799a994#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "5天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 7512",
+              "type": 2
+            }
+          ],
+          "title": "豹变"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/adLhxsJN4V0TE5CSibAtHrUmLqlgTQj5CyBHOh9Phg6xe7PPhjvAILWZq5DIDiaeEt4I3iaC211p27iadLwVPTrEm6om80BpgtDVrUwBvBLLgHQ/0?wx_fmt=jpeg",
+        "timestamp": 1785319840,
+        "title": "被骂了十年的<em class=\"highlight\">智能客服</em>，这次能听懂人话了吗？"
+      },
+      {
+        "date": 1773756959,
+        "desc": "今天跟大家分享一下用OpenClaw配合RAGFlow做<em class=\"highlight\">智能客服</em>的思路。因为OpenClaw接入企业微信很方便，只要在它后面挂一个RAG就可以了，而RAGFlow在RAG方面表现比较优秀，所以我就选择了它。",
+        "docID": "8319996299978646577",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MjM5MTk1ODE0MA==&mid=2648442728&idx=1&sn=c6f3778a687bcdf706c60ca1a41222e5&chksm=bfa1f7fcaa1cf6297537d4e538d2f1e4e0873f23df47d55602c5211cb5bc45d27882fdaeb672#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "5个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 6618",
+              "type": 2
+            }
+          ],
+          "title": "阿铭linux"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/hkrJA6aNHkicG3nv8XgPECNyMXXWxOXudeaT2uIP7SELNiaRfyEIZncw4XrbozY743Y1FCKr16yEH9ORR1IQKAUOwUwJHzWpKVS7BMGYsJubk/0?wx_fmt=jpeg",
+        "timestamp": 1773756959,
+        "title": "<em class=\"highlight\">智能客服</em>新玩法：OpenClaw + RAGFlow，效率直接飞起"
+      },
+      {
+        "date": 1778629472,
+        "desc": "最近我对自研的 AI <em class=\"highlight\">智能客服</em>系统做了一次比较彻底的架构重构——V4 版本。这次重构的核心变化是：从向量记忆驱动转向了状态机驱动。V4架构图：",
+        "docID": "17866694094086642541",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzcwMzMxMDQ2OA==&mid=2247483675&idx=1&sn=44dcafd49599c28d3eaf3991a8dbbe7a&chksm=f5408211d574be0d4afddf2b4c58aad530320ea53a5b19ab35be896d9d7d4f7999fcecabe945#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 4982",
+              "type": 2
+            }
+          ],
+          "title": "张三丰修炼AI"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/tib8rZ05XjUYoCEPR1jU9bjKdoUcQTz8YjjOjAk9YfPkLicck61lX4u18tOicTicsIZrX6XWG5K6nI7oZe5oDn19kMXb2rVWCHF4GePFsNKSaCw/0?wx_fmt=jpeg",
+        "timestamp": 1778629472,
+        "title": "Ai<em class=\"highlight\">智能客服</em>系统架构实现"
+      },
+      {
+        "date": 1784111400,
+        "desc": "二<em class=\"highlight\">智能客服</em> Agent 落地的必然性与挑战Agent <em class=\"highlight\">智能客服</em>的必然性传统结构存在上限：意图分类 + NER + 对话管理 + FAQ 召回 + 重排的流水线架构，无法处理多步骤任务，上下文衔接不畅。",
+        "docID": "11621005694525646142",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzkxNTE3ODU0NA==&mid=2247546029&idx=1&sn=bfd40c235e8c5bdbab9acac15aea8bcf&chksm=c047fbdb5bea7a622fc0c2348bfa551f1f81df91f5c963c2398fdb5f4fbdf6aee91fe5f14189#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "19天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 3712",
+              "type": 2
+            }
+          ],
+          "title": "得物技术"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/FMFU1P6sHHsMmm6eKffwv2656AsP16mHtjIRFy5lXte4FRClrqIO1IicrQ07n9k3JAWtxNSZk3kjAsobBowFl5Siatvue6bwomGLrQOuM2T9o/0?wx_fmt=jpeg",
+        "timestamp": 1784111400,
+        "title": "从\"机械应答\"到\"服务伙伴\"：得物高可控<em class=\"highlight\">智能客服</em>的 Agent 工程实践｜AICon 演讲整理"
+      },
+      {
+        "date": 1782914400,
+        "desc": "AI 驱动的<em class=\"highlight\">智能客服</em>呼叫中心系统，让每一通电话都被智慧对待SmartCall 是一套基于 AI 大模型 + Asterisk 通信引擎构建的新一代<em class=\"highlight\">智能客服</em>呼叫中心系统。",
+        "docID": "14274525414904988229",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=Mzk0ODI4NjUyNA==&mid=2247509167&idx=1&sn=97279d7600af5f3697e5c1674e944f2a&chksm=c2b0e43766567fb43d2e5bc116f7c40f5b2d5919057e8fe755c960d3063150c97d580e881633#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "1个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 2458",
+              "type": 2
+            }
+          ],
+          "title": "一飞开源"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/rvbNscYfLzZOrW9tRejleT7Vib754uOQcLuXxR6cOxQxaia7Mz2L0cNyvlRCvqk2EIlj6e39LOaibbeNibGauh6Id1qTPq1Xgde6G4Mebgamyvg/0?wx_fmt=jpeg",
+        "timestamp": 1782914400,
+        "title": "[开源]AI 驱动的<em class=\"highlight\">智能客服</em>呼叫中心系统，让每一通电话都被智慧对待"
+      },
+      {
+        "date": 1784066371,
+        "desc": "花了20万做的<em class=\"highlight\">智能客服</em>，8成问题没用到大模型客经AI实战派 | 2026年7月图1 80%的问题用关键词匹配就能解决，只有20%真正需要大模型有一个数字，我第一次算出来的时候以为自己算错了。",
+        "docID": "1232323001230267415",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzAxNDc1MDc3NQ==&mid=2647858635&idx=1&sn=20777453bdc5b8574ba714e951a57112&chksm=821eef91af17a5257772ad837316c1dc98c041a988c2c84c43c83e63c3ecf401da78672fc323#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "19天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 2368",
+              "type": 2
+            }
+          ],
+          "title": "客经AI实战派"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/zkrJPm0JTzAVHvIlmpFjzzNHnPsuauIqV4tJZpic26ws2bYZFdvjoJ0icAEXuxmdRtke56p57RlNcTgibJMqnXiasyruOvGh4CT8gR9ia2G4zficc/0?wx_fmt=jpeg",
+        "timestamp": 1784066371,
+        "title": "80%的AI客服回答可以用关键词匹配替代：花了20万做的<em class=\"highlight\">智能客服</em>，8成问题没用到大模型"
+      },
+      {
+        "date": 1774054800,
+        "desc": "具体而言，一是<em class=\"highlight\">智能客服</em>系统需要引入大语言模型和生成式人工智能进行优化升级，调整<em class=\"highlight\">智能客服</em>与人工客服的协作机制，以提升服务效率、重塑客户体验。",
+        "docID": "1767696564213468424",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzA5MjY4OTMzMw==&mid=2650345527&idx=2&sn=e1c8b0ec0a35dfd7e454ab9d17814bc5&chksm=891df183206cdc1a55f3d58648b56b3897f486a28dfc72aecf7830415d9f73ec119870adc576#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "5个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 2046",
+              "type": 2
+            }
+          ],
+          "title": "南开管理评论"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/FHIhx513gXVOR8ZZOYhWtfiawQFspwh2fF3PQyCKplX8ZGGMZIrp7Gz1KJRoTzX1fye5CjibT3Cc4pw5tN2ydqMp7Yv9jDYrFnkdwdvHFV0dA/0?wx_fmt=jpeg",
+        "timestamp": 1774054800,
+        "title": "研究分享 | “情绪价值”至上——<em class=\"highlight\">智能客服</em>在服务失败情境下的补救策略及其有效性研究"
+      },
+      {
+        "date": 1779406800,
+        "desc": "还在为<em class=\"highlight\">客服</em>成本高、响应慢、数据难复盘而头疼？今天给大家介绍一款超实用的AI<em class=\"highlight\">智能客服</em>系统，它把 AI <em class=\"highlight\">智能</em>应答和人工协作完美结合，支持私有化部署，功能全面还免费，不管是中小企业还是个人团队，都能轻松上手，快速搭",
+        "docID": "8534502503665256969",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzIzOTM2MzIyMQ==&mid=2247504002&idx=1&sn=8b78cf0b554eafc724c506ae32b65c51&chksm=e808f430dd931f68186dd7fab3eb1b4c1ae665793ba7ce8799ffaa2da27775ee17de55ca82ef#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1880",
+              "type": 2
+            }
+          ],
+          "title": "代码驿站"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/4KicvFfjdQTk5vgm1bGP4QOHpBrDKJukC81nshzI0g4RBOqUp3k9caFUiaYD3RzrrFSsjzxg74DbtsVKib37tNYV5WeDuqP2K6jJAEOibibqp1FU/0?wx_fmt=jpeg",
+        "timestamp": 1779406800,
+        "title": "100%可商用！下一代 AI <em class=\"highlight\">智能客服</em>系统，大模型 + RAG 知识库，直接夯爆了"
+      },
+      {
+        "date": 1778210503,
+        "desc": "最近我用一句话做了一个AI<em class=\"highlight\">智能客服</em>。小微智能体是我们团队研发的产品，平时在群里经常会遇到问题，所以我做了一个AI <em class=\"highlight\">智能客服</em>回答常见问题。它很好地解决了AI助手的幻觉问题，知道的就回答，不知道的就不回答，不会出",
+        "docID": "4412958026506687443",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=Mzg2MTYzNzM5OA==&mid=2247521961&idx=1&sn=90cfda7900145191fe032231619548b4&chksm=cf550d2d6889ada8f9ffe6e904c0754205cf4e05874103112dcf1e977a0a67b399e5a47e63ea#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1814",
+              "type": 2
+            }
+          ],
+          "title": "码个蛋"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/RWodr0jgXg4NiclfwUffVlwbDyRmZZqetoLvicvFbibLnP1cGBoJU1mt98stsydoicEs52stQCbXjhsNRU07ANqRMrvjjY05HMGQMcfziaeY9wz4/0?wx_fmt=jpeg",
+        "timestamp": 1778210503,
+        "title": "教你 3 分钟在微信上搭建 AI <em class=\"highlight\">智能客服</em>（无需编码）"
+      },
+      {
+        "date": 1783923840,
+        "desc": "还可以释放哪些价值？<em class=\"highlight\">智能客服</em>第三阶段，可以释放三类价值：业务价值、知识价值、人员价值赋能整个组织，让客服中心走向AI能力中台。一、业务价值：用客户之声反推业务优化",
+        "docID": "9604914807836149613",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzI5NTk2NDA1Mg==&mid=2247484041&idx=1&sn=25c717661271c7d9d891a329383a29eb&chksm=ed10027975571b3a25e762ddddf610f4fc252ed90cc4711443b8cf60dec48c822c087767ff9e#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "21天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1747",
+              "type": 2
+            }
+          ],
+          "title": "客户服务洞察"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/Hkc09ic6XA1byf22jJKjHv5QCZTnpGiayDQv2YeQqJXbDLqFPG964zRjaGtophhfjVXFbBREI5zhX7WxvRNicfFqzyw1tOtRGXVJABqzBZUZA4/0?wx_fmt=jpeg",
+        "timestamp": 1783923840,
+        "title": "<em class=\"highlight\">智能客服</em>落地路线图：第三阶段，赋能组织，让客服中心成为AI能力中台"
+      },
+      {
+        "date": 1785286186,
+        "desc": "打开微信 → 搜索并关注「杭州环北丝绸服装城」公众号 → 点击底部中间菜单「<em class=\"highlight\">智能客服</em>」2、慧园区：打开慧园区 → 首页功能 →「<em class=\"highlight\">智能客服</em>」3、二维码：长按识别或扫描下方二维码即可打开",
+        "docID": "15889670113933357305",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzU0NzQ4ODAwOA==&mid=2247498324&idx=1&sn=183719df300aad07cb6683a32b471ae8&chksm=fa8231ce501505186de86008d042512418ac317b19585a415f3c3a244f5f1fef8ab281cce229#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "5天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1556",
+              "type": 2
+            }
+          ],
+          "title": "杭州环北丝绸服装城"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/UJFW21X6ibCYSCoAJUFQrq0BqHhtLwtzgRaVe8gD3Gh7VI5vDmUhbMYCotmzkQnicdvDibn3xiaicgypk3lWmO7nHibLA9Tp51W4Fj6wpSicohibVKM/0?wx_fmt=jpeg",
+        "timestamp": 1785286186,
+        "title": "杭州环北<em class=\"highlight\">智能客服</em>上线啦！24 小时在线，问啥都方便！"
+      },
+      {
+        "date": 1772881320,
+        "desc": "以下为全文 近日，光大银行分享了在<em class=\"highlight\">智能客服</em>领域的大模型应用实践。针对远程银行客服全链路服务场景，该行依托大小模型协同，完成了从通话前、通话中到通话后的全流程智能化升级。",
+        "docID": "7292726638928016797",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzIxMDIwODM2MA==&mid=2653933810&idx=1&sn=87f977cc93cf916ad77541d05965bf8c&chksm=8d8c99e250af994bc2369e605b58925ffd083c04ba68a94e8f8579f4775cc50faaadca3c30b2#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "5个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1459",
+              "type": 2
+            }
+          ],
+          "title": "智探AI应用"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/QYjQMklF5V3Ghvf5FEoKiccukibMpkX9mcJIaljkoKVa1K7gAWzGiaHVmGesryZlK3mBJq716OGTUKt74Zy94mqag/0?wx_fmt=jpeg",
+        "timestamp": 1772881320,
+        "title": "光大银行大模型赋能<em class=\"highlight\">智能客服</em>，填单时间已缩短13秒"
+      },
+      {
+        "date": 1783989147,
+        "desc": "在流程节点上，它支持语音播放、语音识别收听、DTMF 收号、意图识别、<em class=\"highlight\">智能</em>体对话、条件分支、信息提取、HTTP 服务调用、脚本执行、转接人工、子流程调用、变量赋值、挂断等类型。",
+        "docID": "1647890891284449568",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzY5MDM0NTg2Ng==&mid=2247484105&idx=1&sn=9bf33219adbe794525154c790b3cc3cd&chksm=f269b459c1597cdb1765761a02dda33ab568d94865a5d35fe23d64b1504ac2fda00eced87912#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "20天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1403",
+              "type": 2
+            }
+          ],
+          "title": "牛流刘"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/7Ol08G2eg5qLbup9zFq5G6GicJbbZF3r93eic2diapvKMBMA6D8XsEpvz4JILH4gibqXMPytlcsniaLk9uOicVfGfvXicypgX245qHibhl8gK2Ooo0Y/0?wx_fmt=jpeg",
+        "timestamp": 1783989147,
+        "title": "SmartCall：基于 AI 大模型的电话<em class=\"highlight\">智能客服</em>呼叫中心"
+      },
+      {
+        "date": 1780660800,
+        "desc": "02 在实际项目里，<em class=\"highlight\">智能客服</em>是一条服务链路 在一个电商服务平台项目中，我们也看到过类似需求。客户希望减少重复咨询对人工座席的占用，同时扩大夜间服务覆盖范围。",
+        "docID": "8456001246377819158",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MjM5NzAwNDI4Mg==&mid=2652213269&idx=1&sn=b1331112572558efcd74969f858ed683&chksm=bc278c6d4d5a325855f7108bb95956a3e000531e97feba0f1f8be529ceb03f58cd63aa237955#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "2个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1296",
+              "type": 2
+            }
+          ],
+          "title": "七牛云"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ziaJNtd5NmTElMIxEfq6Ux5EKPL7ibJQjkXu7mwF07G5bmSaY939o2ah2gHeBHPxDibNg0BQmZxAQgcUMyndMjaoQLZUeicCb0YSFpCX5j1w4ic0/0?wx_fmt=jpeg",
+        "timestamp": 1780660800,
+        "title": "AI <em class=\"highlight\">客服</em>，开始从售后走向成交"
+      },
+      {
+        "date": 1779440374,
+        "desc": "中兴终端AI<em class=\"highlight\">智能客服</em>大家好，我是智能小兴！中兴终端AI<em class=\"highlight\">智能客服</em>已陪伴大家整整一年啦~上线以来我们持续优化AI模型与服务流程，支持设备智能识别、账号统一管理，",
+        "docID": "17701760086580101588",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MjM5OTc5NjUxMw==&mid=2653390537&idx=1&sn=2b7200e2eaaab97020ce286f36b4f342&chksm=bd568317d15ff63e9b01a732f03cb8c761a1a415e81ead0a00efcfb292c32160352d4ac2bb12#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1161",
+              "type": 2
+            }
+          ],
+          "title": "中兴终端客服"
+        },
+        "src_type": 49,
+        "thumbUrl": "http://mmecoa.qpic.cn/mmecoa_jpg/0otI706xCFMntUQ8AeNNgucCOHQibl0XIBEULjhS7oIibJskibdic8f9rFGnzGb86ibNeerhNLAFpfucEntmics7BzibLlrEibg8cpuWtoNT84wzfu4/0?wx_fmt=jpeg",
+        "timestamp": 1779440374,
+        "title": "中兴终端AI<em class=\"highlight\">智能客服</em>功能迭代优化升级"
+      }
+    ],
+    "debug_id": "52e7ab6c",
+    "debug_info": "gAAAAABqcH6MK2t1mDTeyeGdUFqbB1eG-whoq-if6nUNstVK27_fWBFHdxRVdi7rKlDRgYXAO56U0WDlWOJG5peWj310SexiY7z5vYpiy--V7JNvmN4TICR3SHjx6qBhisQ831tiI3k_k4hadYOBlsSEp3Uk1uBpm0-uwWny3m8O1ItjljBa5ZZYFmJleuvPkWb4LhANiP0Boc83kWaxhnuq7ZAw2rBvYas02369Qs_tX194duqionwBnNj-FjH3Vr_NzftIVA8k"
+  }
+}

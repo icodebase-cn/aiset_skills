@@ -1,0 +1,5 @@
+interface:
+  display_name: "AISet WeChat Article Detail"
+  short_description: "AI千集公众号文章正文与元数据"
+  default_prompt: "Use the skill_execute tool with skill_name 'aiset-wechat-mp' and args starting with '--sub-skill wechat-article-detail' to fetch metadata and body text for this WeChat article. Do not output Python code or fabricate results."
+

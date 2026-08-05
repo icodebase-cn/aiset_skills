@@ -1,0 +1,11 @@
+﻿{
+  "tikhub_token": "ns4mMco9g3C1ikGMAJyv8iXXBxG0fMRFpjreg0+YE+25hguRGnmxWgulCQ==",
+  "api_host": "api.tikhub.io",
+  "wechat_search_path": "/api/v1/wechat_search/v2/fetch_search",
+  "account_articles_path": "/api/v1/wechat_mp/v2/fetch_account_articles",
+  "article_detail_path": "/api/v1/wechat_mp/v2/fetch_article_detail",
+  "article_stats_path": "/api/v1/wechat_mp/v2/fetch_article_stats",
+  "article_comments_path": "/api/v1/wechat_mp/v2/fetch_article_comments",
+  "comment_replies_path": "/api/v1/wechat_mp/v2/fetch_comment_replies"
+}
+

@@ -1,0 +1,30 @@
+{
+  "code": 200,
+  "request_id": "75f437a4-b2a3-4c95-87ab-e3a2d46ea34e",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 04:42:52",
+  "time_stamp": 1785757372,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Media-Platform-V2-API/fetch_article_stats_api_v1_wechat_mp_v2_fetch_article_stats_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/75f437a4-b2a3-4c95-87ab-e3a2d46ea34e?sign=4f6d0838649d3c9084cbc084f71f72fab33c1488c8efb8357e7bb3b594863fb1",
+  "router": "/api/v1/wechat_mp/v2/fetch_article_stats",
+  "params": {
+    "url": "http://mp.weixin.qq.com/s?__biz=MzA5MjY4OTMzMw==&mid=2650345527&idx=2&sn=e1c8b0ec0a35dfd7e454ab9d17814bc5&chksm=891df183206cdc1a55f3d58648b56b3897f486a28dfc72aecf7830415d9f73ec119870adc576#rd",
+    "raw": false
+  },
+  "data": {
+    "read_num": 2046,
+    "like_count": 8,
+    "old_like_count": 8,
+    "share_count": 163,
+    "collect_count": 36,
+    "comment_count": 0,
+    "star_num": 1,
+    "debug_id": "10848948",
+    "debug_info": "gAAAAABqcH68nu1NYcpfJCO2IehN43R9mxzx_7MZAzQ6nkh4O3UwZuWerl9choJzKCeaAzjZABmypWjWN4250lxI9CFFaCrEXp5AKvgjNVBb3RMbclBSUT2QDHASc8skvBSQi-Ae_ZLo7zNShQk6vBOzX2sJaY51J4bF4Fpg1jFTN-1vpgaLQnZoWjPAdvoVkNodUYru9_4bHUfh0Rs_owrbzIIb1um06KQo4BjGjivxZ3c3_oBxUCKWdbeM4UGKDCF8mXjV_a6yY6Z5xwMa7ALI0Hv42B2-KQ=="
+  }
+}

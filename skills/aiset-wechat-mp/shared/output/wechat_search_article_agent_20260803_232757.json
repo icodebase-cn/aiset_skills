@@ -1,0 +1,58 @@
+{
+  "code": 200,
+  "request_id": "fd103628-e653-4a82-a0f9-595019f74cba",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 08:27:58",
+  "time_stamp": 1785770878,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Search-V2-API/fetch_search_api_v1_wechat_search_v2_fetch_search_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/fd103628-e653-4a82-a0f9-595019f74cba?sign=8412429b531ce4b9d27b470d70a49ff34abc0cd6489d8e6552a75d6d8ace3abf",
+  "router": "/api/v1/wechat_search/v2/fetch_search",
+  "params": {
+    "keyword": "agent",
+    "business_type": "article",
+    "sort": "default",
+    "publish_time": "all",
+    "offset": 0,
+    "cursor": null,
+    "raw": true
+  },
+  "data": {
+    "keyword": "agent",
+    "business_type": 2,
+    "results": {
+      "continueFlag": 0,
+      "data": null,
+      "direction": 2,
+      "enableQuestionClosely": false,
+      "forbidRefreshLocation": true,
+      "isAutoPlayVideo": 1,
+      "isBoxCardStyle": 1,
+      "isDivide": 0,
+      "isHomePage": 0,
+      "lang": "zh_CN",
+      "noMoreData": {
+        "allResult": "全部结果",
+        "guideText": "你可尝试更换搜索词",
+        "iconUrl": "https://res.wx.qq.com/a/fed_upload/783850d0-11e5-4928-b8b2-3b99da620597/icons_outlined_search.svg",
+        "noMoreWording": "暂无相关结果"
+      },
+      "nomoreText": "没有更多的搜索结果",
+      "offset": 20,
+      "pageNumber": 0,
+      "query": "agent",
+      "resultType": 0,
+      "ret": 0,
+      "timeStamp": 1785770877
+    },
+    "continue_flag": 0,
+    "offset": 20,
+    "cursor": "n56HfvteeT1S7P_85cyASPyqZM8iQDwTcNL5bZ4KYnaldpcXjS2TEvox8ffMJSH4VEmTPokISHZD7zfmD-K2DhZd0zDmtH7d5YrOnyAvQRtZ3eCCunGrL6ZInSuPrJytn_OQ7w9XtLktoCY2dmgVfaY0w42EAEfI8FXZSAtonA6i2rtETgOL0xZ87hFRmvnPImtKOJsbrLdb3GgTloYEm1vnEyHiuqlXwUyhSOL7dV3Nmk9a6N8ygPZWHojtCLrwZchfSAYMSwQ82wUO57bAnEJPsNly9B8VqPVU8qizh7AkW81jVzxAu91NK1JQeAh271r9t2VTBwtxljDsiucEW_tPE4cxkG5MAdfOgBmq3TId5WrOrQ3ga3isEPrUtXuaN1QPRbi6SxpDX8slmukRjOLagrUFHLNiPLhtHcyaJtmbpA==",
+    "debug_id": "4946645d",
+    "debug_info": "gAAAAABqcLN-FLNgC72z4WmPr7HxWdznR-v_gPoSQk9ZULLPfIbN0_sZGCpq7fRbvJJVmrfsuQSqePizxW1KpjeRP-5KVpJtV1-nI92bILJv-20RoV0jGLfQ_GCd9EflrB-ghm-AbDM_a3P6Je9ahZafxYDAZDipJ6zwZU_gyfjvyeNDE2xcwQSEKJWr8B7pxRYOl5OYVz-FkGV77_PQHzSQNx5uvSLcsq24IlJDbYXpU8vR9stVyCJHM9ejd-N5HxK0W4EebKKE"
+  }
+}

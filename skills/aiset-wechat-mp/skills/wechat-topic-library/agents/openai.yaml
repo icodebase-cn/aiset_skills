@@ -1,0 +1,5 @@
+﻿interface:
+  display_name: "AISet WeChat Topic Library"
+  short_description: "AI千集公众号选题库与爆款样本分析"
+  default_prompt: "Use the skill_execute tool with skill_name 'aiset-wechat-mp' and args starting with '--sub-skill wechat-topic-library' to build a AI千集 branded WeChat topic library. Do not output Python code or fabricate results."
+

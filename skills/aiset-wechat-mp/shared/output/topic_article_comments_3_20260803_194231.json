@@ -1,0 +1,363 @@
+{
+  "code": 200,
+  "request_id": "42e21fe7-ecc7-498f-ba1c-b957c7e2e208",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 04:44:29",
+  "time_stamp": 1785757469,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Media-Platform-V2-API/fetch_article_comments_api_v1_wechat_mp_v2_fetch_article_comments_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/42e21fe7-ecc7-498f-ba1c-b957c7e2e208?sign=93455b9e127a7131992b8cb7dab5843bd25a15579ac7821585d4dc3f7a4a9318",
+  "router": "/api/v1/wechat_mp/v2/fetch_article_comments",
+  "params": {
+    "url": "http://mp.weixin.qq.com/s?__biz=MzcwMzMxMDQ2OA==&mid=2247483675&idx=1&sn=44dcafd49599c28d3eaf3991a8dbbe7a&chksm=f5408211d574be0d4afddf2b4c58aad530320ea53a5b19ab35be896d9d7d4f7999fcecabe945#rd",
+    "buffer": "",
+    "raw": false
+  },
+  "data": {
+    "elected_total": 14,
+    "total_count": 17,
+    "comments": [
+      {
+        "content_id": "8708026298351484936",
+        "nick_name": "为祖国添砖java",
+        "content": "既然大部分流程已经由规则控制，是否可以考虑更进一步，用一种显式的工作流来定义整个对话过程？比如把高频场景（查物流、改地址等）写成固定的步骤模板，配合意图识别按需调用 RAG。这样或许能让流程更透明、维护更简单，同时在许多场景下进一步减少 token 消耗。只是提供一个不同的视角，很期待继续向您学习。",
+        "like_num": 7,
+        "create_time": 1780363807,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "浙江"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83KM-XyMERvrGykM3_LueXvI",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "10441166952293466119",
+        "nick_name": "李玮",
+        "content": "感觉正则抽取实体可能有准确率的问题",
+        "like_num": 2,
+        "create_time": 1780271409,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "广东"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83DobYO0FfytUgfAUqjFEiWA",
+        "reply_total": 1,
+        "replies": [
+          {
+            "reply_id": 1,
+            "nick_name": "为祖国添砖java",
+            "content": "感觉设置的无法概括全所有情况，导致链路丢失",
+            "create_time": 1780362499,
+            "ip_wording": {
+              "city_id": "",
+              "city_name": "",
+              "country_id": "156",
+              "country_name": "中国",
+              "province_id": "",
+              "province_name": "浙江"
+            },
+            "identity_name": "ohAi83KM-XyMERvrGykM3_LueXvI",
+            "from_ai": false,
+            "reply_is_elected": 1
+          }
+        ],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "9880767706934804532",
+        "nick_name": "01星河",
+        "content": "<a class=\"js_mention_entry wx_at_link\" data-biz=\"Mzk0NzY4MjM5MA==\" data-servicetype=\"0\" data-username=\"gh_63f7f08149c4\" href=\"\">@元宝</a>元宝，请帮我实现这套系统，加油[加油]",
+        "like_num": 1,
+        "create_time": 1780314268,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "广东"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "gh_ff841c0416a6",
+        "reply_total": 2,
+        "replies": [
+          {
+            "reply_id": 2,
+            "nick_name": "未来可期丶",
+            "content": "6666 你要累死他[捂脸]",
+            "create_time": 1780618699,
+            "ip_wording": {
+              "city_id": "",
+              "city_name": "",
+              "country_id": "156",
+              "country_name": "中国",
+              "province_id": "",
+              "province_name": "河南"
+            },
+            "identity_name": "ohAi83DXrwShH8X87OsSEuz51cLc",
+            "from_ai": false,
+            "reply_is_elected": 1
+          }
+        ],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "17253149752795594865",
+        "nick_name": "飞",
+        "content": "求",
+        "like_num": 0,
+        "create_time": 1782405756,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "浙江"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83MoEq3KkjPA5cAIRiUieY1I",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "20332181905735800",
+        "nick_name": "碧海蓝天",
+        "content": "可以交流一下吗？",
+        "like_num": 0,
+        "create_time": 1780525882,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "山东"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83E1hACz5utdQ-pOXa8mlliE",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "12725858312726250055",
+        "nick_name": "🦀",
+        "content": "老哥，有源码可以参考下么？",
+        "like_num": 0,
+        "create_time": 1780478932,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "广东"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83APwRUhQ_8N2AGclLPM_qNI",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "1852089863399014814",
+        "nick_name": "wl",
+        "content": "大模型只要够快够便宜，你这些规则状态都不需要了。另外，关键知识库可以借助llm wiki",
+        "like_num": 0,
+        "create_time": 1780461065,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "天津"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83JXNVOl5IiHLYri2FuS-jl8",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "2107615936197427210",
+        "nick_name": "蒋明",
+        "content": "应该所有都让llm决策，复杂对话，规则一定失效[呲牙]",
+        "like_num": 0,
+        "create_time": 1780382345,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "浙江"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83Lha5kx_KyUtTYrEQKH_uos",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "1331881277023846451",
+        "nick_name": "炯古",
+        "content": "我也在写，正则和本地来分析，虽然省成本，但是还是有局限性的，错误机会很大",
+        "like_num": 0,
+        "create_time": 1780369233,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "福建"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "v2_060000231003b20faec8c7e68e1ecbd6ce07ee31b0773c3bac3fab41d2ab2335f82b0a8a6867@finder",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "3609392577419149314",
+        "nick_name": "风",
+        "content": "有源码嘛？",
+        "like_num": 0,
+        "create_time": 1780323544,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "江苏"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83NwppvUVBWp2atWzTZUAgj8",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "1931781693086105609",
+        "nick_name": "平凡",
+        "content": "同问，有代码分享吗？",
+        "like_num": 0,
+        "create_time": 1780317547,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "北京"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83IjcFbUJaMvaH6eZ7u5Lq-M",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "8611738732212519056",
+        "nick_name": "Kojiro",
+        "content": "源代码有吗，已经关注",
+        "like_num": 0,
+        "create_time": 1780236348,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "北京"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83O7TslLSTPcfIuUryNWWtO0",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "2577437538213953577",
+        "nick_name": "星期日不上发条",
+        "content": "请问有代码地址分享？",
+        "like_num": 0,
+        "create_time": 1778859583,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "新疆"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83M6eZ_LsVU8k4okxVw5OHAQ",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      },
+      {
+        "content_id": "1016953315440722585",
+        "nick_name": "Sam",
+        "content": "请问有代码地址分享？",
+        "like_num": 0,
+        "create_time": 1778841489,
+        "ip_wording": {
+          "city_id": "",
+          "city_name": "",
+          "country_id": "156",
+          "country_name": "中国",
+          "province_id": "",
+          "province_name": "上海"
+        },
+        "is_elected": 1,
+        "is_top": 0,
+        "identity_name": "ohAi83IsUFyBLNH4KyykTK500iDY",
+        "reply_total": 0,
+        "replies": [],
+        "bucket": "elected_comment"
+      }
+    ],
+    "continue_flag": false,
+    "appmsgid": "2247483675",
+    "comment_id": "4513695236468080641",
+    "buffer": "GA4gADAA",
+    "has_more": false,
+    "debug_id": "214cb891",
+    "debug_info": "gAAAAABqcH8dDBAR3JyEj3eLlQiJ3HpT8EFNTEIGX_bDrxAS7mif6O00loJb6wJwEvLPe8pmtz3v_1HkDrlGu6tpRvUS_TY7lCLWkzz-BAe1I3SUbGu3aOk8974GCq_l0HURIKKhOJFRUGdcVMTlOWI-N8AcQhYT_H7QqpQ468tq4_TXUKahiCkKdf_hBp5y3MtJcp9IEZTHuqFXcpucDXKRjdEl4h5boXPc0kghdYSf4bF_mWwBP7ET9vJFSXo1nuwSgCZkIjn6RB5BpEGqmn-2X7gyc3ySFw=="
+  }
+}

@@ -1,0 +1,517 @@
+{
+  "code": 200,
+  "request_id": "b82c0e06-799e-4bcd-bfed-46c8ef34a498",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+  "time": "2026-08-03 09:10:59",
+  "time_stamp": 1785773459,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/WeChat-Search-V2-API/fetch_search_api_v1_wechat_search_v2_fetch_search_post",
+  "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+  "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+  "cache_url": "https://cache.tikhub.io/api/v1/cache/public/b82c0e06-799e-4bcd-bfed-46c8ef34a498?sign=40336c6508669e8738a715589619ecf294e5cc9d56350f80237967690a2b324c",
+  "router": "/api/v1/wechat_search/v2/fetch_search",
+  "params": {
+    "keyword": "agent",
+    "business_type": "article",
+    "sort": "hot",
+    "publish_time": "half_year",
+    "offset": 0,
+    "cursor": null,
+    "raw": false
+  },
+  "data": {
+    "keyword": "agent",
+    "business_type": 2,
+    "total": 505,
+    "continue_flag": 1,
+    "offset": 20,
+    "cursor": "D36-KP096NTrFYSkWhQhCvYANxnut1GFRKClCIMR_s2AmSZTqGRU68h6A9GykaNqiXo3Mh4KsGFalBynTfzYNtVfFKYG0gxLBCC2jtStA8pTHO7B1AJUSR5I4gD4ZFejjeBr4YYALmJrhAih4L4AQb0P9K2Jpj5PtC4_ZbJA5RCMpICn19PgQROVV66Q6ZBA0k7UMsDZn8JJOEZj2yWdgffXCwut8QA__wNkInwJebc7nQk6on1D7tVVKCJeAxG67xvnxHJV_z7H2Ig2eVwsaYEtY-HYmIdwQS6RlzXhLsmSmfzKUO3zHHh2pVeYgR0KIewf0wJhzogFTI-2J8NnJ5CZ1HEOZIqc4sZ_3LVG5V-VdaZt1Zknqzkx7BixiwkD-KafTeCYTYyq61tK-qiOG8WEE1BrdJqKYbSnyscxpUPoWSZShGspuMHq0K8hDC_3b9a4-KGs3H8Dnpyt1O0QQUdjRCZj6w6i1K2No6XoeTUnST0w027FGG605L2U_uANf_KykQxMpR56vzwcYus0OETGArnvcA21DAS90k8XguMZMg01RswZr8C70EsIgDA7z8ZQUx_nBt5wjY_fqlJmLEj5-1PdVZJoitiCCN3Gucn2GO6irtHAVqFzcEg0uVJ_ou4i4MNi8Gkq7NkHmv-5YMoe0iY6roeKIoTr4enahaNOEtEioCABozDEtOhOeePDT6WDBPbbQoS-MsxWideTlncOih8RbRNuHBkIdtNXlbsDo6j1rAR4dnYtX4wbYlwbPb0bdSB-84RaZIj6kWbIo2NO7SLhIZQZyrCg5umPHkmScA0e9dLHodSHAIQtl0CX1f0Cn2nSz46WsTdQnwTyXzyDbCWO84kz7J339aB5HuYY6m3nwGVcjuiUw_p6RV98Dy8STjWgHRTIy36m0LzPrDhqPfUjqCpaEEuQvjaM0-Tweyg9nEMZn199r4idad2k8R3kdPp_coc-nBgdTpl7ialCvoiMi2fO3ED5L4YrhGwTrr2evvCnPBu5UaHjbeN2eFwOzS5zfH5BFNQQt7stdBmo_KSSaaYPASgGwS8rM7cvODNkKtwlLMektwHNpFQInpCHG91ukKZBX9hvo-L57KbpJmAK_zb034u42NZjxqctwP7ojuEEffpidTCOjzaot54bgWlKkR8H961xlBpLeRLp2ADktnaiV1IqVtHxOuw3Dh3Hb8_rgJYkLEVJcw8hemaGza8CPZkf3Ms4IkLQp6ORCasx2_bvsFQlGPLfBWU=",
+    "count": 20,
+    "items": [
+      {
+        "date": 1779066600,
+        "desc": "<em class=\"highlight\">Agent</em>的记忆通常拆成两层：第一层是短期记忆，用于当前会话，用截断对话或者总结摘要的方式去控制prompt长度，同时需要保持语义连贯。第二层是长期记忆，用于跨会话场景，用向量召回最相关的历史信息，再按需放回上下文",
+        "docID": "3066975994537894329",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&mid=2247483912&idx=1&sn=b714392c1015abe0a4d9fc27b3ac411e&chksm=c3b70ba90c990bc476867cfc05c67488e82b23272243b8c6c1d7b8e0ed2631a3884e4d63a79a#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 10万+",
+              "type": 2
+            }
+          ],
+          "title": "AgentGuide"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/nkicicwORVWmeeCrf0EDB719AwnHtCK0rndRFkw7KatR8fjrtWyYqTyAXStzGjox9LYYDHtjI5qXMen9x8PlQd7W0veTzM0K9mcf4F01lIPg8/0?wx_fmt=jpeg",
+        "timestamp": 1779066600,
+        "title": "一篇文章讲清楚 AI <em class=\"highlight\">Agent</em> 的核心概念：从 Token、Skill、RAG 到 MCP、SDD 和 Harness 工程"
+      },
+      {
+        "date": 1778321530,
+        "desc": "1. 账号运营 <em class=\"highlight\">Agent</em>在各种内容运营场景中，平台型 <em class=\"highlight\">Agent</em> 可以完成选题分析、内容生成与策略规划，但真正的业务闭环往往止步于“生成完成”。接入 Mobile Use <em class=\"highlight\">Agent</em> 后，<em class=\"highlight\">Agent</em> 可以进一步完成发布动作，形成从内容生产到内容分发的",
+        "docID": "2525230637243609924",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzkwNTIwNzc3OQ==&mid=2247501203&idx=1&sn=be91fb7e4c566b170670122f0283875d&chksm=c1e587d6bcb36dc165545191a944268fde2135fa1f57f5cca2d275c3bde2a4d716a95c2aaa9b#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1.7万",
+              "type": 2
+            }
+          ],
+          "title": "火山引擎Agent社区"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/YrzTc98J7vDNRugL9ibJnpEBajNgxw7biaibKJ6icibXDfEvyuS0H2KS94QfEuoGYbYj55KqRMRaY6yONVGpUedHUhIyhf13E5BSicXuN9Zxl9d1E/0?wx_fmt=jpeg",
+        "timestamp": 1778321530,
+        "title": "当 <em class=\"highlight\">Agent</em> 真的开始“动手”：Mobile Use <em class=\"highlight\">Agent</em> 如何补齐平台型 <em class=\"highlight\">Agent</em> 的移动端执行闭环"
+      },
+      {
+        "date": 1782005281,
+        "desc": "在深入每一层之前，先看整体结构。一个完整的 <em class=\"highlight\">Agent</em> 系统从上到下分为：层级名称核心问题类比第 1 层感知（Perception）<em class=\"highlight\">Agent</em> 如何理解输入？人的眼睛和耳朵",
+        "docID": "144780977081988070",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzA5NjkzMjAzOA==&mid=2247483925&idx=1&sn=7ef6776a9ac8b5c71931fbd0fb80aba5&chksm=917b4d57fed14a5b12aa0e3799f4b20ae74a8c190a76fc47174bb4c5b9c61e91fb5bd30aa470#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "2个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 7239",
+              "type": 2
+            }
+          ],
+          "title": "ThinkingAgent"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/sgapT9kohVCwgbmsibUvP33KoPbXqay0a7LKBMMNwURb0qkWMiaXLicdSTtCx6b8OWBpWWRVAI7sY1FwCx0RdmenTKEaVqo1kdXYZRbwkSAnUY/0?wx_fmt=jpeg",
+        "timestamp": 1782005281,
+        "title": "<em class=\"highlight\">Agent</em>的6层架构：感知、规划、工具、记忆、执行、反馈"
+      },
+      {
+        "date": 1777885380,
+        "desc": "当 LLM <em class=\"highlight\">Agent</em> 不再只是被人类标注数据训练出来，而是能够主动探索、获得反馈、更新策略、积累经验时，我们应该如何理解它的“自进化”？图1：Self-Evolving Agents 代表性工作发展趋势",
+        "docID": "6914454086194666637",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=Mzk0MTYzMzMxMA==&mid=2247507127&idx=1&sn=95860c367d5a4b81c2148325d6e9a0ea&chksm=c34e99195ba44e9f32f0aacd6c426d3e5d3eff547e2c200d972fa918cf598249dea5614fe2dc#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 5049",
+              "type": 2
+            }
+          ],
+          "title": "PaperAgent"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/5gibgibpTuuwBLbEKOOkZff6PmqiaMANVdVrFzGrxO7vNaLSdzpcQXJ9FFNJTuUp6LoxNWC4kiamF4oCbDlia22sobXORYUwZeLic9J1icMlV3hQ9k/0?wx_fmt=jpeg",
+        "timestamp": 1777885380,
+        "title": "一篇不错的自进化Agents最新系统性综述"
+      },
+      {
+        "date": 1775642400,
+        "desc": "（有道词典“<em class=\"highlight\">Agent</em>”注释）<em class=\"highlight\">Agent</em> 源自拉丁语\"agere\"，意思就是\"to do\"（做、行动）。加上后缀\"-ent\"，就变成了“执行动作的人或物”。15世纪时，英语正式收编了这个词，但给它安排了一个更精准的岗位：代理人，是替别人办事的中",
+        "docID": "9536281897831631554",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MjM5MTAxNjUyMA==&mid=2654886454&idx=1&sn=d12f390a91ad3035ec134bb7755128f9&chksm=bc3bea30e3120b5008462f8065ad1a9ebc943e5f922443ef157737153e9374d3afe4f1bf4975#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "4个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 3402",
+              "type": 2
+            }
+          ],
+          "title": "有道词典"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/8j03NicYGStkGJayRZWwQ2YVCR9EnJFCmGsL0eOQJVxUTeSpkE9AjHM0tvHQsMxUlwlbMvPtWb0KBygK2bQ2KPAKkn5pGtZCTvnsFiatgwmG4/0?wx_fmt=jpeg",
+        "timestamp": 1775642400,
+        "title": "今日热词：<em class=\"highlight\">Agent</em>"
+      },
+      {
+        "date": 1784524582,
+        "desc": "核心定义：<em class=\"highlight\">Agent</em> = （θ， Σ），一个公式定江山综述的第一块基石是给出现代<em class=\"highlight\">agent</em>的系统级抽象。在时刻 t：A_t = （θ_t， Σ_t），其中 Σ_t = （p_t， m_t， T_t， g_t）Figure 5：形式化框架下的FM-based <em class=\"highlight\">Agent</em>结构示意图",
+        "docID": "9277757128141967076",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=Mzk0MTYzMzMxMA==&mid=2247509224&idx=1&sn=cefa6d4ea889fb8212fe2bb7e2955daf&chksm=c364aa32e1ff092f975c3074f971bf45038151d9ba2eaaff702d43f9ddcefacb63391f5928c5#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "14天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 2714",
+              "type": 2
+            }
+          ],
+          "title": "PaperAgent"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/5gibgibpTuuwB5WR5yLgGicKG6q5ZsEzicMFHufeknMibuAU382UnMib7OJgG4wqicS4EYs1vG9NyxB56cibf9Krx0Y67oMp1pjxyUQp2ia4nnW1Qia1U/0?wx_fmt=jpeg",
+        "timestamp": 1784524582,
+        "title": "生成式AI之父：自进化<em class=\"highlight\">Agent</em>系统全面复盘"
+      },
+      {
+        "date": 1770517080,
+        "desc": "<em class=\"highlight\">Agent</em> 是什么？<em class=\"highlight\">Agent</em> 不是 Siri 的升级版，也不是 ChatGPT 的变体，而是一种“自主智能体”。它能感知环境、分析目标、自主决策并持续进化。如果说过去的 AI 是“工具”，<em class=\"highlight\">Agent</em> 则更像一个“数字助理”。",
+        "docID": "2578265971580960463",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651274764&idx=3&sn=7a08b0d1d864881b1112186d221db6c6&chksm=bc39692d166ceb9eff9977a098dd307e33d825679369a529f0afa8735e4fb902162bf3eb8452#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "6个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 2382",
+              "type": 2
+            }
+          ],
+          "title": "InfoQ"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/hLLZnAbUwNia4ZFMuycwBI9GAhumNSYCT5aNbCXicttIBNFPr5aX3b68bk4lYvdY5icQ1xGeMicLSSoJDiaqwEQkFe0tOT2N0HZoTkxt4PnOIffQ/0?wx_fmt=jpeg",
+        "timestamp": 1770517080,
+        "title": "别再卷RAG了，<em class=\"highlight\">Agent</em>才是「超级生产力」| 极客时间"
+      },
+      {
+        "date": 1776763731,
+        "desc": "一、什么是 <em class=\"highlight\">Agent</em>在这篇 Survey 里，我们把 <em class=\"highlight\">Agent</em> 写成一个清晰的形式。它面对动态环境，追求目标完成，也依赖有限预算内的连续决策。动作生成需要结合当前情境，路径质量需要通过反馈评估，下一步选择则推动整条轨迹朝着目",
+        "docID": "2867986686844664307",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=Mzk0MTYzMzMxMA==&mid=2247506745&idx=1&sn=375408f14c5215df04c9b3340145ef60&chksm=c325a39d4ba40deca3cd33808a8c15b783761ba19482c2b529374b0209972d3837894781f1f9#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "4个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 2303",
+              "type": 2
+            }
+          ],
+          "title": "PaperAgent"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/5gibgibpTuuwCuSicViczXTUhauF6xV12NRGubFDNib5bpNtNpP05appWwLFqceK7z6JqB6tp5Ajc6ib1K1uaicMbyibM9xl6KsMfYqQkEKxDBTgPics/0?wx_fmt=jpeg",
+        "timestamp": 1776763731,
+        "title": "首篇全新情景认知视角的大模型<em class=\"highlight\">Agent</em>综述"
+      },
+      {
+        "date": 1780534800,
+        "desc": "<em class=\"highlight\">Agent</em>路径不固定，换来了灵活，但代价是更高的成本（要跑很多轮）、更高的延迟，以及误差会放大。如果搞不清这个区别，可能就会在该用 Workflow 的地方硬上 <em class=\"highlight\">Agent</em>，既烧钱又不稳定。",
+        "docID": "569297387250627325",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&mid=2247483948&idx=1&sn=b9a58d4d3baec2d921dee6aac5e45d83&chksm=c3570bcff0cb12e668cf2c2a89874eca703d1591e32e0069658cf6becc1a35f5c2bb29159775#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "2个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 2267",
+              "type": 2
+            }
+          ],
+          "title": "AgentGuide"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/nkicicwORVWmcLafMFWLiaBOyE2OIPK03eFI78H68fEdibiabVT2Kqib8vxUFdOdiajzicOghBwoJicCxHoiaYbIbyD85UiaLqulPnuCpCZ28ugv5OlEaA/0?wx_fmt=jpeg",
+        "timestamp": 1780534800,
+        "title": "AI <em class=\"highlight\">Agent</em> 面试高频题：<em class=\"highlight\">Agent</em> 和 Workflow 到底有什么区别？别再说「<em class=\"highlight\">Agent</em> 更智能」了，一篇文章讲清二者的设计取舍！"
+      },
+      {
+        "date": 1785369600,
+        "desc": "给出企业 <em class=\"highlight\">Agent</em> 落地成熟度模型（L1-L5）与演进路线。本篇目录（上篇）一 企业 <em class=\"highlight\">agent</em> 十二大工程的整体结构企业 <em class=\"highlight\">Agent</em> 真正难的，从来不是让模型回答一次问题。",
+        "docID": "7025392879412275612",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzUzNTg5NDE1OA==&mid=2247484390&idx=1&sn=c50c2a256ecdbbf29b07a9bf781c6293&chksm=fb828af135c2613ce668e8cbcb834dad3670e41a4ae26795fefff6b3c8958d57cd0544f7d6a4#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "4天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1793",
+              "type": 2
+            }
+          ],
+          "title": "白哥Agent落地局"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/KeQP0MhsmufBGgV341ALmgosjialySHERKKyoJ250onMI3vDO0bB1VmxAb07vicFMmnQ9V9iaT0PZrq8mG2aiaETRichDB50TfrmZZfkL3c0qMgI/0?wx_fmt=jpeg",
+        "timestamp": 1785369600,
+        "title": "6.6万字一篇文章讲清楚：企业 <em class=\"highlight\">Agent</em> 落地十二大工程框架（上篇）"
+      },
+      {
+        "date": 1774396800,
+        "desc": "<em class=\"highlight\">Agent</em>PromptPrompt，提示词。指发送给 LLM 的自然语言。通常分为两种，system prompt（系统提示词）和 user prompt（用户提示词）。System prompt 通常内置在 <em class=\"highlight\">agent</em> 中，用户不可修改，或只能通过配置的方式，追加部分内容到系统提示词中。",
+        "docID": "18192709537329036301",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzIwNzQxNTgxNQ==&mid=2247484067&idx=1&sn=b4433d5ba1873105128bcdda8ca8a1e7&chksm=965c7a0af3793b71fdde545537a789aed5f7d35dc50879e330162338b4b67adc1acc3cd7ff29#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "5个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1685",
+              "type": 2
+            }
+          ],
+          "title": "轶见Agent"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/Zd1N4tGs0dic9os3kGwlQ6tyicmwvGibGJCzGzZpa9yfuB2cLJsa9gnO9ic5C3Uwme8Fibg5iaA3Awfib7TNia7c5tgOA0qvLaJ5Nf1YZyJqBeD10icE/0?wx_fmt=jpeg",
+        "timestamp": 1774396800,
+        "title": "一文搞懂 AI <em class=\"highlight\">Agent</em> 相关概念"
+      },
+      {
+        "date": 1773795600,
+        "desc": "多<em class=\"highlight\">Agent</em>：串行、并行、主从、分层等模式具备<em class=\"highlight\">Agent</em>原型构建能力：掌握任务分解和角色划分思路，能基于成熟框架搭建业务<em class=\"highlight\">Agent</em>；理解<em class=\"highlight\">Agent</em>工程可靠性设计：",
+        "docID": "9834872811157975280",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&mid=2247483655&idx=1&sn=07b46a1298cdf804fe509aa333e7f82d&chksm=c30afa1a39768688c5cac02aa3b835f0bdb31c405172430fa6fb2518878de798ab052028150c#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "5个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1682",
+              "type": 2
+            }
+          ],
+          "title": "AgentGuide"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/nkicicwORVWmeq7icbRtPFPQPKqKmWZ5blMscNomqtng56htth6wicvHj482h8SZQJdxjlJqtGib3lSf8DN6pFxZvvnaib1sgiaEibr3qFglibUd5Mug/0?wx_fmt=jpeg",
+        "timestamp": 1773795600,
+        "title": "大厂<em class=\"highlight\">Agent</em>开发工程师亲测：从入门到胜任高级岗，核心技术学习路线"
+      },
+      {
+        "date": 1773821616,
+        "desc": "这里写一篇文章，给大家科普一下什么是 AI <em class=\"highlight\">Agent</em> 开发。希望能够帮助大家对 AI <em class=\"highlight\">Agent</em> 开发祛魅。我们最基本最常见的 <em class=\"highlight\">Agent</em>，就是网页里面与 LLM 对话，例如 deepseek",
+        "docID": "10973863232990870643",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzI4NjE3MzQzNg==&mid=2649872372&idx=1&sn=f1cdf3ae4ba42429a39623d3f057f9eb&chksm=f26f8fa4be6a13f5467ab280d062b85911b8e079772bce25e95d2cdaca7f4c506b01d2f3f2c5#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "5个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1655",
+              "type": 2
+            }
+          ],
+          "title": "这波能反杀"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/3h7s0cTOfPdAriak79yEibd31qco2Z4Pwibo9ZxqgxegF04rxoj7ibqDicsCeU3vBAQeBaX8ibJTcEUiax1EsrZWqxjsh53BicyEibbkfjfXcowZ1Gjo/0?wx_fmt=jpeg",
+        "timestamp": 1773821616,
+        "title": "什么是 AI <em class=\"highlight\">Agent</em> 开发"
+      },
+      {
+        "date": 1779150668,
+        "desc": "这是 <em class=\"highlight\">Agent</em> 跟普通模型最本质的区别：模型只能\"说\"，<em class=\"highlight\">Agent</em> 还能\"做\"。它们是怎么配合的？四个组件形成一个闭环，一直跑到任务完成为止：感知拿信息 → 记忆提供上下文 → 规划决定下一步 → 工具执行 → 结果反馈给感知",
+        "docID": "11511992675671435131",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzUxOTAwNTM2MQ==&mid=2247488559&idx=1&sn=772e574b69dce8a8a8c776e7637da4c9&chksm=f82b142a253c9cd6c1758874c5ac94cbbf92bfcc838ed59aed5a9ae7e06099dc91c33743c50d#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1625",
+              "type": 2
+            }
+          ],
+          "title": "图解AI系列"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/33buBe101L912atnBiaYVxfsCmHUFqPxujgWWYFyXjXvKuLQoJVtLgPJWXSg1R3g3XtH4c7M9akIAS7sPQPQVYjvEwruyW9PS4ryibOvLSw3I/0?wx_fmt=jpeg",
+        "timestamp": 1779150668,
+        "title": "面试官：<em class=\"highlight\">Agent</em> 的四大核心组件，你能说清楚吗？"
+      },
+      {
+        "date": 1784854800,
+        "desc": "自己已经掌握了 ai <em class=\"highlight\">agent</em> 的核心技术，简历上也可以理直气壮地写上“具备 <em class=\"highlight\">agent</em> 开发经验”了。但当你满怀信心地去投递那些高薪的“ai <em class=\"highlight\">agent</em> 工程师”岗位时，现实却给了你沉重一击。",
+        "docID": "14199045872296325691",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=Mzk0MTYzMzMxMA==&mid=2247509308&idx=1&sn=425df9ecac50e09afffec701c0f12f37&chksm=c3ef2a1d9943d20faa8ece7ef3e0e8809ef2c0f8259d2b27b05d5dc470812d07781fdea3ea14#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "10天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1471",
+              "type": 2
+            }
+          ],
+          "title": "PaperAgent"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/5gibgibpTuuwCTvfibqoelRvDrib7WRyhbuyk2XlPdu4oXaQqMNDpAs01gc2HwUS1tWL5py9MzicEduGJVjlemf9oP7LMd2Alq7M785NeHNOJOFU/0?wx_fmt=jpeg",
+        "timestamp": 1784854800,
+        "title": "学了3个月LangChain，才发现自己根本没入门<em class=\"highlight\">Agent</em>工程"
+      },
+      {
+        "date": 1775565137,
+        "desc": "算 <em class=\"highlight\">Agent</em>，但属于 低自治、固定流程、单任务 的 <em class=\"highlight\">Agent</em>不是那种 完全自主、动态规划、多工具、能闭环做事 的高阶 <em class=\"highlight\">Agent</em>完备AI <em class=\"highlight\">Agent</em>具备的核心能力：",
+        "docID": "5785993978553322484",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzkxMzYyNDcyMQ==&mid=2247484039&idx=1&sn=816ff6a26e24ac66368ad94d0791b5aa&chksm=c0c89d2e59594341af58ce6a771cf415a7db068e66fbb92fe643ba889f3e14bf292096071bab#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "4个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1441",
+              "type": 2
+            }
+          ],
+          "title": "AI实践和商用"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/qfV2H3tiaKHWkkYhAkTJ2PYqXDKmzqiaTSWgqWYZMibpdBwDibxia5mfbar7FUtOJbgJLMFCGE7P3DJQxdSibbTpBnFUTzZ7g9k1HIyTSPVetNFEI/0?wx_fmt=jpeg",
+        "timestamp": 1775565137,
+        "title": "智能体AI <em class=\"highlight\">Agent</em>详解"
+      },
+      {
+        "date": 1777779487,
+        "desc": "第一，任务完成率：用户交给 <em class=\"highlight\">Agent</em> 的任务到底有没有完成。比如订票 <em class=\"highlight\">Agent</em> 有没有完成订票，代码 <em class=\"highlight\">Agent</em> 有没有成功生成可运行代码。第二，结果质量：最终回答是否准确、完整、有用，是否符合用户意图。",
+        "docID": "13640921457356011277",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzkzMzQyNzI5MQ==&mid=2247483869&idx=1&sn=2fe630ea24217451d2a7f31632c2d5b7&chksm=c38b33c178ddeaba55212a6f6ee4ee6c37a2db50f11fc5ed3c8b613fd52a458ad71bbb417789#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "3个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1361",
+              "type": 2
+            }
+          ],
+          "title": "AgentGuide"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/nkicicwORVWmdOuyNamVia3MhdMUvQia69NP459Tn9ldWIgkmNNKbicnlBJia83ukHBnCycbxkDNr8Za8rQJ3MMvsia5ia5sgGvhjdy4YtLicgyJ325s/0?wx_fmt=jpeg",
+        "timestamp": 1777779487,
+        "title": "面试官问：<em class=\"highlight\">Agent</em> 怎么评测？别再只答“看准确率”了"
+      },
+      {
+        "date": 1770509400,
+        "desc": "# 初始化<em class=\"highlight\">Agentagent</em> = initialize_agent（tools，Qwen（temperature=0），agent=\"zero-shot-react-description\"，verbose=True）# 运行任务result = agent.run（\"检查客户表是否含敏感字段\"）3. 数据治理：构建“可信数据源”",
+        "docID": "11841075529058588396",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzkwNzE5NDM5Nw==&mid=2247539132&idx=1&sn=a9d4daae9d9a3fd285591c3b54bdaf9c&chksm=c1d3ef653c998d00ed579dbc82c03e6dd9aaae40638eefb1d5a275d1c5dfa3aa9fc9b1fac53d#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "6个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1357",
+              "type": 2
+            }
+          ],
+          "title": "BAT大数据架构"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/fp3oqPBibTActRFBPn2aiajaqMlJVibsA7jdagF4Yicicvn7JQoAnzjcefqpXvSESkZCsvpA7YFGT0ulvdswCuQYtTA/0?wx_fmt=jpeg",
+        "timestamp": 1770509400,
+        "title": "数据治理智能体（<em class=\"highlight\">Agent</em>）全景拆解：核心模块、技术实现与业务落地指南"
+      },
+      {
+        "date": 1772767850,
+        "desc": "目标理解：<em class=\"highlight\">Agent</em> 需要明确理解自己需要完成的任务和目标。这些目标通常由外部环境或用户设定，但 <em class=\"highlight\">Agent</em> 必须能够根据目标进行推理，理解不同决策带来的不同影响。",
+        "docID": "7342842101972398560",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MjM5NTMzNzg3NA==&mid=2650728846&idx=1&sn=4f4c7a465c19f7edeb5a4f8d364b1265&chksm=bf7ef6e5945422a4400044085acd82fae03070ea6ed8aae1d86b7b1beb32649e59d0e51a5fac#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "5个月前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1249",
+              "type": 2
+            }
+          ],
+          "title": "特赞Tezign"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/7fFkRWCpicw0IQDvXPEyvbhZJOkzpkj5DvE90VjWNwmQWmemmNvia5PXM9TQoVF9gp0g8ibGM3wXFe4b4qW1fdWeovTL1PrFNDJX517vonbQAM/0?wx_fmt=jpeg",
+        "timestamp": 1772767850,
+        "title": "从被动响应到主动干活，智能体的设计趋势（<em class=\"highlight\">Agent</em> Design）"
+      },
+      {
+        "date": 1785208532,
+        "desc": "第一部分：190篇<em class=\"highlight\">Agent</em>前沿论文这部分可以看做一份学习地图，我把它分成了四类，大家可以根据自己的阶段按需取用：1.综述类（鸟瞰图）适合刚入场的朋友，快速建立<em class=\"highlight\">Agent</em>领域的宏观认知，知道边界在哪里。",
+        "docID": "3324144420111943012",
+        "docType": 0,
+        "doc_url": "http://mp.weixin.qq.com/s?__biz=MzIyNTY1MDUwNQ==&mid=2247503888&idx=1&sn=636db8aa6d33370cd1d60d3f20f5d99c&chksm=e9f837359ed11093480229eed61249055b26eb53fe89559344599b9d67317f3b01d9eda79d79#rd",
+        "itemShowType": 0,
+        "mpScene": 7,
+        "source": {
+          "dateTime": "6天前",
+          "tag": [
+            {
+              "noBg": true,
+              "title": "阅读 1219",
+              "type": 2
+            }
+          ],
+          "title": "DASOU"
+        },
+        "src_type": 49,
+        "thumbUrl": "https://mmbiz.qpic.cn/mmbiz_jpg/XKcWZCIl5frk67SwvPn8HfhJyxMun61dlERJf2maABTqUB4roibsweoG7KqabmwwMGFVqzVgpYDwAU0ia6I99DVUKaicOfpuSoWDQXSiaiafXicSM/0?wx_fmt=jpeg",
+        "timestamp": 1785208532,
+        "title": "<em class=\"highlight\">Agent</em>全面爆发，一文搞懂<em class=\"highlight\">Agent</em>开发核心链路！！"
+      }
+    ],
+    "debug_id": "8aed5fb4",
+    "debug_info": "gAAAAABqcL2TPVqLiD4oBb6A9e-G2DqFQG_KYjuScZJGFvQ4bgYhB4tp8tFpJSqahKcSOiVRAKZc2j59-hmEJvymjC9TwHrpKNQJvaZHRejFMAwo2Otp3ttsZUpk6zLyzwgtZkrOG-pRgbWR2FZYkWmBE6zoyCv_U0cAp9RKEb4aBKP_jwrkF1ZJxnmX6WZJJtqEcl-PET9GJLK2b1Q52f4iuexERgJVhzBD1A3rNQBnu1T5ZilMQuA8BXwBgUyTDTZbZC_xWjZy"
+  }
+}
