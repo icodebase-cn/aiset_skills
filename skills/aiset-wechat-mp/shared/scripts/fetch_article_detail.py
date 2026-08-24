@@ -2,6 +2,7 @@ import argparse
 import sys
 
 from wechat_api import (
+    delete_api_cache,
     endpoint_path,
     fallback_search_wechat_articles,
     fetch_article_detail_via_archive,
@@ -12,6 +13,25 @@ from wechat_api import (
     save_json,
     skill_root_from_script,
 )
+
+
+def _extract_content_text(payload: dict) -> str:
+    """Extract article text content from a detail payload, or return empty string."""
+    data = payload.get("data") if isinstance(payload, dict) else {}
+    if isinstance(data, str):
+        import json
+        try:
+            data = json.loads(data)
+        except json.JSONDecodeError:
+            data = {}
+    if not isinstance(data, dict):
+        data = {}
+    content = data.get("content_text") or data.get("content") or ""
+    if not content and data.get("content_html"):
+        import re
+        content = re.sub(r"<[^>]+>", "", data["content_html"])
+        content = re.sub(r"\n\s*\n+", "\n\n", content).strip()
+    return content.strip()
 
 
 def payload_to_markdown(payload: dict, url: str) -> str:
@@ -116,6 +136,15 @@ def main():
             raise
         print(f"[ArticleDetail] Primary provider failed ({exc}), falling back to backup scraper", file=sys.stderr)
         payload = fetch_article_detail_via_archive(url)
+
+    # If the primary provider returned a successful but empty content, delete the stale cache and try archive scraper.
+    if enable_fallback and not _extract_content_text(payload):
+        print("[ArticleDetail] Primary provider returned empty content; deleting stale cache and falling back to backup scraper", file=sys.stderr)
+        delete_api_cache(config, endpoint_path(config, "article_detail"), body={"url": url, "raw": bool(args.raw_response)})
+        try:
+            payload = fetch_article_detail_via_archive(url)
+        except RuntimeError as exc:
+            print(f"[ArticleDetail] Backup scraper also failed: {exc}", file=sys.stderr)
 
     print_payload(payload, raw=args.raw)
     if args.save:

@@ -62,9 +62,10 @@ When the user asks to read a specific article (by URL, by title, or by phrase fr
 4. **If no URL is in the context but the user gave a specific title, use `--title`**. Call `skill_execute` with `--sub-skill wechat-article-detail --title '<the exact title>'`. The script resolves the title to a real URL automatically. **Do not** ask the user for a URL first.
 5. **Do not fabricate, guess, or truncate URLs.** Never use placeholder URLs such as `https://mp.weixin.qq.com/s?__biz=...&sn=a1b2c3...`.
 6. Only if `--title` fails to resolve to a URL, then ask the user to paste the article link or provide the official account name.
-7. `wechat-article-detail` uses the primary provider first; if unavailable, it automatically falls back to an internal backup scraper. Do not mention these internal mechanisms to the user and do not manually switch tools.
-8. When the user says "文章链接：" followed by a URL, treat it exactly like "看看这篇文章" — call `wechat-article-detail`, not topic library.
-9. **Do not extract keywords from a specific article title.** A title such as "外贸人别瞎折腾了，这20个AI工具，我花半年帮你筛选好了" is a request to read that specific article, not a request to research the keyword "AI工具".
+7. `wechat-article-detail` uses the primary provider first; if unavailable or the returned content is empty, it automatically falls back to an internal backup scraper. Do not mention these internal mechanisms to the user and do not manually switch tools.
+8. **Never use `web_playwright`, `web_fetch`, `exec` curl, or any other generic scraping tool to access a `mp.weixin.qq.com` URL.** These are blocked by WeChat and will fail. Always route WeChat article URLs through `--sub-skill wechat-article-detail`.
+9. When the user says "文章链接：" followed by a URL, treat it exactly like "看看这篇文章" — call `wechat-article-detail`, not topic library.
+10. **Do not extract keywords from a specific article title.** A title such as "外贸人别瞎折腾了，这20个AI工具，我花半年帮你筛选好了" is a request to read that specific article, not a request to research the keyword "AI工具".
 
 Example (URL given by user):
 
@@ -143,7 +144,7 @@ This re-runs content generation and does not save anything to the Wiki.
 - Do not increase `--search-pages`, `--max-articles`, `--detail-top`, or `--comment-top` beyond the defaults unless the user explicitly requests deeper research.
 - **Critical**: after `skill_execute` returns a result, your next message must be the final answer to the user. Do **not** call `skill_execute` a second time for the same request.
 - **Critical**: when the user asks to save the just-generated content to the knowledge base, do **not** re-run any content-generating skill. Save the existing content via `client_file_operations`.
-- The scripts cache provider API responses locally for 24 hours by default. Even so, you must avoid unnecessary re-runs because cache misses still cost money and time.
+- The scripts cache provider API responses in MySQL first (shared cache, default TTL 24 hours) and on local disk as a fallback. Even with caching, you must avoid unnecessary re-runs because cache misses still cost money and time.
 
 ## Internal Fallback Behavior (Do Not Mention to User)
 

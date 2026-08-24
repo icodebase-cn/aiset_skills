@@ -3,7 +3,7 @@ name: wechat-article-archive
 description: 从用户提供的公开微信公众号文章链接出发，采集可公开访问的文章正文与图片，按公众号隔离保存为本地 Markdown 归档，生成文章清单，并按需调用 author-methodology-analysis 生成方法论报告与文案框架；进入分析流程后默认自动生成 HTML 看板并同步飞书，最后校验并打包 ZIP。适用于“采集公众号最近 N 篇”“公众号文章带图 Markdown 归档”“按之前一样整理文章”“归档后分析作者方法论”等请求；不用于绕过登录、验证码、反爬或获取私密内容。
 ---
 
-# 微信公众号文章归档（wechat-article-archive）
+# 微信文章提取（wechat-article-archive）
 
 ## 描述
 从用户提供的公开微信公众号文章链接出发，采集可公开访问的文章正文与图片。

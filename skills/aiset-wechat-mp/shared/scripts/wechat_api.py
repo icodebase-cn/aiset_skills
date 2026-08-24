@@ -6,6 +6,7 @@ import http.client
 import json
 import logging
 import math
+import os
 import re
 import subprocess
 import sys
@@ -128,17 +129,228 @@ def _write_api_cache(cache_path: Path, data: dict) -> None:
         pass
 
 
+def _delete_api_cache(path: str, body: dict | None = None, method: str = "POST") -> None:
+    """Remove a local disk cache entry (useful when a cached response is known to be useless)."""
+    try:
+        cache_path = _api_cache_dir() / f"{_api_cache_key(path, _clean_body(body), method)}.json"
+        if cache_path.exists():
+            cache_path.unlink()
+            logger.info("[ProviderCache] deleted stale cache for %s %s", method.upper(), path)
+    except Exception:
+        pass
+
+
+def delete_api_cache(config: dict, path: str, body: dict | None = None, method: str = "POST") -> None:
+    """Public helper to delete both local disk and MySQL cache entries for a request."""
+    clean_body = _clean_body(body)
+    cache_key = _api_cache_key(path, clean_body, method)
+    _delete_api_cache(path, body, method)
+    if bool(config.get("enable_mysql_cache", True)) and _HAS_PYMYSQL:
+        _delete_mysql_cache(config, cache_key)
+
+
+# ---------------------------------------------------------------------------
+# MySQL cache layer: persistent cache shared across skill reinstalls / servers.
+# ---------------------------------------------------------------------------
+
+try:
+    import pymysql
+
+    _HAS_PYMYSQL = True
+except ImportError:
+    _HAS_PYMYSQL = False
+
+
+def _skill_root() -> Path:
+    return Path(__file__).resolve().parent.parent
+
+
+def _find_server_config_path() -> Path | None:
+    """Locate the Go server config (aiblog.yaml / aiblog_prod.yaml) relative to the skill."""
+    skill_root = _skill_root()
+    candidates = []
+    current = skill_root
+    for _ in range(5):
+        current = current.parent
+        candidates.append(current / "aiblog.yaml")
+        candidates.append(current / "aiblog_prod.yaml")
+    for path in candidates:
+        if path.exists():
+            return path
+    return None
+
+
+def _parse_yaml_top_level_value(text: str, key: str) -> str | None:
+    """Minimal YAML parser for top-level `key: value` lines (sufficient for MySqlUrl)."""
+    pattern = re.compile(rf"^{re.escape(key)}:\s*(.+)$", re.MULTILINE)
+    match = pattern.search(text)
+    if match:
+        return match.group(1).strip().strip('"').strip("'")
+    return None
+
+
+def _resolve_mysql_url(config: dict) -> str | None:
+    """Return MySQL DSN from config.json, server aiblog.yaml, or MYSQL_URL env var."""
+    dsn = (config.get("mysql_url") or "").strip()
+    if dsn:
+        return dsn
+    config_path = _find_server_config_path()
+    if config_path is not None:
+        try:
+            dsn = _parse_yaml_top_level_value(config_path.read_text(encoding="utf-8"), "MySqlUrl")
+            if dsn:
+                return dsn
+        except Exception:
+            pass
+    dsn = (os.environ.get("MYSQL_URL") or "").strip()
+    if dsn:
+        return dsn
+    return None
+
+
+def _parse_mysql_dsn(dsn: str) -> dict:
+    """Parse Go-style MySQL DSN into pymysql connection kwargs.
+
+    Expected format: user:password@tcp(host:port)/dbname?params...
+    """
+    pattern = re.compile(
+        r"^(?P<user>[^:]+):(?P<password>[^@]*)@tcp\((?P<host>[^:]+):(?P<port>\d+)\)/(?P<db>[^\?]+)(?:\?.*)?$"
+    )
+    match = pattern.match(dsn)
+    if not match:
+        raise ValueError(f"Unsupported MySQL DSN format: {dsn}")
+    return {
+        "user": match.group("user"),
+        "password": match.group("password"),
+        "host": match.group("host"),
+        "port": int(match.group("port")),
+        "database": match.group("db"),
+        "charset": "utf8mb4",
+    }
+
+
+def _mysql_connection(config: dict):
+    """Create a pymysql connection; returns None if MySQL is unavailable or misconfigured."""
+    if not _HAS_PYMYSQL:
+        return None
+    dsn = _resolve_mysql_url(config)
+    if not dsn:
+        return None
+    try:
+        kwargs = _parse_mysql_dsn(dsn)
+        return pymysql.connect(**kwargs)
+    except Exception as e:
+        logger.warning("[MySQLCache] failed to connect: %s", e)
+        return None
+
+
+def _read_mysql_cache(config: dict, cache_key: str) -> dict | None:
+    """Read cached response from MySQL if present and not expired."""
+    conn = _mysql_connection(config)
+    if conn is None:
+        return None
+    try:
+        with conn.cursor() as cursor:
+            now_ms = int(time.time() * 1000)
+            cursor.execute(
+                "SELECT response_data FROM t_tikhub_cache WHERE cache_key = %s AND expires_at > %s",
+                (cache_key, now_ms),
+            )
+            row = cursor.fetchone()
+            if row:
+                logger.info("[MySQLCache] hit key=%s", cache_key)
+                return json.loads(row[0])
+    except Exception as e:
+        logger.warning("[MySQLCache] read failed: %s", e)
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+    return None
+
+
+def _write_mysql_cache(config: dict, cache_key: str, api_path: str, request_body: dict | None, response_data: dict, ttl_seconds: int) -> None:
+    """Persist a successful API response to MySQL cache."""
+    conn = _mysql_connection(config)
+    if conn is None:
+        return
+    now_ms = int(time.time() * 1000)
+    expires_ms = now_ms + ttl_seconds * 1000
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO t_tikhub_cache (cache_key, api_path, request_body, response_data, create_time, update_time, expires_at)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                ON DUPLICATE KEY UPDATE
+                    api_path = VALUES(api_path),
+                    request_body = VALUES(request_body),
+                    response_data = VALUES(response_data),
+                    update_time = VALUES(update_time),
+                    expires_at = VALUES(expires_at)
+                """,
+                (
+                    cache_key,
+                    api_path,
+                    json.dumps(request_body or {}, ensure_ascii=False),
+                    json.dumps(response_data, ensure_ascii=False),
+                    now_ms,
+                    now_ms,
+                    expires_ms,
+                ),
+            )
+        conn.commit()
+        logger.info("[MySQLCache] stored key=%s ttl=%ds", cache_key, ttl_seconds)
+    except Exception as e:
+        logger.warning("[MySQLCache] write failed: %s", e)
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+
+
+def _delete_mysql_cache(config: dict, cache_key: str) -> None:
+    """Remove a MySQL cache entry when the cached response is known to be useless."""
+    conn = _mysql_connection(config)
+    if conn is None:
+        return
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute("DELETE FROM t_tikhub_cache WHERE cache_key = %s", (cache_key,))
+        conn.commit()
+        logger.info("[MySQLCache] deleted key=%s", cache_key)
+    except Exception as e:
+        logger.warning("[MySQLCache] delete failed: %s", e)
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+
+
 def request_json(config: dict, path: str, body: dict | None = None, method: str = "POST", timeout: int = 45) -> dict:
     host = config.get("api_host", "api.tikhub.io")
     token = config.get("tikhub_token", "").strip()
     clean_body = _clean_body(body)
 
-    # Local cache: reuse recent identical API responses to avoid duplicate charges.
     cache_enabled = bool(config.get("enable_api_cache", True))
     cache_ttl = int(config.get("api_cache_ttl_seconds", 86400))
+    mysql_cache_enabled = bool(config.get("enable_mysql_cache", True)) and _HAS_PYMYSQL
+    cache_key = _api_cache_key(path, clean_body, method)
     cache_path = None
+
+    # 1. MySQL cache: shared across servers / skill reinstalls.
+    if cache_enabled and mysql_cache_enabled:
+        cached = _read_mysql_cache(config, cache_key)
+        if cached is not None:
+            logger.info("[Provider] mysql cache hit %s %s", method.upper(), path)
+            return cached
+
+    # 2. Local disk cache: fallback when MySQL is unavailable.
     if cache_enabled:
-        cache_path = _api_cache_dir() / f"{_api_cache_key(path, clean_body, method)}.json"
+        cache_path = _api_cache_dir() / f"{cache_key}.json"
         cached = _read_api_cache(cache_path, cache_ttl)
         if cached is not None:
             logger.info("[ProviderCache] hit %s %s ttl=%ds", method.upper(), path, cache_ttl)
@@ -178,8 +390,31 @@ def request_json(config: dict, path: str, body: dict | None = None, method: str 
                 result = json.loads(last_text)
             except json.JSONDecodeError:
                 result = {"raw": last_text}
-            if cache_path is not None:
-                _write_api_cache(cache_path, result)
+            # Log a concise summary to help diagnose empty-result scenarios.
+            data = result.get("data") if isinstance(result, dict) else {}
+            if isinstance(data, str):
+                try:
+                    data = json.loads(data)
+                except json.JSONDecodeError:
+                    data = {}
+            item_count = 0
+            if isinstance(data, dict):
+                for key in ("items", "articles"):
+                    if isinstance(data.get(key), list):
+                        item_count = len(data[key])
+                        break
+            logger.info(
+                "[Provider] success %s %s items=%d",
+                method.upper(),
+                path,
+                item_count,
+            )
+            # Persist successful responses to both MySQL and local disk.
+            if cache_enabled:
+                if mysql_cache_enabled:
+                    _write_mysql_cache(config, cache_key, path, clean_body, result, cache_ttl)
+                if cache_path is not None:
+                    _write_api_cache(cache_path, result)
             return result
 
         # Auth failures: fail fast.

@@ -6,6 +6,10 @@
   "article_detail_path": "/api/v1/wechat_mp/v2/fetch_article_detail",
   "article_stats_path": "/api/v1/wechat_mp/v2/fetch_article_stats",
   "article_comments_path": "/api/v1/wechat_mp/v2/fetch_article_comments",
-  "comment_replies_path": "/api/v1/wechat_mp/v2/fetch_comment_replies"
+  "comment_replies_path": "/api/v1/wechat_mp/v2/fetch_comment_replies",
+  "enable_api_cache": true,
+  "api_cache_ttl_seconds": 86400,
+  "enable_mysql_cache": true,
+  "mysql_url": ""
 }
 
