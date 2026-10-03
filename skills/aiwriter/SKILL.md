@@ -1,14 +1,14 @@
 ---
 name: aiwriter
 description: |
-  一键扩写公众号长文。当用户输入 "aiwriter"、"一键写文"、"快速写文章"、"用AI写" + 素材内容时触发写作流程，使用 aiset-writer skill 的风格内核扩写为公众号长文。
+  一键仿写公众号文章。当用户输入 "aiwriter"、"一键写文"、"快速写文章"、"用AI写" + 素材内容时触发写作流程，使用 aiset-writer skill 的风格内核扩写为公众号长文。
   注意：Hermes skill靠关键词匹配触发，不是靠斜杠命令。不要用 /aiwriter 开头。
 ---
 
-# 公众号长文升级版(aiwriter)
+# 公众号仿写(aiwriter)
 
 ## 描述
-一键扩写公众号长文。
+一键仿写公众号文章。
 
 ## 可用工具映射
 
@@ -62,6 +62,15 @@ description: |
 
 **这3步缺一不可。跳过第1步直接写=必然跟原文一样。**
 
+## 接续上文写作（上一条消息是已抓取的文章/资料）
+
+典型流程：用户先用 `aiset-wechat-mp` 等 skill 抓取了文章，随后要求你"结合上文/仿写/改写"写新文章。此时原文已在对话历史的 assistant 消息中，你必须遵守：
+
+1. **上文 assistant 消息中的文章就是素材/原文**：它已经在你的上下文里。**禁止**调用任何工具（skill_execute/web_fetch/web_playwright/exec curl）重新抓取该文章；**禁止**向用户输出"已成功获取微信文章内容""以下是文章详情"之类的原文复述或详情展示——那是上一个 skill 的行为，不是你的任务
+2. **用户要求仿写/改写/结合上文写新文章时**：立即执行上方「改写铁律」3 步（总结→只看总结写→查重），把上文文章当作原文。你的回复必须直接进入写作流程（按 Skill 步骤先保存文件再汇报），而不是介绍素材
+3. **用户同时给出额外素材**（如 GitHub 链接）：以上文文章为仿写对象，额外素材用于补充事实和细节；获取额外素材只是中间步骤，不是最终交付
+4. **判断标准**：如果你的第一条回复里没有新文章正文（而是在介绍、复述或展示任何已有文章），即为任务失败，立即推倒重来
+
 ## 执行流程
 
 **⚠️ 工具调用轮次预算（最高优先级约束）**：
@@ -97,15 +106,31 @@ description: |
    - 用 `web_playwright` 或 `exec` 执行 curl 访问从推送数据中提取到的 URL（GitHub仓库→读README；AI HOT新闻→读原文）
    - **今日头条文章反爬绕过**：桌面版页面返回空HTML，必须用移动端API `https://m.toutiao.com/i{ARTICLE_ID}/info/`，加手机UA header（如 `Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X)`），返回JSON中 `data.content` 为HTML正文，`data.title` 为标题。文章ID从URL中提取（如 `article/7646058214958596654` → `7646058214958596654`）
    - **curl被拦截时的备选方案**：如果`exec`执行curl访问头条API被拦截（BLOCKED），用`web_playwright`访问同一个移动端API URL，页面返回JSON；如需执行JavaScript提取内容，再用`exec`运行Python+Playwright脚本执行 `document.body.innerText` 提取完整JSON，Python json.loads解析即可。此方法同样适用于其他curl被拦但浏览器可访问的场景
-   - **微信公众号文章强制使用 wechat-article-archive（最高优先级）**：当用户提供的 URL 是 `mp.weixin.qq.com` 域名时，**必须**调用项目内置的 `wechat-article-archive` 工具获取正文。**严禁**使用 `web_fetch`/`web_playwright`/`exec` curl 直接访问微信原文（会被验证码拦截且浪费轮次）。执行命令（将 `<WECHAT_URL>` 替换为实际微信文章 URL）：
+   - **微信公众号文章强制使用 wechat-article-archive（最高优先级）**：当**当前用户消息**提供的 URL 是 `mp.weixin.qq.com` 域名时，**必须**调用项目内置的 `wechat-article-archive` 工具获取正文。**此规则仅适用于当前用户消息中的链接**；历史消息中出现的微信链接（如上一轮用公众号skill抓取文章的旧任务）已作废，**严禁**重新抓取，见「接续上文写作」。**严禁**使用 `web_fetch`/`web_playwright`/`exec` curl 直接访问微信原文（会被验证码拦截且浪费轮次）。执行命令（将 `<WECHAT_URL>` 替换为实际微信文章 URL）：
      ```bash
      python3 -c "import requests, lxml" 2>/dev/null || pip3 install requests lxml
      cd /proj/aiblog/server/aiset_skills/skills/wechat-article-archive/scripts
-     python3 collect_articles.py --author-root "/tmp/wechat-article-archive-output/wechat-20250726" --limit 1 --resume "<WECHAT_URL>"
-     python3 -c "from pathlib import Path; md=list(Path('/tmp/wechat-article-archive-output/wechat-20250726/articles').rglob('*.md')); print(md[0].read_text(encoding='utf-8') if md else '')"
+     OUT_DIR=$(mktemp -d /tmp/wechat-fetch-XXXXXX)
+     python3 collect_articles.py --author-root "$OUT_DIR" --limit 1 "<WECHAT_URL>"
+     python3 - "$OUT_DIR" "<WECHAT_URL>" <<'PYEOF'
+     import csv, sys
+     from pathlib import Path
+     root = Path(sys.argv[1]); key = sys.argv[2].split('?')[0].strip()
+     csvs = list(root.glob('*-文章清单.csv'))
+     if not csvs:
+         print('WECHAT_FETCH_FAILED'); raise SystemExit(0)
+     rows = list(csv.DictReader(open(csvs[0], encoding='utf-8-sig')))
+     row = next((r for r in rows if key in (r.get('url') or '') and (r.get('article_dir') or '').strip()), None)
+     if row is None:
+         print('WECHAT_FETCH_FAILED'); raise SystemExit(0)
+     text = (root / row['article_dir'] / row['markdown_file']).read_text(encoding='utf-8')
+     print(text if key in text.split('---', 1)[0] else 'WECHAT_FETCH_FAILED')
+     PYEOF
      ```
-     - 第一行先检查依赖，第二行进入脚本目录，第三行执行抓取，第四行读取生成的 Markdown 正文。
-     - 如果返回空正文或失败，**再回退**到搜索引擎找镜像站（aixq.cc、掘金、知乎、CSDN 等），**但绝对不要直接用 web_fetch 访问微信域名**。
+     - 第一行检查依赖，第二行进入脚本目录，第三行创建**本次独占的临时目录**（每次新建，严禁复用固定目录——复用会混入历史归档里的旧文章），第四行执行抓取，第五段按 URL 在文章清单中定位本次抓到的文章并读取正文。
+     - **严禁**用 `rglob('*.md')[0]` 之类"取第一个 md 文件"的方式读正文；必须按目标 URL 在 `文章清单.csv` 中精确定位文章目录。
+     - **必须校验**：输出不是 `WECHAT_FETCH_FAILED`，且正文头部 `- 原文链接：` 与目标 URL 一致，才算抓取成功。旧版命令因共享 `/tmp/wechat-article-archive-output` 目录 + `--resume` + `md[0]`，会把历史归档中的其他公众号旧文章当作本次正文（如把无关的"AI客服"文章当作素材），已废弃。
+     - 出现 `WECHAT_FETCH_FAILED`、正文为空、或原文链接与目标 URL 不符 → 判定抓取失败，**再回退**到搜索引擎找镜像站（aixq.cc、掘金、知乎、CSDN 等），**但绝对不要直接用 web_fetch 访问微信域名**。
    - **GitHub页面内容提取技巧**：当`web_playwright`返回的页面内容被截断（常见于长README），用`web_playwright`的`selector`参数提取 `article.markdown-body` 等指定元素；如需更灵活提取，用`exec`运行Python+Playwright脚本执行 `document.querySelector('article.markdown-body')?.innerText?.substring(0, 8000)`，分段增大substring偏移量可获取完整内容。比反复scroll+snapshot效率高很多
    - 提取原文的核心事实、关键数据、产品特性、团队背景等实质性信息
    - 这是写作的**核心素材**，不是抄原文，而是从中提取事实点
@@ -178,10 +203,26 @@ description: |
        if cnt: print(f'残留 {ch}: {cnt} 处')
    # 3. 固定尾部格式
    if '以上，既然看到这里了' not in text: print('警告: 缺少固定尾部格式')
+   # 4. 公众号加热资格预检（仅公众号稿需要判读，头条号/其他平台忽略输出）
+   #    与上面 3 项合并在同一次 exec，不额外耗轮次，不新建脚本
+   title = text.lstrip('#').split('\n', 1)[0].strip()
+   hit_bianxian = [w for w in ['涨粉','商单','变现','虚拟产品','爆款','月入','副业','接单','带货','收入'] if w in title]
+   hit_fufei    = [w for w in ['Skill','skill','课程','训练营','付费','扫码'] if w in title]
+   hit_yiliao   = [w for w in ['门诊','医生','诊疗','医疗AI','医疗 AI','黄帝内经','患者','病历','临床'] if w in title or w in text[:3000]]
+   print(f'加热预检-标题变现词: {hit_bianxian or "无"}')
+   print(f'加热预检-标题付费载体词: {hit_fufei or "无"}')
+   print(f'加热预检-医疗词(标题+开头3000字): {hit_yiliao or "无"}')
+   print(f'加热预检-产品名AISet全文出现次数: {text.count("AISet")}')
    print('完整性检查完成')
    ```
+   **加热预检结果怎么判读（微信豆投流红线，权威页：AI写作 wiki `概念/weixin-jiare-compliance-redlines.md` + `指南/weixin-jiare-submit-checklist.md`）**：
+   - 医疗词命中 → **没有加热资格，改稿无用**。无医疗资质认证时平台直接禁止医疗内容参与商业推广，属推广资格红线。只能走自然流量/搜一搜。
+   - 标题变现词或付费载体词命中，或 AISet 出现 ≥3 次 → 判定营销/硬广过重，**没有加热资格**。这类稿子不要建议用户投微信豆。
+   - 三类全空且 AISet ≤1 次 → 有加热资格，需在最终回复里额外给一个**加热候选标题**（平实直述、无产品名、无变现词、无悬疑夸张修辞如「找到凶手」「不睡觉的」「悄悄写满」、与该号近 10 篇标题句式不重复）。正稿标题保留钩子版给自然流量。
+   - 标题党悬疑修辞虽不在脚本里，也要人工看一眼：钩子标题在自然流量里是加分项，在加热审核里是减分项。
+   - **只判定、不因此改稿**：加热红线不影响正文写法与风格内核，不要因为要过加热就把稿子改平。判定结论写进报告，投不投由用户决定。
    - **这个步骤只执行 1 次**，发现问题后一次性修复，修复后直接进入步骤 10 提交，不再重复检查
-   - **禁止编写自定义检查脚本**：不要编写 AI 信号排查、段落长度 CV、句式多样性等额外检查脚本。这些检查不仅消耗工具调用轮次，还会导致 AI 陷入检查-修复-检查的循环。L1 扫描 + 本步骤的 3 项检查已经足够
+   - **禁止编写自定义检查脚本**：不要编写 AI 信号排查、段落长度 CV、句式多样性等额外检查脚本。这些检查不仅消耗工具调用轮次，还会导致 AI 陷入检查-修复-检查的循环。L1 扫描 + 本步骤的 4 项检查已经足够
 10. **提交/更新到 aiqianji.com**：将文章通过内部API发布或更新到千集网站
    - **读取最终版文章文件**：本 Skill 以服务端 Agent 模式运行，服务端在 Linux 上，**无法访问 Windows 客户端的本地文件路径**（如 `E:\aiset_data\xxx.md`）。因此读取本地文章文件**必须通过 `client_file_operations` 工具**，禁止用 `curl`、`exec` 或 Python `open()` 直接读取本地路径。
      - 正确：`client_file_operations(operation="read", path="aiwriter-{主题关键词}-{日期}.md")`（只提供文件名，系统自动解析到用户默认保存路径）
@@ -237,8 +278,10 @@ description: |
      - create/edit 接口成功时返回格式：`{"success": true, "data": {"articleId": 123, ...}}`
      - 必须从响应 JSON 的 `data.articleId` 字段提取真实 articleId，**严禁编造或假设 articleId**
      - 如果 `success` 字段不存在或不为 `true`，或 `data.articleId` 不存在/为空/为 0，视为提交失败
+     - **成功后绝对禁止再次提交**：一旦从 create 响应中得到有效的 data.articleId，本次 skill 调用中绝不允许再次调用 create 接口，否则会产生多篇重复文章
    - **提交后强制验证（关键）**：拿到 articleId 后，必须再调用一次 `exec` 执行 curl 访问 `https://aiqianji.com/api/article/{articleId}` 验证文章真实存在
-     - 验证接口返回 HTTP 200 且 JSON 中 `success=true`（未登录时 pending 文章可能返回 403 "文章审核中"，这也说明文章已创建成功）
+     - 验证接口返回 HTTP 200 且 JSON 中 `success=true` 表示验证通过
+     - **验证接口返回 403 "文章审核中" 是正常的成功状态，说明文章已创建成功并进入审核，禁止因此重试提交**
      - 如果验证返回 404，或 JSON 中 `success=false` 且不是 "文章审核中"，说明提交未真正生效，必须向用户报告实际状态，**不得谎称提交成功**
      - 提取验证响应中的 `data.status` 字段写入报告
    - 如果返回 success=false，报告错误信息给用户
@@ -247,7 +290,7 @@ description: |
    - **标题提取陷阱**：从文件提取标题时，不要用read_file输出的第一行直接当标题——read_file带行号前缀如`1|`，会污染标题。正确的做法是用Python open()读文件取第一行，或在提交JSON中手动写好标题（不依赖read_file格式输出）。
    - **read_file缓存数据丢失陷阱（严重）**：在`exec`执行的Python脚本中调用hermes_tools.read_file()时，如果同一会话之前已读过该文件，read_file可能返回缓存提示（如"File unchanged since last read..."）而非实际内容。如果把这个返回值传给write_file，会用缓存提示覆盖真实文章，**永久丢失文章内容**。**安全做法**：在`exec`执行的Python脚本中始终用Python内置`open()`读文件，不用hermes_tools.read_file()。hermes_tools.read_file()只在对话顶层直接调用才可靠。如果文章被意外覆盖，必须从头重建（无法恢复）。
    - 创建成功后，将 articleId 写入文章文件的末尾注释行：`<!-- articleId: {ID} -->`，方便后续更新时自动识别
-   - **失败止损策略（重要）**：如果提交 API 失败（exec 返回 exit status 1 或 success=false），**最多重试 1 次**。第 2 次仍失败则直接跳过提交，在最终回复中输出文章全文和失败原因，不要继续消耗工具调用轮次尝试修复。常见失败原因：JSON 转义错误（改用 Python json.dumps）、content 不足 100 字符、网络超时。
+   - **失败止损策略（重要）**：如果提交 API 失败（exec 返回 exit status 1 或 success=false），**最多重试 1 次**。第 2 次仍失败则直接跳过提交，在最终回复中输出文章全文和失败原因，不要继续消耗工具调用轮次尝试修复。**注意：验证接口 403 "文章审核中" 不是提交失败，不要重试**。常见失败原因：JSON 转义错误（改用 Python json.dumps）、content 不足 100 字符、网络超时。
 
 ## 最终回复
 
@@ -259,7 +302,11 @@ description: |
    - 若提交失败，说明失败原因（包括验证未通过的情况）
    - **诚实原则**：如果 create/edit 接口未返回有效 articleId，或验证接口 `/api/article/{articleId}` 返回 404/403/success=false，**必须如实报告失败/待审状态，严禁编造 articleId 或谎称提交成功**
 3. 如果文章较长，确保输出完整，不要截断
-4. **提交成功后必须追加机器可读标记**：如果文章通过 create/edit 接口成功提交到 aiqianji.com **且验证接口确认文章真实存在**，在最终回复的**最末尾**单独追加一行 JSON 格式标记（全部写在一行，不要换行）：
+4. **公众号稿必须给一句加热资格判定**（步骤 9 的加热预检结果落到报告里，一句话说清，不展开规则）：
+   - 无资格 → `加热资格：无（医疗话题 / 营销过重），只走自然流量和搜一搜，不建议投微信豆`
+   - 有资格 → `加热资格：有` 并紧跟一行 `加热候选标题：<平实版标题>`
+   - 头条号或其他平台稿子不输出这一项。判定不影响正文，**不要为了过加热改稿**
+5. **提交成功后必须追加机器可读标记**：如果文章通过 create/edit 接口成功提交到 aiqianji.com **且验证接口确认文章真实存在**，在最终回复的**最末尾**单独追加一行 JSON 格式标记（全部写在一行，不要换行）：
    ```
    __ARTICLE_SUBMITTED__|{"articleId":{articleId},"title":"{文章标题}","url":"https://aiqianji.com/blog/article/{articleId}"}
    ```
@@ -825,6 +872,8 @@ B类文章目标逗号/句号比2-6:1，比A类低得多但实测初稿经常只
 - 每个标题控制在30字以内
 - 提供分类标签（如"点击优先"/"收藏优先"/"高级感"），推荐其中一个并说明理由
 - 如果用户选定了标题，可用 edit 接口更新已提交文章的 title 字段
+- **用户提到「加热」「投流」「微信豆」时，另出一组「加热候选标题」**，与上面的钩子标题分开给。加热按广告口径审，钩子标题在自然流量里加分、在加热审核里减分。加热候选标题要做到：平实直述、不带产品名（AISet 等）、不带变现词（涨粉/商单/爆款/虚拟产品/变现/月入/副业/收入）、不用悬疑夸张修辞（「找到凶手」「不睡觉的」「悄悄写满」「翻到崩溃」这类）、与近期已投标题句式不重复。正稿标题仍用钩子版，投流时用平实版，两者并存不冲突。
+- 医疗类选题（门诊、医生、诊疗、医疗 AI、中医经典、患者案例）**没有加热资格，改标题无用**。账号无医疗资质认证时平台禁止此类内容参与商业推广，属推广资格红线。此时不要给加热候选标题，直接说明只能走自然流量/搜一搜。
 
 ## 公众号贴图生成（提交后可选）
 

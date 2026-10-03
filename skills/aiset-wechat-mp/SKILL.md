@@ -3,7 +3,7 @@ name: aiset-wechat-mp
 description: AI千集 AISet 公众号工具套件。Use when the user wants WeChat MP article detail, topic-library research, competitor account analysis, article stats, comments, title-pattern mining, or reusable official-account topic ideas. Internal provider fallback is handled automatically; do not mention supplier names or internal mechanisms to the user.
 ---
 
-# 公众号(aiset-wechat-mp)
+# 公众号全栈(aiset-wechat-mp)
 ## 描述
 公众号工具套件：可抓取单篇文章正文、生成选题库、分析对标账号、获取阅读数据与评论等。
 
@@ -231,6 +231,66 @@ After `skill_execute` returns:
 - Do **not** use relative paths like `SCHEMA.md` or `raw/articles/xxx.md` for Wiki writes.
 - Only re-run the skill to generate wiki content when the source content is not already available in the conversation.
 - If `client_file_operations` returns an error, report it truthfully to the user.
+
+### Post-Save: Wiki Ingestion (CRITICAL)
+
+After the raw article is saved to `<WIKI>/wiki/原始资料/文章/`, the wiki ingestion is **not** complete. The raw file exists but `wiki/index.md`, `wiki/概念/`, `wiki/实体/` etc. are still empty. You MUST now perform wiki ingestion using `client_file_operations` (read/write/exists) to process the saved file.
+
+**Step 1 — Orient (read existing wiki state):**
+
+Use `client_file_operations` with `operation="exists"` to check if `wiki/SCHEMA.md` and `wiki/index.md` exist. If they exist, use `operation="read"` to read them:
+```json
+{"operation": "exists", "path": "<WIKI>/wiki/SCHEMA.md"}
+{"operation": "read",   "path": "<WIKI>/wiki/SCHEMA.md"}
+{"operation": "exists", "path": "<WIKI>/wiki/index.md"}
+{"operation": "read",   "path": "<WIKI>/wiki/index.md"}
+```
+This tells you the wiki's domain, tag taxonomy, and what pages already exist.
+
+**Step 2 — Extract concepts and entities:**
+
+From the article just saved, identify 2-5 key **entities** (people, orgs, products, models) and 2-5 key **concepts** (topics, techniques, ideas). Use the Page Thresholds: only create pages for things that are central to the article.
+
+**Step 3 — Create or update wiki pages:**
+
+For each new entity, write a page under `<WIKI>/wiki/实体/`:
+```json
+{
+  "operation": "write",
+  "path": "<WIKI>/wiki/实体/{entity-slug}.md",
+  "content": "---\ntitle: {Entity Name}\ncreated: {YYYY-MM-DD}\nupdated: {YYYY-MM-DD}\ntype: entity\ntags: [from schema]\nsources: [wiki/原始资料/文章/{saved-filename}.md]\n---\n\n## Overview\n{what it is}\n\n## Key Facts\n{bullet points from the article}\n\n## Relationships\n- Related to [[other-entity]]\n\n## Sources\n- [[wiki/原始资料/文章/{saved-filename}]]"
+}
+```
+For each new concept, write a page under `<WIKI>/wiki/概念/`:
+```json
+{
+  "operation": "write",
+  "path": "<WIKI>/wiki/概念/{concept-slug}.md",
+  "content": "---\ntitle: {Concept Name}\ncreated: {YYYY-MM-DD}\nupdated: {YYYY-MM-DD}\ntype: concept\ntags: [from schema]\nsources: [wiki/原始资料/文章/{saved-filename}.md]\n---\n\n## Definition\n{explanation}\n\n## Current State\n{what the article says about it}\n\n## Related Concepts\n- [[other-concept]]\n\n## Sources\n- [[wiki/原始资料/文章/{saved-filename}]]"
+}
+```
+If a page already exists (found in index.md), read it, append new information, bump the `updated` date, and write it back.
+
+**Step 4 — Update index.md:**
+
+Read the current `wiki/index.md` (or create a new one if it doesn't exist). Add each new page under the correct section (实体 / Concepts / etc.), alphabetically. Update the "Total pages" count and "Last updated" date. Write it back via `client_file_operations`.
+
+**Step 5 — Append to log.md:**
+
+Read the current `wiki/log.md` (or create a new one). Append:
+```markdown
+## [{YYYY-MM-DD}] ingest | {Article Title}
+- Saved: wiki/原始资料/文章/{saved-filename}.md
+- Created: wiki/实体/{entity1}.md, wiki/概念/{concept1}.md, ...
+- Updated: wiki/index.md
+```
+Write it back via `client_file_operations`.
+
+**Step 6 — Report to user:**
+
+List every file created or updated during ingestion. This confirms the wiki is now populated with concepts and entities from the article.
+
+**Important:** All file operations in Steps 1-5 use `client_file_operations` (read/write/exists). Do NOT call `skill_execute` again — the earlier rule against re-running `aiset-wechat-mp` still applies. Wiki ingestion is done entirely through `client_file_operations`.
 
 ## Main Workflow
 

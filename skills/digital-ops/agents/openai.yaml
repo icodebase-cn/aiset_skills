@@ -1,0 +1,8 @@
+interface:
+  display_name: "AI数字运营全流程"
+  short_description: "选题雷达、爆款拆解、内容编导、内容复盘、虚拟商品选品、内容预测校准"
+  brand_color: "#C9522D"
+  default_prompt: "Use $digital-ops to help me with Xiaohongshu content operations, virtual product selection, or content prediction calibration."
+
+policy:
+  allow_implicit_invocation: true

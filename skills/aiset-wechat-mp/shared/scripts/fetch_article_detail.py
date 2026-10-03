@@ -26,6 +26,9 @@ def _extract_content_text(payload: dict) -> str:
             data = {}
     if not isinstance(data, dict):
         data = {}
+    # TikHub and archive fallback nest article fields under data.content.
+    if isinstance(data.get("content"), dict) and not data.get("content_text"):
+        data = data["content"]
     content = data.get("content_text") or data.get("content") or ""
     if not content and data.get("content_html"):
         import re
@@ -45,6 +48,9 @@ def payload_to_markdown(payload: dict, url: str) -> str:
             data = {}
     if not isinstance(data, dict):
         data = {}
+    # TikHub and archive fallback nest article fields under data.content.
+    if isinstance(data.get("content"), dict) and not data.get("content_text"):
+        data = data["content"]
 
     title = data.get("title") or data.get("content_title") or "微信文章"
     author = data.get("nick_name") or data.get("author") or ""
@@ -159,7 +165,12 @@ def main():
                 data = json.loads(data)
             except json.JSONDecodeError:
                 data = {}
-        title = (data.get("title") or data.get("content_title") or "article") if isinstance(data, dict) else "article"
+        if not isinstance(data, dict):
+            data = {}
+        # TikHub and archive fallback nest article fields under data.content.
+        if isinstance(data.get("content"), dict) and not data.get("content_text"):
+            data = data["content"]
+        title = data.get("title") or data.get("content_title") or "article"
         markdown = payload_to_markdown(payload, url)
         rel_path, content = prepare_llm_wiki_artifact(markdown, title, kind="article-detail")
         print(f"LLM_WIKI_TARGET_PATH:{rel_path}")

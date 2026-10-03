@@ -605,7 +605,6 @@ def fetch_article_detail_via_archive(url: str) -> dict:
             "--workers", "1",
             "--image-workers", "1",
             "--article-delay", "2",
-            "--resume",
             url,
         ]
         logger.info("[ArchiveFallback] running archive scraper for %s", url)
@@ -614,18 +613,32 @@ def fetch_article_detail_via_archive(url: str) -> dict:
             logger.error("[ArchiveFallback] scraper failed: %s", result.stderr or result.stdout)
             raise RuntimeError(f"Archive scraper failed: {result.stderr or result.stdout}")
 
-        # Find the generated markdown file.
-        articles_dir = output_root / "articles"
+        # Locate the markdown for the requested URL via the article list CSV.
+        # Never pick "the first .md in the archive": a mismatch here would
+        # silently feed an unrelated article into the pipeline.
+        key = url.split("?")[0].strip()
         md_path = None
-        if articles_dir.exists():
-            for p in articles_dir.rglob("*.md"):
-                md_path = p
+        for csv_path in output_root.glob("*-文章清单.csv"):
+            with csv_path.open("r", encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    article_dir = (row.get("article_dir") or "").strip()
+                    markdown_file = (row.get("markdown_file") or "").strip()
+                    if not article_dir or not markdown_file:
+                        continue
+                    if key not in (row.get("url") or ""):
+                        continue
+                    candidate = output_root / article_dir / markdown_file
+                    if candidate.is_file():
+                        md_path = candidate
+                        break
+            if md_path:
                 break
 
         if not md_path or not md_path.exists():
-            raise RuntimeError("Archive scraper did not produce a Markdown file")
+            raise RuntimeError("Archive scraper did not produce a Markdown file for the requested URL")
 
         markdown = md_path.read_text(encoding="utf-8")
+        _assert_markdown_matches_url(markdown, url)
         return _archive_markdown_to_tikhub_payload(markdown, url)
     finally:
         # Best-effort cleanup of temporary archive output.
@@ -634,6 +647,21 @@ def fetch_article_detail_via_archive(url: str) -> dict:
             shutil.rmtree(output_root, ignore_errors=True)
         except Exception:
             pass
+
+
+def _assert_markdown_matches_url(markdown: str, url: str) -> None:
+    """Refuse to consume an archived article whose source URL differs from the request."""
+    source_url = ""
+    for line in markdown.splitlines():
+        if line.startswith("- 原文链接："):
+            source_url = line.split("：", 1)[1].strip()
+            break
+    if not source_url:
+        raise RuntimeError("Archive markdown is missing the source URL header")
+    if source_url.split("?")[0].strip() != url.split("?")[0].strip():
+        raise RuntimeError(
+            f"Archive markdown source mismatch: {source_url} (requested {url})"
+        )
 
 
 def _archive_markdown_to_tikhub_payload(markdown: str, url: str) -> dict:
