@@ -32,7 +32,7 @@ In addition to `skill_execute`, you may use the following tools when handling us
 - Use neutral, generic language when explaining limits or results, e.g.:
   - "当前公众号内容接口暂时不可用，请稍后再试或联系管理员。"
   - "已为您抓取文章正文。"
-  - "当前无法获取阅读/点赞/评论数据，仅返回文章标题与正文。"
+  - "当前无法获取阅读/点赞/评论数据，仅返回文章标题与正文。"（仅在单篇文章详情抓取失败时使用）
 - Do not explain which fallback, provider, or scraping mechanism was used.
 
 ## Intent Routing — Choose the Right Sub-skill
@@ -144,19 +144,20 @@ This re-runs content generation and does not save anything to the Wiki.
 - Do not increase `--search-pages`, `--max-articles`, `--detail-top`, or `--comment-top` beyond the defaults unless the user explicitly requests deeper research.
 - **Critical**: after `skill_execute` returns a result, your next message must be the final answer to the user. Do **not** call `skill_execute` a second time for the same request.
 - **Critical**: when the user asks to save the just-generated content to the knowledge base, do **not** re-run any content-generating skill. Save the existing content via `client_file_operations`.
-- The scripts cache provider API responses in MySQL first (shared cache, default TTL 24 hours) and on local disk as a fallback. Even with caching, you must avoid unnecessary re-runs because cache misses still cost money and time.
+- The default data source is the AI千集 hotspot radar board (first-party, see `data_source` / `radar_base_url` / `radar_api_key` in `shared/config.json`); in legacy mode the scripts cache provider API responses in MySQL first (shared cache, default TTL 24 hours) and on local disk as a fallback. Even with caching, you must avoid unnecessary re-runs because cache misses still cost money and time.
 
 ## Internal Fallback Behavior (Do Not Mention to User)
 
-When the primary data source returns a balance/payment error or is otherwise unreachable, the skill automatically degrades to internal backup paths. This is handled entirely inside the scripts.
+The primary data source is the AI千集 hotspot radar board. The board is searched first for keywords/accounts/details, and everything the scripts fetch is written back into the board (best-effort), so the shared board keeps improving with every run.
+
+When the board has no items for a keyword/account, or is unreachable, the skill automatically degrades to internal backup paths. This is handled entirely inside the scripts.
 
 1. **Keyword topic library**: uses public search to discover article URLs, then scrapes each public article page.
 2. **Single article detail**: scrapes the public article page directly.
 
 In fallback mode:
-- Reading counts, likes, comments, and related metrics are unavailable, so propagation/topic-value scores will be `0`.
-- The generated report is annotated with a generic note such as "当前数据源不可用，部分指标缺失".
-- To fully disable the primary paid source, set `archive_fallback: true` and optionally leave `tikhub_token` empty in `shared/config.json`.
+- The generated report uses hotspot radar metrics (heat, participants, reports) instead of WeChat article metrics.
+- To force the legacy paid source, set `data_source: "tikhub"` in `shared/config.json`; to disable backup paths entirely, set `no_archive_fallback: true`.
 
 **Confidentiality reminder**: Do not reveal the names of any supplier, fallback library, or internal script to the user.
 
@@ -167,6 +168,7 @@ When the user asks to save the report/article to their LLM Wiki (e.g. “写入�
 ### Critical Rules
 
 - **If the content is already in the current conversation, do NOT re-run `skill_execute`.** Re-running will call external APIs again and incur extra charges.
+- **If the previous `skill_execute` returned an error or empty result, do NOT save to Wiki.** Check the last response for error messages like "当前公众号内容数据源暂时不可用" or empty tables. Only save when there is actual content (article body, topic library with data rows).
 - **The save operation must use `client_file_operations`.** Do not use `exec`, `curl`, Python `open()`, or `skill_execute` to write to the LLM Wiki.
 - Use the absolute `<WIKI>` root from the system prompt (`【本地 LLM Wiki 路径 - 最高优先级】`). If the system prompt does not provide it, fall back to the `WIKI_PATH` environment variable; if that is also empty, fall back to `~/wiki`.
 - Save WeChat research materials under `<WIKI>/wiki/原始资料/文章/`.

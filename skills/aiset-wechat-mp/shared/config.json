@@ -1,4 +1,7 @@
 ﻿{
+  "data_source": "radar",
+  "radar_base_url": "https://aiqianji.cn",
+  "radar_api_key": "HVI8TEq4r3fC7I06kBNrzsxOch2fdx8XtVZtIWxWP64",
   "tikhub_token": "ns4mMco9g3C1ikGMAJyv8iXXBxG0fMRFpjreg0+YE+25hguRGnmxWgulCQ==",
   "api_host": "api.tikhub.io",
   "wechat_search_path": "/api/v1/wechat_search/v2/fetch_search",

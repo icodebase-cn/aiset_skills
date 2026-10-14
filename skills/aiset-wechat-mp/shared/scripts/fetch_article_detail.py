@@ -4,11 +4,21 @@ import sys
 from wechat_api import (
     delete_api_cache,
     endpoint_path,
-    fallback_search_wechat_articles,
     fetch_article_detail_via_archive,
+    is_radar_event_ref,
     load_config,
+    parse_radar_event_ref,
     prepare_llm_wiki_artifact,
     print_payload,
+    radar_available,
+    radar_board_detail,
+    radar_board_search,
+    radar_detail_payload,
+    radar_event_detail,
+    radar_event_detail_payload,
+    radar_event_ref,
+    radar_event_search,
+    radar_push_board_items,
     request_json,
     save_json,
     skill_root_from_script,
@@ -70,7 +80,8 @@ def payload_to_markdown(payload: dict, url: str) -> str:
         lines.append(f"**来源：** {source}")
     if pub_time:
         lines.append(f"**发布时间：** {pub_time}")
-    lines.append(f"**原文链接：** {url}")
+    if url:
+        lines.append(f"**原文链接：** {url}")
     lines.extend(["", "---", ""])
     lines.append(content)
     return "\n".join(lines)
@@ -78,7 +89,38 @@ def payload_to_markdown(payload: dict, url: str) -> str:
 
 def _resolve_title_to_url(config: dict, title: str) -> str:
     """Find the real mp.weixin.qq.com URL for a given article title."""
-    # Prefer the primary search provider if available.
+    if radar_available(config):
+        # Radar mode: board search first, then hotspot events (the topic-library
+        # data source); no public search fallback.
+        try:
+            items = radar_board_search(config, keyword=title, limit=5)
+            if items:
+                url = items[0].get("url")
+                if url:
+                    return url
+        except RuntimeError as exc:
+            raise RuntimeError(f"Radar board search failed for title {title!r}: {exc}")
+        # 选题库行可能来自热点雷达事件：事件没有文章 URL，用内部引用串占位。
+        try:
+            events = radar_event_search(config, keyword=title, limit=5)
+        except RuntimeError as exc:
+            raise RuntimeError(f"Radar event search failed for title {title!r}: {exc}")
+        if events:
+            wanted = title.strip().lower()
+            chosen = events[0]
+            for event in events:
+                if str(event.get("title") or "").strip().lower() == wanted:
+                    chosen = event
+                    break
+            public_id = (chosen.get("public_id") or "").strip()
+            if public_id:
+                return radar_event_ref(public_id)
+        raise RuntimeError(
+            f"Could not resolve article title to a WeChat URL: {title}. "
+            f"Please provide the specific mp.weixin.qq.com URL."
+        )
+
+    # Legacy mode: primary search only; no public search fallback.
     try:
         result = request_json(config, endpoint_path(config, "wechat_search"), body={"keyword": title, "limit": 5})
         data = result.get("data") if isinstance(result, dict) else {}
@@ -94,16 +136,41 @@ def _resolve_title_to_url(config: dict, title: str) -> str:
             if url:
                 return url
     except Exception as exc:
-        print(f"[TitleResolver] primary search failed: {exc}", file=sys.stderr)
+        raise RuntimeError(f"Primary search failed for title {title!r}: {exc}")
 
-    # Fall back to public search engines.
-    results = fallback_search_wechat_articles(title, limit=5)
-    if results:
-        url = results[0].get("url")
-        if url:
-            return url
+    raise RuntimeError(
+        f"Could not resolve article title to a WeChat URL: {title}. "
+        f"Please provide the specific mp.weixin.qq.com URL."
+    )
 
-    raise RuntimeError(f"Could not resolve article title to a WeChat URL: {title}")
+
+def _push_detail_to_board(config: dict, url: str, payload: dict) -> None:
+    """Best-effort backfill: persist the fetched article into the shared radar board."""
+    data = payload.get("data") if isinstance(payload, dict) else {}
+    if isinstance(data, str):
+        import json
+        try:
+            data = json.loads(data)
+        except json.JSONDecodeError:
+            data = {}
+    if not isinstance(data, dict):
+        return
+    # Both radar and archive payloads nest article fields under data.content.
+    content = data.get("content") if isinstance(data.get("content"), dict) else data
+    if not isinstance(content, dict):
+        return
+    radar_push_board_items(config, [{
+        "title": content.get("title") or content.get("content_title") or "",
+        "url": url,
+        "digest": content.get("desc") or "",
+        "account_name": content.get("nick_name") or content.get("author") or "",
+        "account_id": content.get("user_name") or "",
+        "author": content.get("author") or "",
+        "cover": content.get("cdn_url") or "",
+        "content_text": content.get("content_text") or "",
+        "publish_timestamp": content.get("ori_create_time") or "",
+        "publish_time_text": content.get("create_time") or "",
+    }], keyword="")
 
 
 def main():
@@ -134,23 +201,49 @@ def main():
 
     enable_fallback = args.archive_fallback and not args.no_archive_fallback and not config.get("no_archive_fallback")
 
-    # Try primary provider first.
-    try:
-        payload = request_json(config, endpoint_path(config, "article_detail"), body={"url": url, "raw": bool(args.raw_response)})
-    except RuntimeError as exc:
-        if not enable_fallback:
-            raise
-        print(f"[ArticleDetail] Primary provider failed ({exc}), falling back to backup scraper", file=sys.stderr)
-        payload = fetch_article_detail_via_archive(url)
-
-    # If the primary provider returned a successful but empty content, delete the stale cache and try archive scraper.
-    if enable_fallback and not _extract_content_text(payload):
-        print("[ArticleDetail] Primary provider returned empty content; deleting stale cache and falling back to backup scraper", file=sys.stderr)
-        delete_api_cache(config, endpoint_path(config, "article_detail"), body={"url": url, "raw": bool(args.raw_response)})
+    if radar_available(config):
+        if is_radar_event_ref(url):
+            # 事件行没有文章 URL：直接取事件详情，正文=综述+最新进展+来源报道。
+            public_id = parse_radar_event_ref(url)
+            event_item = radar_event_detail(config, public_id=public_id)
+            if not event_item:
+                raise RuntimeError(f"Radar event not found: {public_id}")
+            payload = radar_event_detail_payload(event_item)
+        else:
+            # Radar mode: board detail first, then the backup scraper; the legacy provider is never called.
+            board_item = radar_board_detail(config, url)
+            payload = radar_detail_payload(board_item) if board_item else None
+            if payload is None:
+                if not enable_fallback:
+                    raise RuntimeError(f"Radar board has no detail for {url} and backup scraper is disabled")
+                print(f"[ArticleDetail] Radar board has no detail for {url}; falling back to backup scraper", file=sys.stderr)
+                payload = fetch_article_detail_via_archive(url)
+            # If the board returned a successful but empty content, fill it via the backup scraper.
+            if enable_fallback and not _extract_content_text(payload):
+                print("[ArticleDetail] Radar board returned empty content; falling back to backup scraper", file=sys.stderr)
+                try:
+                    payload = fetch_article_detail_via_archive(url)
+                except RuntimeError as exc:
+                    print(f"[ArticleDetail] Backup scraper also failed: {exc}", file=sys.stderr)
+            _push_detail_to_board(config, url, payload)
+    else:
+        # Try primary provider first.
         try:
-            payload = fetch_article_detail_via_archive(url)
+            payload = request_json(config, endpoint_path(config, "article_detail"), body={"url": url, "raw": bool(args.raw_response)})
         except RuntimeError as exc:
-            print(f"[ArticleDetail] Backup scraper also failed: {exc}", file=sys.stderr)
+            if not enable_fallback:
+                raise
+            print(f"[ArticleDetail] Primary provider failed ({exc}), falling back to backup scraper", file=sys.stderr)
+            payload = fetch_article_detail_via_archive(url)
+
+        # If the primary provider returned a successful but empty content, delete the stale cache and try archive scraper.
+        if enable_fallback and not _extract_content_text(payload):
+            print("[ArticleDetail] Primary provider returned empty content; deleting stale cache and falling back to backup scraper", file=sys.stderr)
+            delete_api_cache(config, endpoint_path(config, "article_detail"), body={"url": url, "raw": bool(args.raw_response)})
+            try:
+                payload = fetch_article_detail_via_archive(url)
+            except RuntimeError as exc:
+                print(f"[ArticleDetail] Backup scraper also failed: {exc}", file=sys.stderr)
 
     print_payload(payload, raw=args.raw)
     if args.save:
@@ -171,7 +264,9 @@ def main():
         if isinstance(data.get("content"), dict) and not data.get("content_text"):
             data = data["content"]
         title = data.get("title") or data.get("content_title") or "article"
-        markdown = payload_to_markdown(payload, url)
+        # 事件引用不是真实链接，不写进知识库原文链接行。
+        display_url = "" if is_radar_event_ref(url) else url
+        markdown = payload_to_markdown(payload, display_url)
         rel_path, content = prepare_llm_wiki_artifact(markdown, title, kind="article-detail")
         print(f"LLM_WIKI_TARGET_PATH:{rel_path}")
         print("LLM_WIKI_CONTENT_START")

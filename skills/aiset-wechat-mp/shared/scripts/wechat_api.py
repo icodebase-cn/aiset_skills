@@ -436,6 +436,256 @@ def request_json(config: dict, path: str, body: dict | None = None, method: str 
     raise RuntimeError(f"HTTP {last_status} from {host}{path}: {safe_text}")
 
 
+# ---------------------------------------------------------------------------
+# 热点雷达客户端（article_operations 事件 + 公众号榜单，替代第三方榜单接口）
+# ---------------------------------------------------------------------------
+
+RADAR_DEFAULT_BASE_URL = "https://aiqianji.cn"
+RADAR_EVENTS_PATH = "/api/open/hotspot/events"
+RADAR_EVENTS_DETAIL_PATH = "/api/open/hotspot/events/detail"
+RADAR_BOARD_PATH = "/api/open/hotspot/wechat-board"
+RADAR_BOARD_ITEMS_PATH = "/api/open/hotspot/wechat-board/items"
+RADAR_BOARD_DETAIL_PATH = "/api/open/hotspot/wechat-board/detail"
+
+
+def radar_available(config: dict) -> bool:
+    """雷达数据源是否可用：显式配置 radar_api_key 且未强制旧数据源。"""
+    if str(config.get("data_source", "radar") or "radar").lower() == "tikhub":
+        return False
+    return bool((config.get("radar_api_key") or "").strip())
+
+
+def _radar_target(config: dict, path: str) -> tuple:
+    """解析 (scheme, host, prefix+path)。支持带路径前缀的反代部署。"""
+    base = (config.get("radar_base_url") or RADAR_DEFAULT_BASE_URL).strip().rstrip("/")
+    if "//" not in base:
+        base = "https://" + base
+    parsed = urlparse(base)
+    scheme = parsed.scheme or "https"
+    host = parsed.netloc or parsed.path
+    prefix = parsed.path.rstrip("/") if parsed.netloc else ""
+    return scheme, host, prefix + path
+
+
+def radar_request(config: dict, path: str, params: dict | None = None, body: dict | None = None,
+                  method: str = "GET", timeout: int = 30) -> dict:
+    """调用热点雷达开放接口；失败抛 RuntimeError（与 request_json 一致，便于复用兜底逻辑）。"""
+    key = (config.get("radar_api_key") or "").strip()
+    scheme, host, target = _radar_target(config, path)
+    if params:
+        query = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None and v != ""})
+        if query:
+            target = f"{target}?{query}"
+    payload = "" if body is None else json.dumps(body, ensure_ascii=False)
+    headers = {"X-API-Key": key, "Accept": "application/json"}
+    if method.upper() != "GET":
+        headers["Content-Type"] = "application/json"
+    conn_cls = http.client.HTTPSConnection if scheme == "https" else http.client.HTTPConnection
+    conn = conn_cls(host, timeout=timeout)
+    status = 0
+    text = ""
+    try:
+        conn.request(method.upper(), target, payload.encode("utf-8") if payload else "", headers)
+        res = conn.getresponse()
+        status = res.status
+        text = res.read().decode("utf-8")
+    except (http.client.HTTPException, OSError) as e:
+        raise RuntimeError(f"radar request failed {method.upper()} {host}{target}: {e}")
+    finally:
+        conn.close()
+    logger.info("[Radar] %s %s status=%d len=%d", method.upper(), target, status, len(text))
+    if status >= 400:
+        raise RuntimeError(f"radar HTTP {status} for {target}: {text[:300]}")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return {"raw": text}
+
+
+def radar_board_search(config: dict, keyword: str = "", account: str = "", sort: str = "score", limit: int = 20) -> list:
+    """榜单检索；任何失败抛 RuntimeError，由调用方决定兜底。"""
+    resp = radar_request(config, RADAR_BOARD_PATH,
+                         params={"keyword": keyword, "account": account, "sort": sort, "limit": limit})
+    items = resp.get("items")
+    return items if isinstance(items, list) else []
+
+
+def radar_event_search(config: dict, keyword: str = "", sort: str = "score", limit: int = 20) -> list:
+    """事件检索（热点雷达 Story）；任何失败抛 RuntimeError。"""
+    resp = radar_request(config, RADAR_EVENTS_PATH,
+                         params={"keyword": keyword, "sort": sort, "limit": limit})
+    items = resp.get("items")
+    return items if isinstance(items, list) else []
+
+
+def radar_event_detail(config: dict, public_id: str = "", item_id: str = "") -> dict | None:
+    """按 public_id 或 id 查事件详情；404/错误返回 None。"""
+    try:
+        resp = radar_request(config, RADAR_EVENTS_DETAIL_PATH,
+                             params={"public_id": public_id, "id": item_id})
+    except RuntimeError as exc:
+        logger.info("[Radar] event detail miss: %s", exc)
+        return None
+    item = resp.get("item")
+    return item if isinstance(item, dict) else None
+
+
+# 事件没有外部文章链接，详情链路内部用该前缀的引用串占位（LLM/用户不可见）。
+RADAR_EVENT_URL_PREFIX = "radar-event://"
+
+
+def radar_event_ref(public_id: str) -> str:
+    """事件 → 内部引用串，供 wechat-article-detail 链路传递事件标识。"""
+    return f"{RADAR_EVENT_URL_PREFIX}{public_id}"
+
+
+def is_radar_event_ref(value: str) -> bool:
+    return bool(value) and str(value).startswith(RADAR_EVENT_URL_PREFIX)
+
+
+def parse_radar_event_ref(value: str) -> str:
+    return str(value)[len(RADAR_EVENT_URL_PREFIX):] if is_radar_event_ref(value) else ""
+
+
+def radar_event_detail_payload(item: dict) -> dict:
+    """事件详情 → 主详情接口形状，merge_detail/payload_to_markdown 直接可用。
+
+    事件没有公众号正文，"正文"= 事件综述 + 最新进展 + 来源报道列表。
+    """
+    title = item.get("title") or ""
+    digest = clean_text(item.get("digest"))
+    latest = (item.get("latest") or "").strip()
+    lines = []
+    if digest:
+        lines.extend(["## 事件综述", "", item.get("digest") or "", ""])
+    if latest:
+        lines.extend(["## 最新进展", "", latest, ""])
+    reports = item.get("reports") if isinstance(item.get("reports"), list) else []
+    usable = [r for r in reports if isinstance(r, dict) and (r.get("title") or r.get("summary"))]
+    if usable:
+        lines.extend(["## 来源报道", ""])
+        for r in usable[:20]:
+            head = clean_text(r.get("title")) or clean_text(r.get("summary"))[:60]
+            meta = " / ".join(p for p in (clean_text(r.get("source_name")),
+                                           (r.get("at") or "").replace("T", " ")[:16]) if p)
+            url = (r.get("url") or "").strip()
+            lines.append(f"- {head}" + (f"（{meta}）" if meta else "") + (f"：{url}" if url else ""))
+        lines.append("")
+    content_text = "\n".join(lines).strip() or digest or latest
+    pub = str(item.get("latest_at") or item.get("first_report_at") or "")
+    return {"data": {"content": {
+        "title": title,
+        "nick_name": "",
+        "user_name": "",
+        "author": "",
+        "desc": digest[:500],
+        "create_time": pub.replace("T", " ")[:19],
+        "ori_create_time": pub,
+        "cdn_url": "",
+        "content_text": content_text,
+    }}}
+
+
+def radar_board_detail(config: dict, url: str) -> dict | None:
+    """按 url 查榜单详情；404/错误返回 None（ best-effort ）。"""
+    try:
+        resp = radar_request(config, RADAR_BOARD_DETAIL_PATH, params={"url": url})
+    except RuntimeError as exc:
+        logger.info("[Radar] board detail miss for %s: %s", url, exc)
+        return None
+    item = resp.get("item")
+    return item if isinstance(item, dict) else None
+
+
+def radar_push_board_items(config: dict, rows: list, keyword: str = "") -> bool:
+    """把抓到的公众号文章回灌雷达榜单，沉淀为共享榜单数据。best-effort，失败不影响主流程。"""
+    items = []
+    for row in rows:
+        url = (row.get("url") or "").strip()
+        if not url:
+            continue
+        # 0 means "unknown" in this pipeline; never push zeros over real values.
+        metrics = {k: v for k in METRIC_KEYS if (v := count_to_int(row.get(k))) > 0}
+        keywords = list(dict.fromkeys(kw for kw in (keyword, row.get("keyword") or "") if kw))
+        score = row.get("topic_value_score_raw")
+        items.append({
+            "title": row.get("title") or row.get("detail_title") or url,
+            "url": url,
+            "digest": row.get("digest") or row.get("content_desc") or "",
+            "account_name": row.get("account_name") or "",
+            "account_id": row.get("gh_username") or row.get("account") or "",
+            "author": row.get("author") or "",
+            "cover": row.get("cover") or "",
+            "keywords": keywords,
+            "metrics": metrics or None,
+            "score": float(score) if isinstance(score, (int, float)) else None,
+            "content_text": row.get("content_text") or "",
+            "publish_time": row.get("publish_timestamp") or row.get("publish_time_text") or "",
+        })
+    if not items:
+        return False
+    try:
+        result = radar_request(config, RADAR_BOARD_ITEMS_PATH, body={"items": items}, method="POST")
+        logger.info("[Radar] pushed %d board items: %s", len(items), result)
+        return True
+    except RuntimeError as exc:
+        logger.warning("[Radar] push board items failed: %s", exc)
+        return False
+
+
+def radar_board_to_search_payload(items: list, keyword: str = "") -> dict:
+    """榜单条目 → 主搜索接口形状，供 article_from_search_item 归一化。"""
+    out_items = [{
+        "title": it.get("title") or "",
+        "desc": it.get("digest") or "",
+        "url": it.get("url") or "",
+        "docID": it.get("id") or "",
+    } for it in items if isinstance(it, dict)]
+    return {"data": {"items": out_items, "radar_board": True, "keyword": keyword}}
+
+
+def radar_board_row(item: dict, keyword: str = "") -> dict:
+    """榜单条目 → 选题库行。带指标直接评分；指标全缺时回退榜单分，保证排序可用。"""
+    metrics = item.get("metrics") if isinstance(item.get("metrics"), dict) else {}
+    row = {
+        "source": "radar_board",
+        "keyword": keyword,
+        "title": clean_text(item.get("title")),
+        "digest": clean_text(item.get("digest")),
+        "url": item.get("url") or "",
+        "account": item.get("account_id") or "",
+        "account_name": clean_text(item.get("account_name")),
+        "gh_username": item.get("account_id") or "",
+        "cover": item.get("cover") or "",
+        "publish_time_text": (item.get("publish_time") or "").replace("T", " ")[:19],
+        "publish_timestamp": item.get("publish_time") or "",
+    }
+    for key in METRIC_KEYS:
+        row[key] = count_to_int(metrics.get(key))
+    row.update(article_scores({k: row[k] for k in METRIC_KEYS}))
+    if not any(row.get(k) for k in METRIC_KEYS):
+        score = item.get("score")
+        if isinstance(score, (int, float)) and score > 0:
+            row["propagation_score_raw"] = float(score)
+            row["topic_value_score_raw"] = float(score)
+    return row
+
+
+def radar_detail_payload(item: dict) -> dict:
+    """榜单详情 → 主详情接口形状，merge_detail 直接可用。"""
+    return {"data": {"content": {
+        "title": item.get("title") or "",
+        "nick_name": clean_text(item.get("account_name")),
+        "user_name": item.get("account_id") or "",
+        "author": clean_text(item.get("author")),
+        "desc": clean_text(item.get("digest"))[:500],
+        "create_time": (item.get("publish_time") or "").replace("T", " ")[:19],
+        "ori_create_time": item.get("publish_time") or "",
+        "cdn_url": item.get("cover") or "",
+        "content_text": item.get("content_text") or "",
+    }}}
+
+
 def _fetch_html(url: str, data: bytes | None = None, timeout: int = 20) -> str:
     headers = {
         "User-Agent": (
@@ -447,141 +697,6 @@ def _fetch_html(url: str, data: bytes | None = None, timeout: int = 20) -> str:
     req = urllib.request.Request(url, data=data, headers=headers, method="POST" if data else "GET")
     with urllib.request.urlopen(req, timeout=timeout) as response:
         return response.read().decode("utf-8", errors="replace")
-
-
-def _parse_duckduckgo_results(html_text: str, limit: int) -> list[dict]:
-    results = []
-    seen_urls = set()
-    for block in re.split(r'<div class="result[^"]*"[^>]*>', html_text):
-        if '<a class="result__a"' not in block:
-            continue
-        title_match = re.search(r'<a class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', block, re.S)
-        if not title_match:
-            continue
-        href = html.unescape(title_match.group(1))
-        title = re.sub(r"<[^>]+>", "", title_match.group(2)).strip()
-
-        url_match = re.search(r'<a class="result__url"[^>]*href="([^"]+)"', block)
-        display_url = html.unescape(url_match.group(1)) if url_match else ""
-
-        if href.startswith("//"):
-            href = "https:" + href
-        if href.startswith("/"):
-            href = urllib.parse.urljoin("https://html.duckduckgo.com/", href)
-
-        parsed_href = urllib.parse.urlparse(href)
-        if parsed_href.netloc == "duckduckgo.com" or parsed_href.netloc.endswith("duckduckgo.com"):
-            qs = urllib.parse.parse_qs(parsed_href.query)
-            redirect_urls = qs.get("uddg") or qs.get("q")
-            if redirect_urls:
-                href = urllib.parse.unquote(redirect_urls[0])
-
-        if display_url and "mp.weixin.qq.com" in display_url:
-            href = display_url
-
-        if "mp.weixin.qq.com" not in href:
-            continue
-
-        href = href.split("#")[0]
-        if href in seen_urls:
-            continue
-        seen_urls.add(href)
-
-        snippet_match = re.search(r'<div class="result__snippet">(.*?)</div>', block, re.S)
-        snippet = re.sub(r"<[^>]+>", "", snippet_match.group(1)).strip() if snippet_match else ""
-
-        results.append({"title": title, "url": href, "digest": snippet})
-        if len(results) >= limit:
-            break
-    return results
-
-
-def _decode_bing_redirect(value: str) -> str:
-    """Decode Bing's redirect parameter (URL-safe base64 of URL-encoded URL or plain URL)."""
-    value = urllib.parse.unquote(value)
-    # Bing often base64-encodes the URL using URL-safe alphabet.
-    padded = value + "=" * (-len(value) % 4)
-    try:
-        decoded = base64.urlsafe_b64decode(padded).decode("utf-8", errors="replace")
-        if decoded.startswith("http"):
-            return urllib.parse.unquote(decoded)
-    except Exception:
-        pass
-    # If it was not base64, return as-is if it already looks like a URL.
-    return value
-
-
-def _parse_bing_results(html_text: str, limit: int) -> list[dict]:
-    results = []
-    seen_urls = set()
-    # Bing results are <li class="b_algo">. Title link: <a target="_blank" href="...">
-    for block in re.split(r'<li class="b_algo"[^>]*>', html_text):
-        title_match = re.search(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', block, re.S)
-        if not title_match:
-            continue
-        href = html.unescape(title_match.group(1))
-        title = re.sub(r"<[^>]+>", "", title_match.group(2)).strip()
-
-        if href.startswith("/"):
-            href = urllib.parse.urljoin("https://www.bing.com/", href)
-        parsed = urllib.parse.urlparse(href)
-        if parsed.netloc == "www.bing.com" or parsed.netloc.endswith("bing.com"):
-            qs = urllib.parse.parse_qs(parsed.query)
-            redirect_urls = qs.get("u") or qs.get("q")
-            if redirect_urls:
-                href = _decode_bing_redirect(redirect_urls[0])
-
-        if "mp.weixin.qq.com" not in href:
-            continue
-
-        href = href.split("#")[0]
-        if href in seen_urls:
-            continue
-        seen_urls.add(href)
-
-        snippet_match = re.search(r'<p>(.*?)</p>', block, re.S)
-        snippet = re.sub(r"<[^>]+>", "", snippet_match.group(1)).strip() if snippet_match else ""
-
-        results.append({"title": title, "url": href, "digest": snippet})
-        if len(results) >= limit:
-            break
-    return results
-
-
-def fallback_search_wechat_articles(keyword: str, limit: int = 10, engine: str = "duckduckgo") -> list[dict]:
-    """Search WeChat article URLs via public search engine when the primary provider is unavailable.
-
-    Supports ``duckduckgo`` (default) and ``bing``. Returns a list of dicts compatible
-    with primary-provider search items: ``{"title": ..., "url": ..., "digest": ...}``.
-
-    This is a best-effort fallback: public search engines may rate-limit or block
-    automated requests. If no results are found, callers should ask the user for URLs.
-    """
-    query = f"site:mp.weixin.qq.com {keyword}"
-    engines = [engine, "bing"] if engine == "duckduckgo" else [engine, "duckduckgo"]
-
-    for current_engine in engines:
-        try:
-            if current_engine == "duckduckgo":
-                logger.info("[SearchFallback] DuckDuckGo search for keyword: %s", keyword)
-                data = urllib.parse.urlencode({"q": query, "kl": "zh-cn"}).encode("utf-8")
-                html_text = _fetch_html("https://html.duckduckgo.com/html/", data=data)
-                results = _parse_duckduckgo_results(html_text, limit)
-            else:
-                logger.info("[SearchFallback] Bing search for keyword: %s", keyword)
-                url = f"https://www.bing.com/search?q={quote_plus(query)}&setmkt=zh-CN&setlang=zh-Hans"
-                html_text = _fetch_html(url)
-                results = _parse_bing_results(html_text, limit)
-
-            logger.info("[SearchFallback] %s found %d unique WeChat URLs for %s", current_engine, len(results), keyword)
-            if results:
-                return results
-        except urllib.error.URLError as exc:
-            logger.error("[SearchFallback] %s request failed: %s", current_engine, exc)
-        except Exception as exc:
-            logger.error("[SearchFallback] %s parser failed: %s", current_engine, exc)
-
-    return []
 
 
 def fetch_article_detail_via_archive(url: str) -> dict:

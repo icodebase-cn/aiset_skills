@@ -1,6 +1,17 @@
 import argparse
+import sys
 
-from wechat_api import endpoint_path, load_config, print_payload, request_json, save_json, skill_root_from_script
+from wechat_api import (
+    endpoint_path,
+    load_config,
+    print_payload,
+    radar_available,
+    radar_board_to_search_payload,
+    radar_event_search,
+    request_json,
+    save_json,
+    skill_root_from_script,
+)
 
 
 def main():
@@ -18,6 +29,48 @@ def main():
 
     skill_root = skill_root_from_script(__file__)
     config = load_config(skill_root)
+
+    if radar_available(config) and args.business_type == "article":
+        # 热点雷达事件（Story）作为榜单数据源
+        radar_sort = "time" if args.sort == "latest" else "score"
+        items = []
+        try:
+            items = radar_event_search(config, keyword=args.keyword, sort=radar_sort, limit=args.limit or 20)
+        except RuntimeError as exc:
+            raise RuntimeError(f"Radar event search failed for keyword {args.keyword!r}: {exc}")
+        if not items:
+            raise RuntimeError(
+                f"Radar has no events for keyword {args.keyword!r}. "
+                f"Please provide specific mp.weixin.qq.com article URLs."
+            )
+        # 将事件转换为搜索 payload 格式
+        payload = {
+            "data": {
+                "items": [
+                    {
+                        "title": item.get("title", ""),
+                        "url": item.get("url", ""),  # 事件详情页链接（aiqianji.cn）
+                        "digest": item.get("digest", ""),
+                        "public_id": item.get("public_id", ""),
+                        # 热度指标
+                        "heat": item.get("heat", 0),
+                        "heat_prev": item.get("heat_prev", 0),
+                        "is_declining": item.get("is_declining", False),
+                        "participants": item.get("participants", 0),
+                        "reports": item.get("reports", 0),
+                    }
+                    for item in items
+                ],
+                "keyword": args.keyword,
+                "source": "radar_events",
+            }
+        }
+        print_payload(payload, raw=args.raw)
+        if args.save:
+            output_path = save_json(skill_root, "wechat_search", payload, f"{args.business_type}_{args.keyword}")
+            print(f"WECHAT_SEARCH_PATH:{output_path}")
+        return
+
     body = {
         "keyword": args.keyword,
         "business_type": args.business_type,
