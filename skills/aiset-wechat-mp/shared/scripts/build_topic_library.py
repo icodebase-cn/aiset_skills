@@ -30,6 +30,9 @@ from wechat_api import (
     skill_root_from_script,
     timestamp,
     write_csv,
+    sogou_channel_enabled,
+    sogou_resolve_urls,
+    sogou_search_items,
 )
 
 
@@ -69,11 +72,62 @@ def dedupe_articles(rows: list[dict]) -> list[dict]:
     return output
 
 
+def collect_by_keyword_sogou(config: dict, keyword: str, pages: int, sort: str, publish_time: str):
+    """首选通道：搜狗微信搜索采集选题行。
+
+    成功返回 (rows, raw_paths, limited_mode)；不可用/失败返回 None，由调用方降级。
+    搜狗跳转链会先解析成真实 mp 链接再交给 article_from_search_item 归一化
+    （extract_urls() 只认 mp.weixin.qq.com/s 域，不解析会导致 url 落空）。
+    """
+    if not sogou_channel_enabled(config):
+        return None
+    skill_root = skill_root_from_script(__file__)
+    try:
+        items = sogou_search_items(
+            config, keyword, pages=max(int(pages or 1), 1),
+            sort=sort, publish_time=publish_time,
+        )
+    except Exception as exc:  # noqa: BLE001  SogouUnavailable / SogouCaptchaRequired
+        print(f"[TopicLibrary] sogou channel unavailable, falling back: {exc}", file=sys.stderr)
+        return None
+    if not items:
+        print("[TopicLibrary] sogou channel returned 0 items, falling back", file=sys.stderr)
+        return None
+    # 选题库要长期保存，搜狗跳转链 token 几十分钟即过期，必须先换真实链接
+    try:
+        items = sogou_resolve_urls(config, items, limit=int(config.get("sogou_resolve_limit") or 20))
+    except Exception as exc:  # noqa: BLE001  解析失败不致命，仍可用跳转链
+        print(f"[TopicLibrary] sogou url resolve failed (ignored): {exc}", file=sys.stderr)
+
+    rows = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        row = article_from_search_item(item, keyword)
+        if not row.get("account_name") and item.get("account_name"):
+            row["account_name"] = clean_text(item.get("account_name"))
+        if item.get("publish_time_text"):
+            row.setdefault("publish_time_text", item.get("publish_time_text"))
+        rows.append(row)
+
+    raw_paths = [save_json(
+        skill_root, "topic_search_sogou",
+        {"source": "sogou_wechat", "keyword": keyword, "items": items}, keyword,
+    )]
+    print(f"[TopicLibrary] sogou channel hit: {len(rows)} rows", file=sys.stderr)
+    return dedupe_articles(rows), raw_paths, False
+
+
 def collect_by_keyword(config: dict, keyword: str, pages: int, sort: str, publish_time: str) -> tuple[list[dict], list[Path], bool]:
     """Returns (rows, raw_paths, limited_mode).
 
     limited_mode is always False now. Radar miss raises RuntimeError directly.
     """
+    # ---- 首选通道：搜狗微信搜索（失败自动降级到雷达 / 付费接口）----
+    sogou_result = collect_by_keyword_sogou(config, keyword, pages, sort, publish_time)
+    if sogou_result is not None:
+        return sogou_result
+
     skill_root = skill_root_from_script(__file__)
     rows = []
     raw_paths = []

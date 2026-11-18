@@ -25,6 +25,7 @@ SCRIPT_MAP = {
     "wechat-article-stats": "fetch_article_stats.py",
     "wechat-article-comments": "fetch_article_comments.py",
     "wechat-comment-replies": "fetch_comment_replies.py",
+    "wechat-sogou-search": "sogou_wechat.py",
 }
 
 DEFAULT_SUB_SKILL = "wechat-topic-library"

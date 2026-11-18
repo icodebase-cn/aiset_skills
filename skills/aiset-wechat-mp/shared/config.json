@@ -1,5 +1,9 @@
 ﻿{
   "data_source": "radar",
+  "search_channel": "sogou",
+  "sogou_pages": 2,
+  "sogou_resolve_limit": 20,
+  "sogou_timeout": 180,
   "radar_base_url": "https://aiqianji.cn",
   "radar_api_key": "HVI8TEq4r3fC7I06kBNrzsxOch2fdx8XtVZtIWxWP64",
   "tikhub_token": "ns4mMco9g3C1ikGMAJyv8iXXBxG0fMRFpjreg0+YE+25hguRGnmxWgulCQ==",
@@ -15,4 +19,3 @@
   "enable_mysql_cache": true,
   "mysql_url": ""
 }
-

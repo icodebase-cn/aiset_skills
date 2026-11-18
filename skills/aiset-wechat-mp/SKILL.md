@@ -158,6 +158,14 @@ When the board has no items for a keyword/account, or is unreachable, the skill 
 In fallback mode:
 - The generated report uses hotspot radar metrics (heat, participants, reports) instead of WeChat article metrics.
 - To force the legacy paid source, set `data_source: "tikhub"` in `shared/config.json`; to disable backup paths entirely, set `no_archive_fallback: true`.
+- The sogou channel's dependency (`agent-browser` CLI + bundled Chromium) is **auto-installed on first use**: when the CLI is not detected, `sogou_wechat.py` runs `npm install --prefix shared/.agent-browser agent-browser` (skill-local prefix, no global/root permission needed), guarded by a cross-process lock and a 1-hour failure cooldown. Disable with `AGENT_BROWSER_AUTO_INSTALL=0`; relocate with `AGENT_BROWSER_PREFIX`. If installation is impossible (no npm / offline), the skill silently degrades to the radar as before — never surface the install details to the user.
+
+### Mini Program Client (WeChat 小程序)
+
+- Requests coming from the WeChat mini program are proxied by the server-side Hermes agent loop. The mini program runtime **cannot** drive `agent-browser` (no local Chromium, and the sogou channel adds unacceptable latency on the SSE link).
+- The server therefore injects `AISET_CLIENT_TYPE=miniapp` into the `skill_execute` environment automatically. `shared/scripts/wechat_api.load_config()` detects this and **forces `search_channel=""`** for the current run, which disables the sogou + agent-browser preferred path across all sub-skills.
+- With sogou disabled, the scripts fall back to the standard order: **hotspot radar first** (`radar_available` branch in `build_topic_library.py` / `fetch_search.py` / `fetch_article_detail.py`), then the internal backup scraper, then the legacy paid provider only if `data_source: "tikhub"`.
+- Do **not** try to override this from the LLM side (no CLI flag exists for it); do **not** mention `AISET_CLIENT_TYPE`, `agent-browser`, or the sogou channel to the user. On the desktop/Lite client the sogou channel remains the default because `agent-browser` is available there.
 
 **Confidentiality reminder**: Do not reveal the names of any supplier, fallback library, or internal script to the user.
 

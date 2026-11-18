@@ -80,6 +80,20 @@ def load_config(skill_root: Path) -> dict:
         raise ValueError(
             "Fill primary provider token in shared/config.json first, or set archive_fallback=true to use backup mode without the primary provider"
         )
+    # 小程序客户端跑在服务端 Hermes 代理链路里，agent-browser CLI 通常不可用（且搜狗通道
+    # 会额外拖慢响应）。服务端会通过 AISET_CLIENT_TYPE=miniapp 显式告知，此时强制关掉
+    # sogou 通道，让脚本直接走热点雷达（radar_available 分支）。
+    client_type = (os.environ.get("AISET_CLIENT_TYPE") or "").strip().lower()
+    if client_type in {"miniapp", "mini", "wechat_mini", "wechat-mini"}:
+        original_channel = str(config.get("search_channel") or "").strip()
+        if original_channel:
+            print(
+                f"[load_config] AISET_CLIENT_TYPE={client_type} 检测到小程序客户端，"
+                f"忽略 search_channel={original_channel!r}，强制走热点雷达。",
+                file=sys.stderr,
+            )
+        config["search_channel"] = ""
+        config["_client_type"] = client_type
     return config
 
 
@@ -453,6 +467,131 @@ def radar_available(config: dict) -> bool:
     if str(config.get("data_source", "radar") or "radar").lower() == "tikhub":
         return False
     return bool((config.get("radar_api_key") or "").strip())
+
+
+# --------------------------------------------------------------------------- #
+# 搜狗微信搜索通道（agent-browser 驱动真实浏览器）——首选通道
+# --------------------------------------------------------------------------- #
+# 设计要点：
+# 1. `search_channel` 显式为 "sogou" 时才启用，保证老部署（未配置该键）行为不变。
+# 2. 搜狗条目的 url 是 https://weixin.sogou.com/link?url=<加密串> 临时跳转链，
+#    token 几十分钟即过期，因此**必须**用 sogou_resolve_urls() 换成真实
+#    mp.weixin.qq.com 链接后才能落盘/交给详情接口（extract_urls() 只认 mp 域）。
+# 3. agent-browser 不可用 / 触发 antispider 验证码时抛 SogouUnavailable，
+#    调用方一律捕获后降级到雷达或付费接口，不得把异常直接抛给用户。
+
+_SOGOU_MODULE = None
+_SOGOU_UNAVAILABLE_REASON = ""
+
+
+def sogou_channel_enabled(config: dict) -> bool:
+    """搜狗通道是否启用（只看配置，不检测 CLI 是否安装）。"""
+    channel = str(config.get("search_channel", "") or "").strip().lower()
+    return channel in {"sogou", "sogou_first", "sogou-first"}
+
+
+def sogou_module():
+    """懒加载 sogou_wechat 模块。不可用时抛 RuntimeError（调用方应降级）。"""
+    global _SOGOU_MODULE, _SOGOU_UNAVAILABLE_REASON
+    if _SOGOU_MODULE is not None:
+        return _SOGOU_MODULE
+    if _SOGOU_UNAVAILABLE_REASON:
+        raise RuntimeError(_SOGOU_UNAVAILABLE_REASON)
+    try:
+        import sogou_wechat as mod  # noqa: PLC0415  同目录脚本，按需加载
+    except Exception as exc:  # noqa: BLE001
+        _SOGOU_UNAVAILABLE_REASON = f"sogou channel import failed: {exc}"
+        raise RuntimeError(_SOGOU_UNAVAILABLE_REASON) from exc
+    if not mod.available():
+        _SOGOU_UNAVAILABLE_REASON = (
+            "sogou channel unavailable: agent-browser CLI not found "
+            "(install it or set AGENT_BROWSER_BIN)"
+        )
+        raise RuntimeError(_SOGOU_UNAVAILABLE_REASON)
+    _SOGOU_MODULE = mod
+    return mod
+
+
+def sogou_search_items(config: dict, keyword: str, pages: int = 1,
+                       sort: str = "default", publish_time: str = "all") -> list[dict]:
+    """搜狗微信搜索，返回归一化条目列表；失败抛 RuntimeError。
+
+    条目字段：title / url(搜狗跳转链) / desc / account_name / gh_username /
+              publish_timestamp / publish_time_text / cover / page
+    """
+    mod = sogou_module()
+    timeout = int(config.get("sogou_timeout") or mod.DEFAULT_TIMEOUT)
+    return mod.search_articles(
+        keyword, pages=max(int(pages or 1), 1), sort=sort,
+        publish_time=publish_time, timeout=timeout,
+    )
+
+
+def sogou_search_payload(config: dict, keyword: str, pages: int = 1,
+                         sort: str = "default", publish_time: str = "all",
+                         resolve_limit: int = -1) -> dict:
+    """搜狗搜索 → 主搜索接口 payload 形状（data.items），与 request_json 结果同构。
+
+    resolve_limit: 解析前 N 条的真实原文链接；-1 表示用 config.sogou_resolve_limit，
+                   0 表示不解析（保留搜狗跳转链，仅适合立即使用的场景）。
+    """
+    items = sogou_search_items(config, keyword, pages=pages, sort=sort, publish_time=publish_time)
+    if resolve_limit < 0:
+        resolve_limit = int(config.get("sogou_resolve_limit") or 20)
+    if resolve_limit > 0 and items:
+        items = sogou_resolve_urls(config, items, limit=resolve_limit)
+    mod = sogou_module()
+    return mod.sogou_search_payload(items, keyword=keyword)
+
+
+def sogou_resolve_urls(config: dict, items: list[dict], limit: int = 20) -> list[dict]:
+    """把前 limit 条的搜狗跳转链换成真实 mp.weixin.qq.com 链接（就地修改）。
+
+    解析失败不致命：保留原跳转链并记 `resolve_error`，让下游自己决定降级。
+    """
+    mod = sogou_module()
+    timeout = int(config.get("sogou_timeout") or mod.DEFAULT_TIMEOUT)
+    done = 0
+    for it in items:
+        if done >= limit:
+            break
+        if not isinstance(it, dict):
+            continue
+        href = str(it.get("url") or "")
+        if not href or "mp.weixin.qq.com" in href:
+            continue
+        try:
+            real = mod.resolve_real_url(href, timeout=timeout)
+        except Exception as exc:  # noqa: BLE001  单条失败不影响整体
+            it["resolve_error"] = str(exc)[:200]
+            continue
+        if real:
+            it["sogou_url"] = href
+            it["url"] = real
+            it["real_url"] = real
+            done += 1
+    return items
+
+
+def sogou_find_by_title(config: dict, title: str, limit: int = 8) -> tuple[str, list[dict]]:
+    """按标题在搜狗检索并返回 (真实 mp 链接, 候选条目)；失败抛 RuntimeError。"""
+    mod = sogou_module()
+    timeout = int(config.get("sogou_timeout") or mod.DEFAULT_TIMEOUT)
+    return mod.find_article_by_title(title, limit=limit, timeout=timeout, resolve=True)
+
+
+def sogou_fetch_detail(config: dict, url: str) -> dict:
+    """抓取文章正文，返回与 radar_detail_payload / archive 兜底同构的 payload。
+
+    url 可为真实 mp 链接或搜狗跳转链（后者会先解析）。
+    """
+    mod = sogou_module()
+    timeout = int(config.get("sogou_timeout") or mod.DEFAULT_TIMEOUT)
+    if url and "mp.weixin.qq.com" not in url:
+        resolved = mod.resolve_real_url(url, timeout=timeout)
+        if resolved:
+            url = resolved
+    return mod.fetch_article_detail(url, timeout=timeout)
 
 
 def _radar_target(config: dict, path: str) -> tuple:

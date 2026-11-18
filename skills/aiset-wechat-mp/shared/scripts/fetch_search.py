@@ -11,7 +11,51 @@ from wechat_api import (
     request_json,
     save_json,
     skill_root_from_script,
+    sogou_channel_enabled,
+    sogou_search_payload,
 )
+
+
+def _sogou_pages(config: dict, business_type: str) -> int:
+    """搜索页数：配置项 sogou_pages，限制在 1~5 页（搜狗翻页多了容易触发验证码）。"""
+    try:
+        pages = int(config.get("sogou_pages") or 2)
+    except (TypeError, ValueError):
+        pages = 2
+    return max(1, min(pages, 5)) if business_type == "article" else 1
+
+
+def try_sogou(config: dict, args) -> dict | None:
+    """首选通道：搜狗微信搜索。
+
+    仅在 config.search_channel == "sogou" 且 business_type == "article" 时启用。
+    任何失败（agent-browser 缺失、验证码、超时）都返回 None，由调用方降级到
+    雷达 / 付费接口——绝不把异常抛给用户。
+    """
+    if args.business_type != "article":
+        # 搜狗「搜公众号」走 type=1，此处仅文章搜索；账号搜索仍由原通道处理
+        return None
+    if not sogou_channel_enabled(config):
+        return None
+    try:
+        payload = sogou_search_payload(
+            config,
+            keyword=args.keyword,
+            pages=_sogou_pages(config, args.business_type),
+            sort=args.sort,
+            publish_time=args.publish_time,
+        )
+    except Exception as exc:  # noqa: BLE001  SogouUnavailable/SogouCaptchaRequired/RuntimeError
+        print(f"[Search] sogou channel unavailable, falling back: {exc}", file=sys.stderr)
+        return None
+    items = (payload.get("data") or {}).get("items") or []
+    if not items:
+        print("[Search] sogou channel returned 0 items, falling back", file=sys.stderr)
+        return None
+    if args.limit > 0:
+        payload["data"]["items"] = items[:args.limit]
+    print(f"[Search] sogou channel hit: {len(payload['data']['items'])} items", file=sys.stderr)
+    return payload
 
 
 def main():
@@ -29,6 +73,15 @@ def main():
 
     skill_root = skill_root_from_script(__file__)
     config = load_config(skill_root)
+
+    # ---- 首选通道：搜狗微信搜索（免费、返回真实 mp 链接）----
+    payload = try_sogou(config, args)
+    if payload is not None:
+        print_payload(payload, raw=args.raw)
+        if args.save:
+            output_path = save_json(skill_root, "wechat_search", payload, f"{args.business_type}_{args.keyword}")
+            print(f"WECHAT_SEARCH_PATH:{output_path}")
+        return
 
     if radar_available(config) and args.business_type == "article":
         # 热点雷达事件（Story）作为榜单数据源

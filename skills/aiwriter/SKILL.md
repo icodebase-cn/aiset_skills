@@ -1,7 +1,7 @@
 ---
 name: aiwriter
 description: |
-  一键仿写公众号文章。当用户输入 "aiwriter"、"一键写文"、"快速写文章"、"用AI写" + 素材内容时触发写作流程，使用 aiset-writer skill 的风格内核扩写为公众号长文。
+  一键仿写公众号文章，支持多种写作风格切换。当用户输入 "aiwriter"、"一键写文"、"快速写文章"、"用AI写" + 素材内容时触发写作流程，默认使用 aiset-writer skill 的风格内核扩写为公众号长文；用户可用 "爆款风/viral/活人感"、"咪蒙风/情绪爆款"、"头条号"、"模仿这篇" 等关键词切换到爆款病毒风、咪蒙爆款SOP风、头条号结构风、大师仿写风等风格。
   注意：Hermes skill靠关键词匹配触发，不是靠斜杠命令。不要用 /aiwriter 开头。
 ---
 
@@ -27,7 +27,11 @@ description: |
 **重要：Hermes skill靠关键词匹配触发，不是靠斜杠命令。** `/aiwriter` 开头会被Hermes当成系统命令报错"Unknown command"。直接打 `aiwriter xxx` 或 `一键写文 xxx` 即可触发本skill。
 
 示例：
-- `aiwriter Ring-2.6-1T开源并上线OpenRouter` — 写公众号文章
+- `aiwriter Ring-2.6-1T开源并上线OpenRouter` — 写公众号文章（默认公众号叙事风）
+- `aiwriter 用爆款风写 Ring-2.6-1T开源` — 切换到爆款病毒风（HKR+S 选题、标题 A/B 测试、五层自检）
+- `aiwriter 用咪蒙风写一篇职场情绪文` — 切换到咪蒙爆款SOP风（8步创作工作流、7维度自检评分）
+- `aiwriter 写个头条号，讲 DeepSeek 4 Flash` — 切换到头条号结构风（有小标题/编号/表格）
+- `aiwriter 模仿这篇的语气重写：〈范文〉` — 切换到大师仿写风
 - `aiwriter antirez/ds4 DeepSeek 4 Flash` — 用这个GitHub趋势仓库写公众号文章
 - `aiwriter OpenAI大规模重组` — 用这条行业动态写公众号文章
 - `一键写文 fiction_writer人味儿写作心法` — 用这个开源项目写头条号文章
@@ -41,6 +45,8 @@ description: |
 当用户明确表达以下任一意图时，进入轻量模式：
 - "只仿写"、"只改写"、"本地保存"、"不要发布"、"不要提交"、"不要 Wiki"、"不提交到网站"
 - 用户只是想把原文改写成另一种风格，保存在本地即可
+
+**单项辅助请求**（只要标题/只要选题/只要大纲/只要金句/只要开头，不写文章）时：直接输出该项内容，不触发完整写作流程、不保存、不提交、不沉淀 Wiki，且回复末尾单独一行追加 `__ARTICLE_NOT_FINAL__` 标记（后端据此跳过兜底提交）。这类回复不是文章，绝不允许走提交。
 
 **轻量模式执行流程**：
 1. 执行「改写铁律」：总结原文 → 只看总结写新文章 → 可选查重
@@ -72,6 +78,32 @@ description: |
 2. **用户要求仿写/改写/结合上文写新文章时**：立即执行上方「改写铁律」3 步（总结→只看总结写→查重），把上文文章当作原文。你的回复必须直接进入写作流程（按 Skill 步骤先保存文件再汇报），而不是介绍素材
 3. **用户同时给出额外素材**（如 GitHub 链接）：以上文文章为仿写对象，额外素材用于补充事实和细节；获取额外素材只是中间步骤，不是最终交付
 4. **判断标准**：如果你的第一条回复里没有新文章正文（而是在介绍、复述或展示任何已有文章），即为任务失败，立即推倒重来
+
+## 写作风格切换（多风格可选）
+
+aiwriter 支持多种写作风格，**风格只决定"正文怎么写"，不改变素材获取、L1 扫描、保存、提交 aiqianji.com、Wiki 沉淀等主流程链路**。完整风格目录、触发词与加载方式见 `references/writing-styles.md`（服务端读取：`exec` 执行 `cat /proj/aiblog/server/aiset_skills/skills/aiwriter/references/writing-styles.md`）。
+
+**五种可选风格**：
+
+| 风格 ID | 名称 | 触发词 | 特征 |
+| --- | --- | --- | --- |
+| `wechat`（默认） | 公众号叙事风 | 未指定 / "公众号""叙事风""聊天流" | 无小标题、叙事聊天流、逗号流、私人视角 |
+| `viral` | 爆款病毒风 | "爆款风""病毒式""viral""活人感""HKR""按爆款写""大V风格" | HKR+S 选题质检、标题 A/B 测试、五种原型、活人感铁律、五段式输出、五层自检 |
+| `mimeng` | 咪蒙爆款SOP风 | "咪蒙风""咪蒙SOP""情绪爆款""闺蜜深夜聊天风""8步写作""writing-sop" | 基于911篇咪蒙文章7维度拆解的8步创作SOP（选题→标题→主题→素材→框架→正文→金句→自检）、情绪驱动、闺蜜深夜聊天风 |
+| `toutiao` | 头条号结构风 | "头条号""头条版本""写头条""结构化" | 有小标题、编号列表、对比表格、代码块 |
+| `imitate` | 大师仿写风 | "模仿这篇""按这个风格""仿写范文""总结语气节奏用词" + 参考文章 | 提取范文微观特征（逗号链分布、粗口层级、情绪弧线）逐条复刻 |
+
+**风格选择优先级**：① 用户显式命中触发词 → 切对应风格；② 给了范文要求模仿 → `imitate`；③ 给了长原文要求改写 → 走「改写铁律」，未点名风格则默认 `wechat`，点名"爆款风改写"则叠加 `viral`；④ 都没命中 → 默认 `wechat`。
+
+**`viral` 与 `mimeng` 互斥**：两者都是"爆款"路线但方法论不同。`viral` 走大V战略+活人感铁律（禁感叹号/禁粗口/五层自检）；`mimeng` 走咪蒙情绪驱动SOP（允许风格化标点/闺蜜毒舌风/8步工作流+7维度评分）。用户只说"爆款风"默认 `viral`，明确提到"咪蒙""情绪爆款""闺蜜风"才切 `mimeng`。
+
+**平台维度与风格维度可叠加**：平台维度决定排版（公众号无小标题 / 头条号有小标题），风格维度决定语言与质检方法论（叙事风 / 爆款风 / 仿写风）。例如"用爆款风写个头条号" = `toutiao` 结构 + `viral` 语言与五层自检。
+
+**风格不豁免硬性红线**：无论选哪种风格，品牌归属约束、不能抄袭原则、L1 反AI扫描、广告法违禁词、加热资格判定都必须遵守。
+
+**选中 `viral` 风格时**：必须用 `exec` 执行 `cat /proj/aiblog/server/aiset_skills/skills/aiwriter/references/viral-style-guide.md` 读取完整方法论并严格执行——每次先复述核心原则、清点材料（不足 5 件具体事实先向用户索要），再按 HKR+S 质检 → 标题 A/B 测试 → 五种原型定位 → 活人感铁律写正文 → 五段式输出 + 五层自检报告。五段式中的「三、文章正文」才是要保存和提交 aiqianji.com 的正式稿件，其余四段是给用户看的质检过程，不进入提交正文。
+
+**选中 `mimeng` 风格时**：必须用 `exec` 执行 `cat /proj/aiblog/server/aiset_skills/skills/aiwriter/references/mimeng-sop/sop-guide.md` 读取 8 步创作 SOP，并按需 `cat` 同目录下对应的方法论细则文件（topic/title/theme/material/structure/story-structure/style/technique/quotes/checklist）。走完整 8 步：选题（观点型/故事型）→ 标题（12公式+10项自检）→ 主题与分论点 → 素材规划 → 框架搭建（篇幅档位+情绪曲线）→ 正文（黄金三角手法+闺蜜深夜聊天风）→ 金句植入 → 7维度自检评分。aiwriter 默认按"直接写"模式一次性产出（内部仍严格走完 8 步），除非用户明确要求分步引导。**标点特例**：mimeng 允许风格化标点（多感叹号、字间标点、括号吐槽），与 viral/`l1_scan.py` 标点禁令不同，以本风格为准，但仍须过 `l1_scan.py` 的 ERROR 级（广告法违禁词等硬红线），WARN 级感叹号提示可保留；粗口须克制，不碰防封禁红线。**⚠️ 提交红线：只有第八步的终稿正文才提交 aiqianji.com**——第一到七步的中间产出（选题表/标题候选/主题/素材表/框架大纲/风格配置/金句标注版）都不是文章，**不得**调用提交接口，且这些中间步骤回复必须在末尾单独一行追加 `__ARTICLE_NOT_FINAL__` 标记（后端据此跳过兜底提交）；只有第八步终稿回复不加该标记、才走保存与提交。
 
 ## 执行流程
 
@@ -141,12 +173,15 @@ description: |
    - 用搜索工具搜索该话题的背景资料、各方观点、竞品对比、用户反馈
    - 搜索3-5个不同角度的资料，确保信息充分
    - 记录原始素材链接（仅用于提交 API 的 `sourceUrl` 字段，**不要**在文章末尾列出来源）
-5. **加载写作skill**：根据目标平台选择对应skill（注意：`client_file_operations` 是客户端文件操作，**不能读取服务端 skill 文件**；读取服务端 SKILL.md 必须走 `exec`）
-   - **公众号文章**（默认）：用 `exec` 执行 `cat /proj/aiblog/server/aiset_skills/skills/aiset-writer/SKILL.md` 读取规范并内化其风格内核 — 无小标题、叙事聊天流
-   - **头条号文章**（用户提到"头条号"/"头条版本"/"写头条"时）：如存在 `toutiao-writer` skill，同样用 `exec` 执行 `cat /proj/aiblog/server/aiset_skills/skills/toutiao-writer/SKILL.md` 读取其规范；若不存在，则在 aiset-writer 风格内核基础上自行采用头条号格式（有小标题、编号列表、对比表格、代码块）
-   - 同时加载两个skill的规范，头条号文章仍遵循aiset-writer的风格内核（私人视角、判断力、句式断裂），但结构和格式按toutiao-writer执行
+5. **加载写作风格**：先按「写作风格切换」章节判定本次用哪种风格（`wechat`/`viral`/`mimeng`/`toutiao`/`imitate`），再加载对应规范（注意：`client_file_operations` 是客户端文件操作，**不能读取服务端 skill 文件**；读取服务端 SKILL.md / references 必须走 `exec`）。完整风格目录见 `references/writing-styles.md`
+   - **`wechat` 公众号叙事风**（默认）：用 `exec` 执行 `cat /proj/aiblog/server/aiset_skills/skills/aiset-writer/SKILL.md` 读取规范并内化其风格内核 — 无小标题、叙事聊天流
+   - **`viral` 爆款病毒风**（用户提到"爆款风"/"病毒式"/"viral"/"活人感"/"HKR"/"大V风格"时）：用 `exec` 执行 `cat /proj/aiblog/server/aiset_skills/skills/aiwriter/references/viral-style-guide.md` 读取完整方法论并严格执行（HKR+S 质检、标题 A/B 测试、五种原型、活人感铁律、五段式输出、五层自检）
+   - **`mimeng` 咪蒙爆款SOP风**（用户提到"咪蒙风"/"咪蒙SOP"/"情绪爆款"/"闺蜜深夜聊天风"/"8步写作"/"writing-sop"时）：用 `exec` 执行 `cat /proj/aiblog/server/aiset_skills/skills/aiwriter/references/mimeng-sop/sop-guide.md` 读取 8 步 SOP，并按需 `cat` 同目录下 topic/title/theme/material/structure/story-structure/style/technique/quotes/checklist 等细则文件
+   - **`toutiao` 头条号结构风**（用户提到"头条号"/"头条版本"/"写头条"时）：如存在 `toutiao-writer` skill，用 `exec` 执行 `cat /proj/aiblog/server/aiset_skills/skills/toutiao-writer/SKILL.md` 读取其规范；若不存在，则在 aiset-writer 风格内核基础上自行采用头条号格式（有小标题、编号列表、对比表格、代码块）
+   - **`imitate` 大师仿写风**（用户给了参考文章要求模仿时）：执行下方「仿范文风格改写工作流」与「量化对标法」
+   - **叠加规则**：平台维度（公众号/头条号排版）与风格维度（叙事/爆款/仿写语言）可叠加，如"用爆款风写头条号"=先 `cat` viral-style-guide.md 拿语言与自检方法论，再套头条号排版结构。头条号文章仍遵循aiset-writer的风格内核（私人视角、判断力、句式断裂），但结构和格式按toutiao-writer执行
 6. **写作公众号长文**：
-   - 严格遵循 aiset-writer 的风格内核（节奏感、私人视角、判断力、亲自下场、句式断裂）
+   - **按步骤 5 选定的风格写**：`wechat` 严格遵循 aiset-writer 的风格内核（节奏感、私人视角、判断力、亲自下场、句式断裂）；`viral` 严格按 `references/viral-style-guide.md` 的活人感铁律与五段式产出（先 HKR+S 质检、标题 A/B 测试、五种原型定位，正文遵守活人感标点禁令与口语化词组库，最后附五层自检报告）；`mimeng` 严格按 `references/mimeng-sop/sop-guide.md` 的 8 步 SOP 与闺蜜深夜聊天风产出（黄金三角手法、情绪六件套、人称切换、金句植入、7维度自检评分）；`toutiao` 用头条号排版结构；`imitate` 按范文微观特征逐条复刻
    - **改写场景**：只根据「改写铁律」第1步的总结来写，不要看原文。叙事骨架与原文完全不同。写完后执行铁律第3步查重。如果文章读起来像原文的"换皮版"（段落顺序、论点展开方式一致），推倒重写
    - **有自己的观点**：不是复述素材，而是从素材出发，表达AISet的独立判断和看法
    - **仿写=借鉴话题和框架，写自己的故事**：可以借鉴爆款文章的选题话题和行文框架（它如何起承转合），但故事、案例、细节、表述必须用自己的——自己的经历、自己的数据、自己的判断。原封不动照搬别人的故事和句子属于抄袭，平台原创性审核通不过

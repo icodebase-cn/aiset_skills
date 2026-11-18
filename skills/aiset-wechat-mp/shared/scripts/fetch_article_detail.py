@@ -22,7 +22,51 @@ from wechat_api import (
     request_json,
     save_json,
     skill_root_from_script,
+    sogou_channel_enabled,
+    sogou_fetch_detail,
+    sogou_find_by_title,
 )
+
+
+def _sogou_resolve_title(config: dict, title: str) -> str | None:
+    """首选通道：用搜狗按标题定位真实 mp.weixin.qq.com 链接。
+
+    失败（agent-browser 缺失 / 验证码 / 无命中）返回 None，由调用方降级。
+    """
+    if not sogou_channel_enabled(config):
+        return None
+    try:
+        url, _items = sogou_find_by_title(config, title)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[ArticleDetail] sogou title lookup failed, falling back: {exc}", file=sys.stderr)
+        return None
+    if url and "mp.weixin.qq.com" in url:
+        print(f"[ArticleDetail] sogou resolved title -> {url}", file=sys.stderr)
+        return url
+    print("[ArticleDetail] sogou title lookup found no mp.weixin.qq.com URL, falling back", file=sys.stderr)
+    return None
+
+
+def _sogou_detail(config: dict, url: str) -> dict | None:
+    """首选通道：搜狗 + agent-browser 抓取文章正文。
+
+    仅接受真实 mp.weixin.qq.com 链接（搜狗跳转链会先内部解析）。
+    失败返回 None，由调用方降级；正文为空也视为失败。
+    """
+    if not sogou_channel_enabled(config):
+        return None
+    if not url or "mp.weixin.qq.com" not in url:
+        return None
+    try:
+        payload = sogou_fetch_detail(config, url)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[ArticleDetail] sogou detail fetch failed, falling back: {exc}", file=sys.stderr)
+        return None
+    if not _extract_content_text(payload):
+        print("[ArticleDetail] sogou detail returned empty content, falling back", file=sys.stderr)
+        return None
+    print("[ArticleDetail] sogou channel hit (fetch_channel=sogou_agent_browser)", file=sys.stderr)
+    return payload
 
 
 def _extract_content_text(payload: dict) -> str:
@@ -196,10 +240,36 @@ def main():
     url = args.url
     if args.title:
         print(f"[ArticleDetail] Resolving title to URL: {args.title}", file=sys.stderr)
-        url = _resolve_title_to_url(config, args.title)
+        # 首选搜狗通道按标题定位真实链接，失败再降级雷达/付费接口
+        url = _sogou_resolve_title(config, args.title) or _resolve_title_to_url(config, args.title)
         print(f"[ArticleDetail] Resolved URL: {url}", file=sys.stderr)
 
     enable_fallback = args.archive_fallback and not args.no_archive_fallback and not config.get("no_archive_fallback")
+
+    # ---- 首选通道：搜狗 + agent-browser 直接抓正文（免费、无需付费接口）----
+    if not is_radar_event_ref(url):
+        payload = _sogou_detail(config, url)
+        if payload is not None:
+            if radar_available(config):
+                try:
+                    _push_detail_to_board(config, url, payload)
+                except Exception as exc:  # noqa: BLE001  回填失败不影响返回
+                    print(f"[ArticleDetail] board backfill failed (ignored): {exc}", file=sys.stderr)
+            print_payload(payload, raw=args.raw)
+            if args.save:
+                output_path = save_json(skill_root, "article_detail", payload, "article")
+                print(f"ARTICLE_DETAIL_PATH:{output_path}")
+            if args.write_to_llm_wiki:
+                markdown = payload_to_markdown(payload, url)
+                data = payload.get("data") or {}
+                content = data.get("content") if isinstance(data.get("content"), dict) else data
+                title = (content.get("title") or content.get("content_title") or "article") if isinstance(content, dict) else "article"
+                rel_path, wiki_content = prepare_llm_wiki_artifact(markdown, title, kind="article-detail")
+                print(f"LLM_WIKI_TARGET_PATH:{rel_path}")
+                print("LLM_WIKI_CONTENT_START")
+                print(wiki_content)
+                print("LLM_WIKI_CONTENT_END")
+            return
 
     if radar_available(config):
         if is_radar_event_ref(url):
