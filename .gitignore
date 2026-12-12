@@ -162,6 +162,8 @@ comic/
 *.pyc
 package.json
 package-lock.json
+# 技能运行时依赖声明必须入库：服务端据 skills/*/package.json 的 dependencies 自动 npm install
+!skills/*/package.json
 prompts
 aiset-bookwriter
 aiset-manga
