@@ -40,6 +40,9 @@ const LETTER_SPACING = 1.5;
 const MAX_TITLE_WIDTH_RATIO = 0.46;
 const MAX_TITLE_LINES = 3;
 const MAX_LINE_CHARS = 15;
+// 亮色标题（如金色 #D4AF37）在浅色遮罩上会糊：亮度超过阈值的标题色自动加深遮罩
+const LIGHT_TEXT_LUMINANCE = 0.55;
+const LIGHT_TEXT_MIN_VEIL = 0.62;
 
 type Flag = string | boolean | string[];
 type Args = Record<string, Flag>;
@@ -152,6 +155,22 @@ function bool(flags: Args, key: string): boolean {
   if (typeof v === "boolean") return v;
   const s = (v || "").toLowerCase();
   return s === "1" || s === "true" || s === "yes";
+}
+
+/** 校验并规范化 #RRGGBB 颜色；不合法返回空串，由调用方回退默认色 */
+function normalizeHexColor(raw: string): string {
+  const value = raw.trim();
+  if (!/^#[0-9a-fA-F]{6}$/.test(value)) return "";
+  return value.toUpperCase();
+}
+
+/** 颜色相对亮度（0-1），用于判断标题是否需要更实的暗底衬托 */
+function colorLuminance(hex: string): number {
+  const value = hex.replace("#", "");
+  const r = parseInt(value.slice(0, 2), 16);
+  const g = parseInt(value.slice(2, 4), 16);
+  const b = parseInt(value.slice(4, 6), 16);
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 }
 
 /** 读取 KEY=VALUE 形式的 .env（不覆盖已存在的环境变量） */
@@ -875,10 +894,16 @@ async function runPhoto(flags: Args): Promise<void> {
   const workDir = path.resolve(str(flags, "work-dir") || path.join(os.tmpdir(), "aiset-cover-work"));
   const source = (str(flags, "source") || "photo").toLowerCase();
   const outpaintMode = (str(flags, "outpaint") || "model").toLowerCase();
-  const veil = Math.min(0.85, Math.max(0, num(flags, "veil", 0.5)));
+  let veil = Math.min(0.85, Math.max(0, num(flags, "veil", 0.5)));
   const explicitPhoto = str(flags, "photo");
   const query = str(flags, "query") || lines[0].slice(0, 8);
   const accentInput = str(flags, "accent");
+  // 标题颜色：用户指定时必须生效（以前漏传导致金色需求被静默吞掉）
+  const textColor = normalizeHexColor(str(flags, "text-color"));
+  if (textColor && colorLuminance(textColor) >= LIGHT_TEXT_LUMINANCE && veil < LIGHT_TEXT_MIN_VEIL) {
+    veil = LIGHT_TEXT_MIN_VEIL;
+    log(`ℹ️ 标题为亮色 ${textColor}，左侧遮罩已加深到 ${veil} 保证可读`);
+  }
 
   await resolveEnv();
 
@@ -934,7 +959,7 @@ async function runPhoto(flags: Args): Promise<void> {
     opentype,
     base,
     fontPath: resolveFontPath(),
-    config: { width, height, account, lines, accent, veil },
+    config: { width, height, account, lines, accent, veil, textColor: textColor || undefined },
   });
 
   const finalBuffer = await finalize(composed.buffer, sharp, width, height);
@@ -953,6 +978,8 @@ async function runPhoto(flags: Args): Promise<void> {
         lines: composed.lines,
         titleSize: composed.size,
         accent,
+        textColor: textColor || "#151515",
+        veil,
         source: sourceEngine,
         credit,
         engine,
@@ -975,18 +1002,28 @@ async function runTypeset(flags: Args): Promise<void> {
 
   const base = await readFile(path.resolve(input));
   const accent = str(flags, "accent") || (await deriveAccent(sharp, base, "#3a5750"));
+  const textColor = normalizeHexColor(str(flags, "text-color"));
   const composed = await typeset({
     sharp,
     opentype,
     base,
     fontPath: resolveFontPath(),
-    config: { width, height, account, lines, accent, veil: num(flags, "veil", 0) },
+    config: { width, height, account, lines, accent, veil: num(flags, "veil", 0), textColor: textColor || undefined },
   });
   const finalBuffer = await finalize(composed.buffer, sharp, width, height);
   await writeFile(outFile, finalBuffer);
   const meta: any = await sharp(finalBuffer).metadata();
   log(`✅ 排版完成：${meta.width}x${meta.height} → ${outFile}`);
-  log(RESULT_MARKER + JSON.stringify({ ok: true, outputPath: outFile, width: meta.width, height: meta.height }));
+  log(
+    RESULT_MARKER +
+      JSON.stringify({
+        ok: true,
+        outputPath: outFile,
+        width: meta.width,
+        height: meta.height,
+        textColor: textColor || "#151515",
+      }),
+  );
 }
 
 function printHelp() {
@@ -1002,7 +1039,8 @@ photo 选项：
   --title <文本>       主标题，多行用 | 或换行分隔，最多 3 行，必填
   --query <关键词>     Pexels 搜图关键词，缺省取标题前 8 字
   --photo <路径>       直接指定本地底图，跳过联网搜图
-  --accent <#RRGGBB>   强调色，缺省从底图主色推导
+  --accent <#RRGGBB>   强调色（栏目/分隔线），缺省从底图主色推导
+  --text-color <#RRGGBB>  主标题颜色，缺省 #151515 深色；传亮色（如金色 #D4AF37）会自动加深左侧遮罩
   --source photo|ai    底图来源，默认 photo（无 PEXELS_API_KEY 时自动回退 ai）
   --outpaint model|local|off  扩图方式，默认 model（失败自动回退 local）
   --veil <0-0.85>      左侧浅色遮罩强度，默认 0.5

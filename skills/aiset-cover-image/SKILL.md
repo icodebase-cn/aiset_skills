@@ -69,6 +69,12 @@ node <skill>/scripts/main.ts photo --account "某某公众号" --line "如果觉
 
 脚本把「选图 → 扩图 → 中文排版 → 尺寸校验」一次跑完，中文标题由打包字体确定性绘制（不会错字），输出精确尺寸。
 
+用户对颜色/配图有要求时，必须落到脚本参数上，不能只在回复里描述：
+
+- **标题颜色**：用户说“标题要金色/白色/红色”等，必须传 `--text-color "#RRGGBB"`（金色 `#D4AF37`）。不传就是默认深色 `#151515`。脚本检测到亮色标题会自动加深左侧遮罩（默认 0.5 → 至少 0.62），否则浅底金字看不清。
+- **强调色**：栏目与分隔线颜色用 `--accent`，不要拿来当标题色。
+- **配图**：`--query` 必须呼应标题的核心意象（标题讲“大纲改了七遍、人物是纸片人”→ `manuscript drafts crossed out red pen desk night`；讲开店 → `storefront window dusk`），不要只用“氛围感”类泛词，也不要拿与标题无关的风景/建筑凑数。
+
 ```bash
 node <skill>/scripts/main.ts photo --account "公众号名称" --title "第一行|第二行" --out /path/cover.png
 node <skill>/scripts/main.ts typeset --input base.png --account "公众号名称" --title "第一行|第二行" --out out.png
@@ -112,7 +118,8 @@ node <skill>/scripts/main.ts selftest        # 检查字体是否可用
 | `--photo <path>` | 一键流水线：直接指定本地底图，跳过联网搜图 |
 | `--source <mode>` | 一键流水线：photo（默认）｜ai（无 PEXELS_API_KEY 时自动回退） |
 | `--outpaint <mode>` | 一键流水线：model（默认，图生图）｜local（本地镜像）｜off |
-| `--veil <0-0.85>` | 一键流水线：左侧浅色遮罩强度，默认 0.5 |
+| `--veil <0-0.85>` | 一键流水线：左侧浅色遮罩强度，默认 0.5（传亮色标题时会自动加深到 0.62） |
+| `--text-color <#RRGGBB>` | 一键流水线：主标题颜色，默认 `#151515`；金色用 `#D4AF37` |
 | `--out <path>` | 一键流水线：输出 PNG 路径（缺省写入系统临时目录） |
 
 ## Five Dimensions
