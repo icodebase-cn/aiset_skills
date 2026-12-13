@@ -40,9 +40,9 @@ const LETTER_SPACING = 1.5;
 const MAX_TITLE_WIDTH_RATIO = 0.46;
 const MAX_TITLE_LINES = 3;
 const MAX_LINE_CHARS = 15;
-// 亮色标题（如金色 #D4AF37）在浅色遮罩上会糊：亮度超过阈值的标题色自动加深遮罩
+// 亮色标题（如金色 #D4AF37）不能配浅色遮罩（越遮越糊）：改用深色遮罩，默认强度 0.55
 const LIGHT_TEXT_LUMINANCE = 0.55;
-const LIGHT_TEXT_MIN_VEIL = 0.62;
+const LIGHT_TEXT_DARK_VEIL = 0.55;
 
 type Flag = string | boolean | string[];
 type Args = Record<string, Flag>;
@@ -629,13 +629,15 @@ async function callArkImageGen(options: {
   throw new Error("扩图模型返回结果缺少 url / b64_json");
 }
 
-function veilSvg(width: number, height: number, veil: number): Buffer {
+function veilSvg(width: number, height: number, veil: number, tone: "white" | "black" = "white"): Buffer {
+  // 深色标题 → 浅色遮罩压淡照片；亮色标题（金色/白色）→ 深色遮罩压暗照片，否则亮字会糊在亮底上
+  const color = tone === "black" ? "#0b0b0b" : "#ffffff";
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
   <defs>
     <linearGradient id="veil" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="${veil}"/>
-      <stop offset="0.34" stop-color="#ffffff" stop-opacity="${(veil * 0.55).toFixed(3)}"/>
-      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0" stop-color="${color}" stop-opacity="${veil}"/>
+      <stop offset="0.34" stop-color="${color}" stop-opacity="${(veil * 0.55).toFixed(3)}"/>
+      <stop offset="0.62" stop-color="${color}" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="${width}" height="${height}" fill="url(#veil)"/>
@@ -643,13 +645,14 @@ function veilSvg(width: number, height: number, veil: number): Buffer {
   return Buffer.from(svg);
 }
 
-/** 本地扩图：右侧保留原片，左侧用镜像条带向里延续（接缝处像素连续），再压一层浅色渐变保证文字可读 */
+/** 本地扩图：右侧保留原片，左侧用镜像条带向里延续（接缝处像素连续），再压一层渐变遮罩保证文字可读 */
 async function localExtend(
   sharp: SharpLike,
   photo: Buffer,
   width: number,
   height: number,
   veil: number,
+  veilTone: "white" | "black" = "white",
 ): Promise<Buffer> {
   const meta: any = await sharp(photo).metadata();
   const naturalWidth = meta?.width || width;
@@ -688,7 +691,7 @@ async function localExtend(
     .composite([
       { input: strip, left: 0, top: 0 },
       { input: photoLayer, left: gap, top: 0 },
-      { input: veilSvg(width, height, veil), left: 0, top: 0 },
+      { input: veilSvg(width, height, veil, veilTone), left: 0, top: 0 },
     ])
     .png()
     .toBuffer();
@@ -700,12 +703,21 @@ async function buildBase(options: {
   width: number;
   height: number;
   veil: number;
+  veilTone: "white" | "black";
   mode: string;
 }): Promise<{ buffer: Buffer; engine: string }> {
   const mode = options.mode;
   if (mode === "off") {
-    const buffer = await options.sharp(options.photo)
+    const resized = await options.sharp(options.photo)
       .resize(options.width, options.height, { fit: "cover", position: "centre" })
+      .png()
+      .toBuffer();
+    if (options.veil <= 0) {
+      return { buffer: resized, engine: "crop" };
+    }
+    // 不扩图也要贴遮罩：否则亮色标题直接压在浅色照片上几乎看不清
+    const buffer = await options.sharp(resized)
+      .composite([{ input: veilSvg(options.width, options.height, options.veil, options.veilTone), left: 0, top: 0 }])
       .png()
       .toBuffer();
     return { buffer, engine: "crop" };
@@ -734,8 +746,8 @@ async function buildBase(options: {
       logErr(`[outpaint] 图生图失败细节：${(err as Error).message}`);
     }
   }
-  log("🖌️ 本地扩图（镜像虚化 + 浅色渐变）...");
-  const buffer = await localExtend(options.sharp, options.photo, options.width, options.height, options.veil);
+  log(`🖌️ 本地扩图（镜像虚化 + ${options.veilTone === "black" ? "深色" : "浅色"}渐变）...`);
+  const buffer = await localExtend(options.sharp, options.photo, options.width, options.height, options.veil, options.veilTone);
   return { buffer, engine: "local-extend" };
 }
 
@@ -820,10 +832,14 @@ function buildTextSvg(options: {
   }
 
   // 主标题
+  // 亮色字（金色/白色）在照片上容易发飘：叠一圈极淡的暗描边提升边缘对比度
+  const titleStroke = colorLuminance(textColor) >= LIGHT_TEXT_LUMINANCE
+    ? ' stroke="#000000" stroke-opacity="0.22" stroke-width="1.2"'
+    : "";
   for (let i = 0; i < lines.length; i++) {
     const baseline = layout.blockTop + i * layout.lineHeight + Math.round(layout.size * 0.86);
     paths.push(
-      `<path d="${textToPath(font, lines[i], PAD_X, baseline, layout.size, LETTER_SPACING)}" fill="${textColor}"/>`,
+      `<path d="${textToPath(font, lines[i], PAD_X, baseline, layout.size, LETTER_SPACING)}" fill="${textColor}"${titleStroke}/>`,
     );
   }
 
@@ -894,15 +910,19 @@ async function runPhoto(flags: Args): Promise<void> {
   const workDir = path.resolve(str(flags, "work-dir") || path.join(os.tmpdir(), "aiset-cover-work"));
   const source = (str(flags, "source") || "photo").toLowerCase();
   const outpaintMode = (str(flags, "outpaint") || "model").toLowerCase();
+  const veilFlag = str(flags, "veil");
   let veil = Math.min(0.85, Math.max(0, num(flags, "veil", 0.5)));
   const explicitPhoto = str(flags, "photo");
   const query = str(flags, "query") || lines[0].slice(0, 8);
   const accentInput = str(flags, "accent");
   // 标题颜色：用户指定时必须生效（以前漏传导致金色需求被静默吞掉）
   const textColor = normalizeHexColor(str(flags, "text-color"));
-  if (textColor && colorLuminance(textColor) >= LIGHT_TEXT_LUMINANCE && veil < LIGHT_TEXT_MIN_VEIL) {
-    veil = LIGHT_TEXT_MIN_VEIL;
-    log(`ℹ️ 标题为亮色 ${textColor}，左侧遮罩已加深到 ${veil} 保证可读`);
+  // 亮色标题不能配浅色遮罩（白底金字会糊）：改成深色遮罩压暗照片
+  const brightText = !!textColor && colorLuminance(textColor) >= LIGHT_TEXT_LUMINANCE;
+  const veilTone: "white" | "black" = brightText ? "black" : "white";
+  if (brightText) {
+    veil = veilFlag ? Math.max(veil, 0.35) : LIGHT_TEXT_DARK_VEIL;
+    log(`ℹ️ 标题为亮色 ${textColor}，左侧遮罩改用深色 ${veil} 保证可读`);
   }
 
   await resolveEnv();
@@ -951,6 +971,7 @@ async function runPhoto(flags: Args): Promise<void> {
     width,
     height,
     veil,
+    veilTone,
     mode: outpaintMode,
   });
 
@@ -1040,10 +1061,10 @@ photo 选项：
   --query <关键词>     Pexels 搜图关键词，缺省取标题前 8 字
   --photo <路径>       直接指定本地底图，跳过联网搜图
   --accent <#RRGGBB>   强调色（栏目/分隔线），缺省从底图主色推导
-  --text-color <#RRGGBB>  主标题颜色，缺省 #151515 深色；传亮色（如金色 #D4AF37）会自动加深左侧遮罩
+  --text-color <#RRGGBB>  主标题颜色，缺省 #151515 深色；传亮色（如金色 #D4AF37）自动改用深色遮罩保可读性
   --source photo|ai    底图来源，默认 photo（无 PEXELS_API_KEY 时自动回退 ai）
   --outpaint model|local|off  扩图方式，默认 model（失败自动回退 local）
-  --veil <0-0.85>      左侧浅色遮罩强度，默认 0.5
+  --veil <0-0.85>      左侧渐变遮罩强度，默认 0.5（白色）；亮色标题自动改用黑色遮罩 0.55
   --out <路径>         输出 PNG，缺省写入系统临时目录
   --width/--height     画布尺寸，默认 1080x460
 
